@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BALAJI MART - Premium product catalogue">
+<title>BALAJI MART | Premium Catalogue</title>
+<style>
+:root{--bg:#0b0b0c;--panel:#151516;--gold:#d7b46a;--muted:#aaa;--white:#f7f4ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial, sans-serif}
+header{padding:22px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929;position:sticky;top:0;background:#0b0b0cf2;z-index:5}
+.logo{font-family:Georgia,serif;letter-spacing:3px;color:var(--gold);font-size:22px;font-weight:bold}
+nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:13px}
+.hero{padding:85px 6% 75px;text-align:center;background:radial-gradient(ellipse at center,#3a2d18 0%,#17130d 34%,#0b0b0c 72%)}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px}.hero h1{font-family:Georgia,serif;font-size:clamp(38px,7vw,76px);font-weight:400;margin:18px 0}.hero p{color:#c9c4b8;max-width:580px;margin:0 auto 28px;line-height:1.7}
+.btn{display:inline-block;padding:13px 24px;background:var(--gold);color:#15110a;text-decoration:none;font-size:12px;letter-spacing:1px;font-weight:bold;border:0;cursor:pointer}
+.wrap{padding:55px 6%;max-width:1400px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}.section-head h2{font-family:Georgia,serif;font-size:32px;font-weight:400;margin:8px 0 22px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 25px}.filter{border:1px solid #45413a;background:transparent;color:#ddd;padding:9px 13px;cursor:pointer;font-size:12px}.filter.active,.filter:hover{background:var(--gold);color:#17120a;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{background:var(--panel);border:1px solid #292929}.photo{height:210px;background:linear-gradient(140deg,#28231a,#101011);display:flex;align-items:center;justify-content:center;color:#b99b5e;font-family:Georgia,serif;font-size:17px;letter-spacing:2px;text-align:center;padding:15px}.info{padding:16px}.category{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}.info h3{font-family:Georgia,serif;font-weight:400;margin:8px 0;font-size:19px}.price{color:#eee;font-weight:bold;margin:8px 0 14px}.small{font-size:11px;color:var(--muted);line-height:1.5}.actions{display:flex;gap:8px}.actions button{flex:1;padding:10px 7px;font-size:11px;cursor:pointer;border:1px solid #71603b;background:transparent;color:var(--gold)}.actions button.primary{background:var(--gold);color:#17120a}
+.note{margin-top:28px;padding:18px;border:1px solid #3c3425;color:#c9c1b2;font-size:12px;line-height:1.7}
+footer{border-top:1px solid #292929;padding:30px 6%;text-align:center;color:#aaa;font-size:12px;line-height:1.8}.gold{color:var(--gold)}
+dialog{background:#151516;color:#fff;border:1px solid #8c713c;max-width:650px;width:92%;padding:22px}dialog::backdrop{background:#000b}.close{float:right;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.viewer{height:260px;background:#0c0c0d;border:1px solid #333;display:flex;align-items:center;justify-content:center;color:#bba16c;text-align:center;padding:20px;margin:15px 0}
+.viewer model-viewer{width:100%;height:100%;background:#0c0c0d}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){header{padding:17px 5%}nav a{margin-left:10px;font-size:11px}.grid{grid-template-columns:1fr 1fr;gap:10px}.photo{height:145px;font-size:13px}.info{padding:12px}.info h3{font-size:16px}.actions{flex-direction:column}.wrap{padding:38px 5%}.hero{padding:65px 6%}}
+</style>
+</head>
+<body>
+<header><div class="logo">BALAJI MART</div><nav><a href="#products">COLLECTION</a><a href="#about">ABOUT</a></nav></header>
+<section class="hero">
+  <div class="eyebrow">A PREMIUM SHOPPING EXPERIENCE</div>
+  <h1>Discover Your<br><span class="gold">Everyday Essentials</span></h1>
+  <p>आपकी पसंद के प्रोडक्ट, एक ही जगह। हमारी कैटलॉग देखें और कीमत जानने या ऑर्डर के लिए सीधे WhatsApp पर संपर्क करें।</p>
+  <a class="btn" href="#products">EXPLORE COLLECTION</a>
+</section>
+<main class="wrap" id="products">
+  <div class="section-head"><div><div class="eyebrow">OUR COLLECTION</div><h2>Shop by Category</h2></div><div class="small">प्रोडक्ट और रेट दुकान द्वारा अपडेट किए जाएँगे</div></div>
+  <div class="filters" id="filters"></div><div class="grid" id="grid"></div>
+  <div class="note"><b class="gold">3D PRODUCT VIEW:</b> किसी प्रोडक्ट का असली 3D व्यू दिखाने के लिए उसकी .glb या .gltf मॉडल फाइल जोड़नी होगी। अभी यह शुरुआती कैटलॉग डिजाइन है; मॉडल फाइल मिलने पर 3D व्यू सक्रिय किया जा सकता है।</div>
+</main>
+<section class="wrap" id="about"><div class="eyebrow">ABOUT US</div><h2 style="font:400 30px Georgia">BALAJI MART</h2><p class="small">आपकी रोज़मर्रा की जरूरतों और पसंदीदा खरीदारी के लिए एक ही जगह।</p></section>
+<footer><div class="logo">BALAJI MART</div>Premium Product Catalogue<br><span class="gold">Contact / WhatsApp:</span> अपना नंबर यहाँ जोड़ें<br>© BALAJI MART</footer>
+<dialog id="detail"><button class="close" onclick="document.getElementById('detail').close()">×</button><div id="detailBody"></div></dialog>
+<script>
+/* EDIT PRODUCTS HERE:
+   name = product name, category = category, price = selling price.
+   imageText can be replaced later with an actual product image.
+   model = path to a .glb file, e.g. "models/shoe.glb"
+*/
+const products = [
+ {name:"Cosmetics Collection",category:"Cosmetics",price:"रेट जल्द अपडेट होगा",imageText:"COSMETICS"},
+ {name:"Footwear Collection",category:"Footwear",price:"रेट जल्द अपडेट होगा",imageText:"FOOTWEAR"},
+ {name:"Toys & Gifts",category:"Toys & Gifts",price:"रेट जल्द अपडेट होगा",imageText:"TOYS & GIFTS"},
+ {name:"Stationery Collection",category:"Stationery",price:"रेट जल्द अपडेट होगा",imageText:"STATIONERY"},
+ {name:"General Store",category:"General Store",price:"रेट जल्द अपडेट होगा",imageText:"DAILY ESSENTIALS"},
+ {name:"Plastic & Household",category:"Household",price:"रेट जल्द अपडेट होगा",imageText:"HOUSEHOLD"}
+];
+const categories=["All",...new Set(products.map(p=>p.category))];
+let selected="All";
+function renderFilters(){document.getElementById("filters").innerHTML=categories.map(c=>`<button class="filter ${selected===c?'active':''}" onclick="selected='${c}';render()">${c}</button>`).join("")}
+function render(){renderFilters();const items=products.filter(p=>selected==="All"||p.category===selected);document.getElementById("grid").innerHTML=items.map((p)=>{const idx=products.indexOf(p);return `<article class="card"><div class="photo">${p.imageText||p.name}</div><div class="info"><div class="category">${p.category}</div><h3>${p.name}</h3><div class="price">${p.price}</div><div class="actions"><button class="primary" onclick="showDetail(${idx})">VIEW PRODUCT</button><button onclick="contact(${idx})">ENQUIRE</button></div></div></article>`}).join("")}
+function showDetail(i){const p=products[i];document.getElementById("detailBody").innerHTML=`<div class="category">${p.category}</div><h2 style="font:400 28px Georgia">${p.name}</h2><div class="viewer">${p.model?`<model-viewer src="${p.model}" camera-controls auto-rotate shadow-intensity="1" style="width:100%;height:100%"></model-viewer>`:"3D मॉडल अभी जोड़ा नहीं गया है।<br>इस प्रोडक्ट की .glb फाइल जोड़ने पर यहाँ 3D view दिखेगा।"}</div><p class="price">${p.price}</p><p class="small">प्रोडक्ट की उपलब्धता और ऑर्डर के लिए दुकान से संपर्क करें।</p>`;document.getElementById("detail").showModal()}
+function contact(i){const p=products[i];const phone="";const msg=encodeURIComponent("नमस्ते, मुझे "+p.name+" के बारे में जानकारी चाहिए।");if(phone){window.open("https://wa.me/"+phone+"?text="+msg,"_blank")}else{alert("पहले HTML में WhatsApp नंबर जोड़ें।")}}
+render();
+</script>
+</body></html>
