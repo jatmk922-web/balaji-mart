@@ -63,4 +63,13 @@ function showDetail(i){const p=products[i];document.getElementById("detailBody")
 function contact(i){const p=products[i];const phone="";const msg=encodeURIComponent("नमस्ते, मुझे "+p.name+" के बारे में जानकारी चाहिए।");if(phone){window.open("https://wa.me/"+phone+"?text="+msg,"_blank")}else{alert("पहले HTML में WhatsApp नंबर जोड़ें।")}}
 render();
 </script>
+
+<script type="module">
+  import { auth, db } from "./firebase.js";
+
+  console.log("BALAJI MART Firebase Connected!");
+
+  window.firebaseAuth = auth;
+  window.firebaseDB = db;
+</script>
 </body></html>
