@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BALAJI MART - Admin Panel</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b0b0c;color:#fff;
+ font-family:Arial,sans-serif;padding:20px
+}
+.container{max-width:650px;margin:auto}
+h1{color:#d7b46a;text-align:center}
+.card{
+ background:#151516;padding:20px;
+ border:1px solid #39332a;margin:18px 0;
+ border-radius:10px
+}
+input,button{
+ width:100%;padding:13px;margin:7px 0;
+ border-radius:5px;border:1px solid #555;
+ font-size:15px
+}
+input{background:#222;color:white}
+button{
+ background:#d7b46a;color:#17110a;
+ font-weight:bold;border:0;cursor:pointer
+}
+.delete{background:#b83232;color:white}
+.edit{background:#777;color:white}
+.hidden{display:none}
+.product{
+ padding:13px;border-bottom:1px solid #444
+}
+.small{color:#aaa;font-size:13px}
+#message{color:#d7b46a}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>BALAJI MART</h1>
+<p style="text-align:center">SECURE ADMIN PANEL</p>
+
+<div class="card" id="loginBox">
+<h2>Admin Login</h2>
+
+<input id="email" type="email"
+placeholder="Admin Email" required>
+
+<input id="password" type="password"
+placeholder="Admin Password" required>
+
+<button id="loginBtn">LOGIN</button>
+<p id="loginMessage"></p>
+</div>
+
+<div id="adminBox" class="hidden">
+
+<div class="card">
+<h2>Welcome Admin</h2>
+<button id="logoutBtn">LOGOUT</button>
+</div>
+
+<div class="card">
+<h2 id="formTitle">Add New Product</h2>
+
+<form id="productForm">
+
+<input id="name" placeholder="Product Name" required>
+
+<input id="category" placeholder="Category" required>
+
+<input id="price" placeholder="Product Price" required>
+
+<input id="imageText" placeholder="Photo Text">
+
+<input id="model" placeholder="3D Model URL (Optional)">
+
+<button type="submit" id="saveBtn">
+SAVE PRODUCT
+</button>
+
+<button type="button" id="cancelBtn" class="edit hidden">
+CANCEL EDIT
+</button>
+
+</form>
+
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h2>Manage Products</h2>
+<div id="productList">Loading...</div>
+</div>
+
+</div>
+</div>
+
+<script type="module">
+
+import {auth,db} from "./firebase.js";
+
+import {
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+import {
+ collection,
+ addDoc,
+ getDocs,
+ updateDoc,
+ deleteDoc,
+ doc
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+const ADMIN_UID = "hXXCq8zTwnaWZTRA7ki5FdCLejX2";
+
+const loginBox=document.getElementById("loginBox");
+const adminBox=document.getElementById("adminBox");
+const loginMessage=document.getElementById("loginMessage");
+const message=document.getElementById("message");
+const productList=document.getElementById("productList");
+const form=document.getElementById("productForm");
+
+let editId=null;
+
+document.getElementById("loginBtn").onclick=async()=>{
+
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ loginMessage.textContent="Checking...";
+
+ try{
+  const result=await signInWithEmailAndPassword(auth,email,password);
+
+  if(result.user.uid!==ADMIN_UID){
+   await signOut(auth);
+   loginMessage.textContent="Access Denied!";
+   return;
+  }
+
+  loginMessage.textContent="Login successful!";
+
+ }catch(error){
+  loginMessage.textContent="Login failed: "+error.message;
+ }
+};
+
+onAuthStateChanged(auth,async(user)=>{
+
+ if(user && user.uid===ADMIN_UID){
+  loginBox.classList.add("hidden");
+  adminBox.classList.remove("hidden");
+  await loadProducts();
+ }else{
+  loginBox.classList.remove("hidden");
+  adminBox.classList.add("hidden");
+ }
+
+});
+
+document.getElementById("logoutBtn").onclick=async()=>{
+ await signOut(auth);
+};
+
+form.onsubmit=async(e)=>{
+
+ e.preventDefault();
+
+ const data={
+  name:document.getElementById("name").value.trim(),
+  category:document.getElementById("category").value.trim(),
+  price:document.getElementById("price").value.trim(),
+  imageText:document.getElementById("imageText").value.trim(),
+  model:document.getElementById("model").value.trim()
+ };
+
+ try{
+
+  if(auth.currentUser?.uid!==ADMIN_UID){
+   throw new Error("Admin permission required");
+  }
+
+  if(editId){
+   await updateDoc(doc(db,"products",editId),data);
+   message.textContent="Product Updated Successfully!";
+  }else{
+   await addDoc(collection(db,"products"),data);
+   message.textContent="Product Added Successfully!";
+  }
+
+  form.reset();
+  editId=null;
+  document.getElementById("formTitle").textContent="Add New Product";
+  document.getElementById("saveBtn").textContent="SAVE PRODUCT";
+  document.getElementById("cancelBtn").classList.add("hidden");
+
+  await loadProducts();
+
+ }catch(error){
+  message.textContent="Error: "+error.message;
+ }
+};
+
+async function loadProducts(){
+
+ productList.textContent="Loading...";
+
+ try{
+
+  const snapshot=await getDocs(collection(db,"products"));
+  productList.replaceChildren();
+
+  if(snapshot.empty){
+   productList.textContent="No products found.";
+   return;
+  }
+
+  snapshot.forEach((item)=>{
+
+   const p=item.data();
+
+   const box=document.createElement("div");
+   box.className="product";
+
+   const title=document.createElement("b");
+   title.textContent=p.name||"Unnamed Product";
+
+   const details=document.createElement("p");
+   details.className="small";
+   details.textContent=(p.category||"")+" | "+(p.price||"");
+
+   const edit=document.createElement("button");
+   edit.className="edit";
+   edit.textContent="EDIT";
+
+   edit.onclick=()=>{
+    editId=item.id;
+    document.getElementById("name").value=p.name||"";
+    document.getElementById("category").value=p.category||"";
+    document.getElementById("price").value=p.price||"";
+    document.getElementById("imageText").value=p.imageText||"";
+    document.getElementById("model").value=p.model||"";
+
+    document.getElementById("formTitle").textContent="Edit Product";
+    document.getElementById("saveBtn").textContent="UPDATE PRODUCT";
+    document.getElementById("cancelBtn").classList.remove("hidden");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+   };
+
+   const remove=document.createElement("button");
+   remove.className="delete";
+   remove.textContent="DELETE";
+
+   remove.onclick=async()=>{
+    if(!confirm("Delete this product?"))return;
+
+    try{
+     await deleteDoc(doc(db,"products",item.id));
+     await loadProducts();
+     message.textContent="Product Deleted!";
+    }catch(error){
+     message.textContent="Error: "+error.message;
+    }
+   };
+
+   box.append(title,details,edit,remove);
+   productList.appendChild(box);
+
+  });
+
+ }catch(error){
+  productList.textContent="Error: "+error.message;
+ }
+
+}
+
+document.getElementById("cancelBtn").onclick=()=>{
+ form.reset();
+ editId=null;
+ document.getElementById("formTitle").textContent="Add New Product";
+ document.getElementById("saveBtn").textContent="SAVE PRODUCT";
+ document.getElementById("cancelBtn").classList.add("hidden");
+};
+
+</script>
+</body>
+</html>
