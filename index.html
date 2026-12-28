@@ -116,7 +116,9 @@ function render() {
     const i = products.indexOf(p);
     return `
       <article class="card">
-        <div class="photo">${safe(p.imageText || p.name)}</div>
+        <div class="photo">
+${p.imageUrl ? `<img src="${safe(p.imageUrl)}" style="width:100%;height:100%;object-fit:contain;">` : safe(p.imageText || p.name)}
+</div>
         <div class="info">
           <div class="category">${safe(p.category)}</div>
           <h3>${safe(p.name)}</h3>
