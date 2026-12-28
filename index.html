@@ -65,11 +65,122 @@ render();
 </script>
 
 <script type="module">
-  import { auth, db } from "./firebase.js";
+import { db } from "./firebase.js";
 
-  console.log("BALAJI MART Firebase Connected!");
+import {
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
-  window.firebaseAuth = auth;
-  window.firebaseDB = db;
+const defaultProducts = [
+  {name:"Cosmetics Collection",category:"Cosmetics",price:"रेट जल्द अपडेट होगा",imageText:"COSMETICS"},
+  {name:"Footwear Collection",category:"Footwear",price:"रेट जल्द अपडेट होगा",imageText:"FOOTWEAR"},
+  {name:"Toys & Gifts",category:"Toys & Gifts",price:"रेट जल्द अपडेट होगा",imageText:"TOYS & GIFTS"},
+  {name:"Stationery Collection",category:"Stationery",price:"रेट जल्द अपडेट होगा",imageText:"STATIONERY"},
+  {name:"General Store",category:"General Store",price:"रेट जल्द अपडेट होगा",imageText:"DAILY ESSENTIALS"},
+  {name:"Plastic & Household",category:"Household",price:"रेट जल्द अपडेट होगा",imageText:"HOUSEHOLD"}
+];
+
+let products = [...defaultProducts];
+let selected = "All";
+
+function safe(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function render() {
+  const filters = document.getElementById("filters");
+  const grid = document.getElementById("grid");
+
+  const categories = ["All", ...new Set(products.map(p => p.category))];
+
+  filters.innerHTML = categories.map(c =>
+    `<button class="filter ${selected === c ? "active" : ""}" data-cat="${safe(c)}">${safe(c)}</button>`
+  ).join("");
+
+  filters.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selected = btn.dataset.cat;
+      render();
+    });
+  });
+
+  const visible = products.filter(p =>
+    selected === "All" || p.category === selected
+  );
+
+  grid.innerHTML = visible.map(p => {
+    const i = products.indexOf(p);
+    return `
+      <article class="card">
+        <div class="photo">${safe(p.imageText || p.name)}</div>
+        <div class="info">
+          <div class="category">${safe(p.category)}</div>
+          <h3>${safe(p.name)}</h3>
+          <div class="price">₹${safe(p.price)}</div>
+          <div class="actions">
+            <button class="primary" data-view="${i}">VIEW PRODUCT</button>
+            <button data-contact="${i}">ENQUIRE</button>
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+
+  grid.querySelectorAll("[data-view]").forEach(btn => {
+    btn.addEventListener("click", () => showDetail(Number(btn.dataset.view)));
+  });
+
+  grid.querySelectorAll("[data-contact]").forEach(btn => {
+    btn.addEventListener("click", () => contact(Number(btn.dataset.contact)));
+  });
+}
+
+function showDetail(i) {
+  const p = products[i];
+
+  document.getElementById("detailBody").innerHTML = `
+    <div class="category">${safe(p.category)}</div>
+    <h2>${safe(p.name)}</h2>
+    <p class="price">₹${safe(p.price)}</p>
+    <p>ऑर्डर के लिए दुकान से संपर्क करें।</p>
+  `;
+
+  document.getElementById("detail").showModal();
+}
+
+function contact(i) {
+  alert("BALAJI MART: " + products[i].name);
+}
+
+async function loadProducts() {
+  const grid = document.getElementById("grid");
+  grid.textContent = "Products लोड हो रहे हैं...";
+
+  try {
+    const snapshot = await getDocs(collection(db, "products"));
+
+    const firebaseProducts = snapshot.docs.map(d => ({
+      ...d.data(),
+      firebaseId: d.id
+    }));
+
+    products = [...defaultProducts, ...firebaseProducts];
+
+    render();
+
+    console.log("Firebase Products Loaded:", firebaseProducts.length);
+
+  } catch (error) {
+    console.error(error);
+    grid.textContent = "Firebase Error: " + error.message;
+  }
+}
+
+render();
+loadProducts();
 </script>
-</body></html>
+</body>
+</html>
