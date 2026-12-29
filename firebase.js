@@ -9,6 +9,11 @@ import {
   getFirestore
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
+import {
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app-check.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyCAmyoDuNGwZ6qKnor22TWpMVtslYwO2FA",
   authDomain: "balaji-mart-dbd75.firebaseapp.com",
@@ -19,6 +24,14 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+
+// Firebase App Check
+initializeAppCheck(app, {
+  provider: new ReCaptchaEnterpriseProvider(
+    "PASTE_YOUR_SITE_KEY_ID_HERE"
+  ),
+  isTokenAutoRefreshEnabled: true
+});
 
 export const auth = getAuth(app);
 export const db = getFirestore(app);
