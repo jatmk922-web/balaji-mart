@@ -1,300 +1,50 @@
-
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BALAJI MART - Admin Panel</title>
-
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BALAJI MART Admin</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#0b0b0c;color:#fff;
- font-family:Arial,sans-serif;padding:20px
-}
-.container{max-width:650px;margin:auto}
-h1{color:#d7b46a;text-align:center}
-.card{
- background:#151516;padding:20px;
- border:1px solid #39332a;margin:18px 0;
- border-radius:10px
-}
-input,button{
- width:100%;padding:13px;margin:7px 0;
- border-radius:5px;border:1px solid #555;
- font-size:15px
-}
-input{background:#222;color:white}
-button{
- background:#d7b46a;color:#17110a;
- font-weight:bold;border:0;cursor:pointer
-}
-.delete{background:#b83232;color:white}
-.edit{background:#777;color:white}
-.hidden{display:none}
-.product{
- padding:13px;border-bottom:1px solid #444
-}
-.small{color:#aaa;font-size:13px}
-#message{color:#d7b46a}
-</style>
-</head>
-
-<body>
-<div class="container">
-
-<h1>BALAJI MART</h1>
-<p style="text-align:center">SECURE ADMIN PANEL</p>
-
-<div class="card" id="loginBox">
-<h2>Admin Login</h2>
-
-<input id="email" type="email"
-placeholder="Admin Email" required>
-
-<input id="password" type="password"
-placeholder="Admin Password" required>
-
-<button id="loginBtn">LOGIN</button>
-<p id="loginMessage"></p>
-</div>
-
-<div id="adminBox" class="hidden">
-
-<div class="card">
-<h2>Welcome Admin</h2>
-<button id="logoutBtn">LOGOUT</button>
-</div>
-
-<div class="card">
-<h2 id="formTitle">Add New Product</h2>
-
-<form id="productForm">
-
-<input id="name" placeholder="Product Name" required>
-
-<input id="category" placeholder="Category" required>
-
-<input id="price" placeholder="Product Price" required>
-
-<input id="imageText" placeholder="Photo Text">
-<input id="imageUrl" placeholder="Product Photo URL">
-<input id="model" placeholder="3D Model URL (Optional)">
-
-<button type="submit" id="saveBtn">
-SAVE PRODUCT
-</button>
-
-<button type="button" id="cancelBtn" class="edit hidden">
-CANCEL EDIT
-</button>
-
-</form>
-
-<p id="message"></p>
-</div>
-
-<div class="card">
-<h2>Manage Products</h2>
-<div id="productList">Loading...</div>
-</div>
-
-</div>
-</div>
-
+*{box-sizing:border-box}body{margin:0;background:#101512;color:#edf7f0;font-family:Arial;padding:16px}.wrap{max-width:1100px;margin:auto}h1{color:#d7b46a}section{background:#1b241e;border:1px solid #35483b;border-radius:13px;padding:15px;margin:14px 0}
+input,select,textarea{padding:10px;border-radius:8px;border:1px solid #526657;background:#101a13;color:white;width:100%;margin:4px 0}button{background:#d7b46a;color:#161b16;border:0;padding:10px 13px;border-radius:8px;font-weight:bold;margin:4px;cursor:pointer}.red{background:#b84b4b;color:white}.green{background:#17865c;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}.muted{color:#a8b8aa;font-size:13px}.item{padding:12px;border:1px solid #425344;border-radius:10px;margin:8px 0;overflow-wrap:anywhere}.hidden{display:none}.stat{font-size:22px;color:#d7b46a;font-weight:bold}a{color:#8edbb5}
+</style></head><body><div class="wrap"><h1>⚙ BALAJI MART — Admin Panel</h1>
+<section id="login"><h2>Admin Login</h2><input id="email" type="email" placeholder="Admin Email"><input id="password" type="password" placeholder="Password"><button id="loginBtn">Login</button><p id="loginMsg" class="muted"></p></section>
+<div id="app" class="hidden">
+<section><div style="display:flex;justify-content:space-between;align-items:center"><h2>Dashboard</h2><button id="logout">Logout</button></div><div class="grid" id="stats"></div></section>
+<section><h2>प्रोडक्ट जोड़ें / अपडेट करें</h2><input id="pid" placeholder="Product ID (नया छोड़ दें)"><div class="grid"><input id="pname" placeholder="नाम"><input id="pcat" placeholder="कैटेगरी"><input id="price" type="number" min="0" placeholder="Selling Price ₹"><input id="stock" type="number" min="0" placeholder="Stock मात्रा"><input id="unit" placeholder="Unit: kg / litre / piece"><input id="step" type="number" min="0.001" step="0.001" placeholder="Quantity Step"><input id="minq" type="number" min="0.001" step="0.001" placeholder="Minimum Quantity"><input id="maxq" type="number" min="0" step="0.001" placeholder="Maximum Quantity (optional)"><input id="image" placeholder="Image URL"><input id="model" placeholder="3D Model URL (optional)"><input id="cost" type="number" min="0" placeholder="Purchase Cost ₹ (private)"></div><button id="saveProduct">Save Product</button><button id="clearProduct">Clear</button><p class="muted">Purchase cost केवल Admin की privateProducts collection में रखा जाता है; ग्राहक इसे नहीं देख सकते।</p><div id="productList"></div></section>
+<section><h2>ऑर्डर मैनेजमेंट</h2><div class="grid"><input id="orderSearch" placeholder="मोबाइल / ऑर्डर ID"><select id="orderStatus"><option value="">सभी स्टेटस</option><option>Pending</option><option>Confirmed</option><option>Cancelled</option></select><input id="orderDate" type="date"></div><button id="refreshOrders">Refresh Orders</button><div id="orders"></div></section>
+<section><h2>खर्च दर्ज करें</h2><div class="grid"><input id="expenseAmount" type="number" min="0" placeholder="राशि ₹"><input id="expenseCategory" placeholder="खर्च कैटेगरी"><input id="expenseDate" type="date"><input id="expenseNote" placeholder="विवरण"></div><button id="addExpense">खर्च सेव करें</button><div id="expenseList"></div></section>
+<section><h2>सेटिंग्स / ध्यान दें</h2><p class="muted">होम डिलीवरी अभी बंद है। दुकान के सही latitude/longitude और UPI ID मिलने पर customer website में सेट करके चालू किया जाएगा। Delivery rate ₹5/km और अधिकतम दूरी 10 km तय है।</p></section>
+</div></div>
 <script type="module">
-
-import {auth,db} from "./firebase.js";
-
-import {
- signInWithEmailAndPassword,
- onAuthStateChanged,
- signOut
-} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
-
-import {
- collection,
- addDoc,
- getDocs,
- updateDoc,
- deleteDoc,
- doc
-} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
-
-const ADMIN_UID = "hXXCq8zTwnaWZTRA7ki5FdCLejX2";
-
-const loginBox=document.getElementById("loginBox");
-const adminBox=document.getElementById("adminBox");
-const loginMessage=document.getElementById("loginMessage");
-const message=document.getElementById("message");
-const productList=document.getElementById("productList");
-const form=document.getElementById("productForm");
-
-let editId=null;
-
-document.getElementById("loginBtn").onclick=async()=>{
-
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
-
- loginMessage.textContent="Checking...";
-
- try{
-  const result=await signInWithEmailAndPassword(auth,email,password);
-
-  if(result.user.uid!==ADMIN_UID){
-   await signOut(auth);
-   loginMessage.textContent="Access Denied!";
-   return;
-  }
-
-  loginMessage.textContent="Login successful!";
-
- }catch(error){
-  loginMessage.textContent="Login failed: "+error.message;
- }
-};
-
-onAuthStateChanged(auth,async(user)=>{
-
- if(user && user.uid===ADMIN_UID){
-  loginBox.classList.add("hidden");
-  adminBox.classList.remove("hidden");
-  await loadProducts();
- }else{
-  loginBox.classList.remove("hidden");
-  adminBox.classList.add("hidden");
- }
-
-});
-
-document.getElementById("logoutBtn").onclick=async()=>{
- await signOut(auth);
-};
-
-form.onsubmit=async(e)=>{
-
- e.preventDefault();
-
- const data={
-  name:document.getElementById("name").value.trim(),
-  category:document.getElementById("category").value.trim(),
-  price:document.getElementById("price").value.trim(),
-  imageText:document.getElementById("imageText").value.trim(),
-imageUrl:document.getElementById("imageUrl").value.trim(),
-  model:document.getElementById("model").value.trim()
- };
-
- try{
-
-  if(auth.currentUser?.uid!==ADMIN_UID){
-   throw new Error("Admin permission required");
-  }
-
-  if(editId){
-   await updateDoc(doc(db,"products",editId),data);
-   message.textContent="Product Updated Successfully!";
-  }else{
-   await addDoc(collection(db,"products"),data);
-   message.textContent="Product Added Successfully!";
-  }
-
-  form.reset();
-  editId=null;
-  document.getElementById("formTitle").textContent="Add New Product";
-  document.getElementById("saveBtn").textContent="SAVE PRODUCT";
-  document.getElementById("cancelBtn").classList.add("hidden");
-
-  await loadProducts();
-
- }catch(error){
-  message.textContent="Error: "+error.message;
- }
-};
-
-async function loadProducts(){
-
- productList.textContent="Loading...";
-
- try{
-
-  const snapshot=await getDocs(collection(db,"products"));
-  productList.replaceChildren();
-
-  if(snapshot.empty){
-   productList.textContent="No products found.";
-   return;
-  }
-
-  snapshot.forEach((item)=>{
-
-   const p=item.data();
-
-   const box=document.createElement("div");
-   box.className="product";
-
-   const title=document.createElement("b");
-   title.textContent=p.name||"Unnamed Product";
-
-   const details=document.createElement("p");
-   details.className="small";
-   details.textContent=(p.category||"")+" | "+(p.price||"");
-
-   const edit=document.createElement("button");
-   edit.className="edit";
-   edit.textContent="EDIT";
-
-   edit.onclick=()=>{
-    editId=item.id;
-    document.getElementById("name").value=p.name||"";
-    document.getElementById("category").value=p.category||"";
-    document.getElementById("price").value=p.price||"";
-    document.getElementById("imageText").value=p.imageText||"";
-document.getElementById("imageUrl").value=p.imageUrl||"";
-    document.getElementById("model").value=p.model||"";
-
-    document.getElementById("formTitle").textContent="Edit Product";
-    document.getElementById("saveBtn").textContent="UPDATE PRODUCT";
-    document.getElementById("cancelBtn").classList.remove("hidden");
-
-    window.scrollTo({top:0,behavior:"smooth"});
-   };
-
-   const remove=document.createElement("button");
-   remove.className="delete";
-   remove.textContent="DELETE";
-
-   remove.onclick=async()=>{
-    if(!confirm("Delete this product?"))return;
-
-    try{
-     await deleteDoc(doc(db,"products",item.id));
-     await loadProducts();
-     message.textContent="Product Deleted!";
-    }catch(error){
-     message.textContent="Error: "+error.message;
-    }
-   };
-
-   box.append(title,details,edit,remove);
-   productList.appendChild(box);
-
-  });
-
- }catch(error){
-  productList.textContent="Error: "+error.message;
- }
-
-}
-
-document.getElementById("cancelBtn").onclick=()=>{
- form.reset();
- editId=null;
- document.getElementById("formTitle").textContent="Add New Product";
- document.getElementById("saveBtn").textContent="SAVE PRODUCT";
- document.getElementById("cancelBtn").classList.add("hidden");
-};
-
-</script>
-</body>
-</html>
+import{auth,db}from"./firebase.js";
+import{signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import{collection,doc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,orderBy,serverTimestamp,runTransaction,getDoc}from"https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+const ADMIN_UID="hXXCq8zTwnaWZTRA7ki5FdCLejX2", $=id=>document.getElementById(id);
+let orders=[],products=[];
+$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value);$("loginMsg").textContent="Login सफल"}catch(e){$("loginMsg").textContent="Login नहीं हुआ: "+e.message}};
+onAuthStateChanged(auth,async u=>{if(u&&u.uid===ADMIN_UID){$("login").classList.add("hidden");$("app").classList.remove("hidden");await refreshAll()}else{$("login").classList.remove("hidden");$("app").classList.add("hidden");if(u)await signOut(auth)}});
+$("logout").onclick=()=>signOut(auth);
+function val(id){return $(id).value.trim()}function money(n){return "₹"+Number(n||0).toFixed(2)}
+async function refreshAll(){await Promise.all([loadProducts(),loadOrders(),loadExpenses()]);dashboard()}
+async function loadProducts(){const s=await getDocs(collection(db,"products"));products=s.docs.map(d=>({id:d.id,...d.data()}));$("productList").innerHTML=products.map(p=>`<div class="item"><b>${p.name||"नाम नहीं"}</b> · ${money(p.price)} · Stock ${p.stock??"सेट नहीं"} ${p.unit||""}<br><button data-edit="${p.id}">Edit</button><button class="red" data-del="${p.id}">Delete</button></div>`).join("");$("productList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProduct(b.dataset.edit));$("productList").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>removeProduct(b.dataset.del))}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$("pid").value=id;$("pname").value=p.name||"";$("pcat").value=p.category||"";$("price").value=p.price??"";$("stock").value=p.stock??"";$("unit").value=p.unit||"piece";$("step").value=p.quantityStep??1;$("minq").value=p.minQuantity??p.quantityStep??1;$("maxq").value=p.maxQuantity??"";$("image").value=p.imageUrl||"";$("model").value=p.modelUrl||"";getDoc(doc(db,"privateProducts",id)).then(s=>$("cost").value=s.exists()?s.data().purchasePrice??"": "")}
+async function removeProduct(id){if(!confirm("क्या यह प्रोडक्ट हटाना है?"))return;await deleteDoc(doc(db,"products",id));await deleteDoc(doc(db,"privateProducts",id));await loadProducts()}
+$("clearProduct").onclick=()=>["pid","pname","pcat","price","stock","unit","step","minq","maxq","image","model","cost"].forEach(id=>$(id).value="");
+$("saveProduct").onclick=async()=>{const name=val("pname"),price=Number(val("price")),stock=Number(val("stock")),step=Number(val("step")||1),min=Number(val("minq")||step);if(!name||!Number.isFinite(price)||price<0||!Number.isFinite(stock)||stock<0||step<=0||min<=0){alert("नाम, कीमत, स्टॉक और मात्रा सही भरें।");return}
+const id=val("pid")||("p"+Date.now());const data={name,category:val("pcat"),price,stock,unit:val("unit")||"piece",quantityStep:step,minQuantity:min,maxQuantity:val("maxq")?Number(val("maxq")):null,imageUrl:val("image"),modelUrl:val("model"),updatedAt:serverTimestamp()};
+try{await setDoc(doc(db,"products",id),data,{merge:true});if(val("cost")!=="")await setDoc(doc(db,"privateProducts",id),{purchasePrice:Number(val("cost")),updatedAt:serverTimestamp()},{merge:true});alert("प्रोडक्ट सेव हो गया");$("clearProduct").click();await loadProducts()}catch(e){alert("Save error: "+e.message)}};
+async function loadOrders(){try{const s=await getDocs(query(collection(db,"orders"),orderBy("createdAt","desc")));orders=s.docs.map(d=>({id:d.id,...d.data()}));renderOrders()}catch(e){$("orders").textContent="ऑर्डर लोड नहीं हुए: "+e.message}}
+function renderOrders(){const q=val("orderSearch"),st=val("orderStatus"),date=val("orderDate");const list=orders.filter(o=>(!q||o.id.toLowerCase().includes(q.toLowerCase())||String(o.phone||"").includes(q))&&(!st||o.status===st)&&(!date||o.createdAt?.toDate?.().toISOString().slice(0,10)===date));$("orders").innerHTML=list.map(o=>`<div class="item"><b>${o.id}</b> · <span class="stat">${o.status}</span><br>${o.customerName||""} · ${o.phone||""}<br>${o.address||""}<br>${(o.items||[]).map(i=>`${i.name} × ${i.quantity} ${i.unit} = ${money(i.lineTotal)}`).join("<br>")}<br>कुल ${money(o.total)} · ${o.fulfillment||""} · ${o.paymentMethod||""}<br><a href="tel:${o.phone}">Call</a> · <a target="_blank" href="https://wa.me/91${o.phone}?text=${encodeURIComponent("BALAJI MART ऑर्डर "+o.id+" का स्टेटस: "+o.status)}">WhatsApp</a><br><button class="green" data-confirm="${o.id}">Confirm</button><button class="red" data-cancel="${o.id}">Cancel</button></div>`).join("")||"कोई ऑर्डर नहीं";$("orders").querySelectorAll("[data-confirm]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.confirm,"Confirmed"));$("orders").querySelectorAll("[data-cancel]").forEach(b=>b.onclick=()=>changeStatus(b.dataset.cancel,"Cancelled"))}
+async function changeStatus(id,next){try{await runTransaction(db,async tx=>{const or=doc(db,"orders",id),os=await tx.get(or);if(!os.exists())throw Error("Order नहीं मिला");const o=os.data(),prev=o.status;if(prev===next)return;
+const shouldDeduct=next==="Confirmed"&&prev!=="Confirmed";
+const shouldRestore=next==="Cancelled"&&prev==="Confirmed"&&!o.stockRestored;
+const productRefs=(o.items||[]).map(item=>doc(db,"products",item.productId));
+const productSnaps=[];
+if(shouldDeduct||shouldRestore){for(const pr of productRefs)productSnaps.push(await tx.get(pr));}
+if(shouldDeduct){for(let i=0;i<(o.items||[]).length;i++){const item=o.items[i],ps=productSnaps[i];if(!ps.exists())throw Error("Product missing: "+item.name);if(Number(ps.data().stock||0)<Number(item.quantity))throw Error("स्टॉक कम है: "+item.name);}}
+if(shouldDeduct){for(let i=0;i<(o.items||[]).length;i++){const item=o.items[i],ps=productSnaps[i];tx.update(productRefs[i],{stock:Number(ps.data().stock||0)-Number(item.quantity)});}}
+if(shouldRestore){for(let i=0;i<(o.items||[]).length;i++){const item=o.items[i],ps=productSnaps[i];if(ps.exists())tx.update(productRefs[i],{stock:Number(ps.data().stock||0)+Number(item.quantity)});}}
+tx.update(or,{status:next,stockRestored:next==="Confirmed"?false:(shouldRestore?true:(o.stockRestored||false)),statusUpdatedAt:serverTimestamp()});
+if(o.trackingToken){tx.set(doc(db,"tracking",o.trackingToken),{orderId:id,status:next},{merge:true})}
+});await loadOrders();dashboard();alert("Order status updated")}catch(e){alert("Status update नहीं हुआ: "+e.message)}}
+$("refreshOrders").onclick=loadOrders;$("orderSearch").oninput=renderOrders;$("orderStatus").onchange=renderOrders;$("orderDate").onchange=renderOrders;
+let expenses=[];async function loadExpenses(){const s=await getDocs(query(collection(db,"expenses"),orderBy("date","desc")));expenses=s.docs.map(d=>({id:d.id,...d.data()}));$("expenseList").innerHTML=expenses.map(e=>`<div class="item">${e.date||""} · ${e.category||""} · ${money(e.amount)} · ${e.note||""}</div>`).join("")}
+$("addExpense").onclick=async()=>{const amount=Number(val("expenseAmount"));if(!(amount>0)||!val("expenseDate")){alert("राशि और तारीख भरें");return}await addDoc(collection(db,"expenses"),{amount,category:val("expenseCategory"),date:val("expenseDate"),note:val("expenseNote"),createdAt:serverTimestamp()});["expenseAmount","expenseCategory","expenseDate","expenseNote"].forEach(x=>$(x).value="");await loadExpenses();dashboard()};
+function dashboard(){const now=new Date(),today=now.toISOString().slice(0,10),month=today.slice(0,7);const confirmed=orders.filter(o=>o.status==="Confirmed"),sum=arr=>arr.reduce((a,o)=>a+Number(o.total||0),0),todaySales=sum(confirmed.filter(o=>o.createdAt?.toDate?.().toISOString().slice(0,10)===today)),monthSales=sum(confirmed.filter(o=>o.createdAt?.toDate?.().toISOString().slice(0,7)===month)),exp=expenses.filter(e=>(e.date||"").slice(0,7)===month).reduce((a,e)=>a+Number(e.amount||0),0);$("stats").innerHTML=[["आज की Confirmed बिक्री",money(todaySales)],["इस महीने की बिक्री",money(monthSales)],["Pending Orders",orders.filter(o=>o.status==="Pending").length],["Confirmed Orders",confirmed.length],["Cancelled Orders",orders.filter(o=>o.status==="Cancelled").length],["इस महीने के खर्च",money(exp)]].map(x=>`<div class="item">${x[0]}<div class="stat">${x[1]}</div></div>`).join("")}
+</script></body></html>
