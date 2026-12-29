@@ -108,12 +108,15 @@ background:#e9f4ee;
 display:grid;
 place-items:center;
 color:#8aa99a;
-font-size:42px
+font-size:42px;
+overflow:hidden
 }
 .photo img{
+display:block;
 width:100%;
 height:100%;
-object-fit:cover
+object-fit:contain;
+background:#fff
 }
 .info{padding:12px}
 .name{font-weight:750;min-height:42px}
@@ -231,7 +234,6 @@ border-radius:10px
 <section id="cartSection" class="cart hidden">
 
 <h3 style="margin-top:0">आपकी खरीदारी</h3>
-
 <div id="cartItems"></div>
 
 <div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:800">
@@ -296,13 +298,7 @@ serverTimestamp
 
 const WHATSAPP_NUMBER="918000058244";
 const UPI_ID="";
-
 const MIN_ORDER_AMOUNT=500;
-
-const SHOP_LATITUDE=null;
-const SHOP_LONGITUDE=null;
-const DELIVERY_RADIUS_KM=10;
-const DELIVERY_RATE_PER_KM=5;
 
 let allProducts=[];
 let cart=new Map();
@@ -324,6 +320,22 @@ return String(s??"").replace(/[&<>"']/g,c=>({
 
 function productName(p){
 return p.name||p.title||"उत्पाद";
+}
+
+// Firebase में फोटो के अलग-अलग नामों को पहचानना
+function getProductImage(p){
+let value=
+p.imageUrl||
+p.imageURL||
+p.image||
+p.photoURL||
+p.photoUrl||
+p.image_url||
+p.photo||
+p.picture||
+"";
+
+return String(value).trim();
 }
 
 function renderCategories(){
@@ -348,21 +360,32 @@ let list=allProducts.filter(p=>
 let sort=$("sort").value;
 
 if(sort==="low")list.sort((a,b)=>Number(a.price)-Number(b.price));
-
 if(sort==="high")list.sort((a,b)=>Number(b.price)-Number(a.price));
 
 $("products").innerHTML=list.map(p=>{
 
 let id=p.id;
 let qty=cart.get(id)?.quantity||0;
-let img=p.imageUrl||p.image||p.imageURL||p.photoURL||"";
+let img=getProductImage(p);
+
+console.log("BALAJI MART Product:",productName(p));
+console.log("BALAJI MART Image URL:",img);
+
+let photoHTML=img
+?`<img
+src="${safe(img)}"
+alt="${safe(productName(p))}"
+loading="lazy"
+decoding="async"
+referrerpolicy="no-referrer"
+onerror="console.error('Product image failed:',this.src);this.onerror=null;this.style.display='none';this.parentElement.textContent='🛍️';"
+>`
+:"🛍️";
 
 return `
 <article class="product">
 <div class="photo">
-${img
-?`<img loading="lazy" src="${safe(img)}" alt="${safe(productName(p))}">`
-:"🛍️"}
+${photoHTML}
 </div>
 
 <div class="info">
@@ -393,7 +416,6 @@ ${qty
 }).join("");
 
 $("noProducts").classList.toggle("hidden",list.length>0||allProducts.length>0);
-
 $("loading").classList.add("hidden");
 
 }
@@ -420,7 +442,6 @@ $("cartItems").innerHTML=rows.map(x=>`
 `).join("");
 
 let total=rows.reduce((s,x)=>s+x.price*x.quantity,0);
-
 $("cartTotal").textContent=money(total);
 
 }
@@ -428,7 +449,6 @@ $("cartTotal").textContent=money(total);
 function add(id,delta){
 
 let p=allProducts.find(x=>x.id===id);
-
 if(!p)return;
 
 let old=cart.get(id);
@@ -471,14 +491,16 @@ id:d.id,
 ...d.data()
 })).filter(p=>Number(p.stock)>0&&Number(p.price)>=0);
 
+console.log("BALAJI MART: कुल उत्पाद",allProducts.length);
+
 renderCategories();
 renderProducts();
 
 }catch(e){
 
-$("loading").textContent="उत्पाद लोड नहीं हो सके। इंटरनेट या Firebase सेटिंग जाँचें।";
+console.error("Firebase product loading error:",e);
 
-console.error(e);
+$("loading").textContent="उत्पाद लोड नहीं हो सके। इंटरनेट या Firebase सेटिंग जाँचें।";
 
 }
 
@@ -499,7 +521,6 @@ renderProducts();
 $("products").addEventListener("click",e=>{
 
 let b=e.target.closest("button");
-
 if(!b)return;
 
 if(b.dataset.add)add(b.dataset.add,1);
@@ -511,7 +532,6 @@ if(b.dataset.minus)add(b.dataset.minus,-1);
 $("cartItems").addEventListener("click",e=>{
 
 let b=e.target.closest("button");
-
 if(!b)return;
 
 if(b.dataset.cartplus)add(b.dataset.cartplus,1);
@@ -520,7 +540,6 @@ if(b.dataset.cartminus)add(b.dataset.cartminus,-1);
 });
 
 $("search").addEventListener("input",renderProducts);
-
 $("sort").addEventListener("change",renderProducts);
 
 $("fulfillment").addEventListener("change",()=>{
@@ -544,47 +563,30 @@ $("payment").value!=="UPI"||!!UPI_ID
 $("placeOrder").addEventListener("click",async()=>{
 
 let rows=[...cart.values()];
-
 let name=$("customerName").value.trim();
-
 let phone=$("phone").value.replace(/\D/g,"");
-
 let address=$("address").value.trim();
-
 let fulfillment=$("fulfillment").value;
-
 let paymentMethod=$("payment").value;
 
-if(!rows.length){
-return;
-}
+if(!rows.length)return;
 
 if(!name||!/^[6-9]\d{9}$/.test(phone)){
-
 alert("कृपया नाम और सही 10 अंकों का मोबाइल नंबर भरें।");
-
 return;
-
 }
 
 if(fulfillment==="delivery"){
-
 alert("होम डिलीवरी अभी सक्रिय नहीं है। कृपया दुकान से सामान प्राप्त करें।");
-
 return;
-
 }
 
 if(paymentMethod==="UPI"&&!UPI_ID){
-
 alert("UPI अभी सक्रिय नहीं है। कृपया कैश ऑन डिलीवरी चुनें।");
-
 return;
-
 }
 
 // न्यूनतम ऑर्डर ₹500 की जाँच
-
 let total=rows.reduce((s,x)=>s+x.price*x.quantity,0);
 
 if(total<MIN_ORDER_AMOUNT){
@@ -600,7 +602,6 @@ alert(
 );
 
 return;
-
 }
 
 let token=crypto.randomUUID().replaceAll("-","");
@@ -613,13 +614,11 @@ address,
 note:$("note").value.trim(),
 
 items:rows.map(x=>({
-
 productId:x.id,
 name:x.name,
 price:x.price,
 quantity:x.quantity,
 unit:x.unit
-
 })),
 
 subtotal:total,
@@ -635,7 +634,6 @@ createdAt:serverTimestamp()
 };
 
 $("placeOrder").disabled=true;
-
 $("message").textContent="ऑर्डर बनाया जा रहा है…";
 
 try{
@@ -643,17 +641,14 @@ try{
 let batch=writeBatch(db);
 
 let orderRef=doc(collection(db,"orders"));
-
 let trackRef=doc(db,"tracking",token);
 
 batch.set(orderRef,order);
 
 batch.set(trackRef,{
-
 orderId:orderRef.id,
 status:"Pending",
 createdAt:serverTimestamp()
-
 });
 
 await batch.commit();
@@ -688,7 +683,7 @@ renderProducts();
 renderCart();
 
 $("message").innerHTML=
-`ऑर्डर दर्ज हो गया। <a href="${track}" target="_blank">ऑर्डर ट्रैक करें</a>`;
+`ऑर्डर दर्ज हो गया। <a href="${track}" target="_blank" rel="noopener">ऑर्डर ट्रैक करें</a>`;
 
 $("customerName").value="";
 $("phone").value="";
@@ -697,7 +692,7 @@ $("note").value="";
 
 }catch(e){
 
-console.error(e);
+console.error("Order saving error:",e);
 
 $("message").textContent="ऑर्डर नहीं बन सका। कृपया दोबारा प्रयास करें।";
 
