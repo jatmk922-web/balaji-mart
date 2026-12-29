@@ -1,714 +1,91 @@
-
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#087f5b">
-<meta name="description" content="BALAJI MART - आपके नजदीक भरोसेमंद दुकान">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087f5b"><meta name="description" content="BALAJI MART - आपके नजदीक भरोसेमंद दुकान">
 <title>BALAJI MART | ऑनलाइन कैटलॉग</title>
-
 <style>
-:root{
---green:#087f5b;
---dark:#075c43;
---bg:#f4faf7;
---ink:#18352b;
---muted:#688077;
---line:#dcebe4;
---white:#fff
-}
-*{box-sizing:border-box}
-body{
-margin:0;
-background:var(--bg);
-color:var(--ink);
-font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif
-}
-header{
-background:linear-gradient(120deg,#075c43,#0b9870);
-color:white;
-padding:22px 16px 18px
-}
-.head{
-max-width:1100px;
-margin:auto;
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-flex-wrap:wrap
-}
-.brand{font-size:25px;font-weight:900;letter-spacing:.5px}
-.tag{opacity:.9;font-size:13px}
-.pill{
-border:1px solid #ffffff70;
-border-radius:30px;
-padding:8px 13px;
-font-size:13px
-}
+:root{--green:#087f5b;--dark:#075c43;--bg:#f4faf7;--ink:#18352b;--muted:#688077;--line:#dcebe4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(120deg,#075c43,#0b9870);color:white;padding:22px 16px 18px}
+.head{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:900;letter-spacing:.5px}.tag{opacity:.9;font-size:13px}
+.pill{border:1px solid #ffffff70;border-radius:30px;padding:8px 13px;font-size:13px}
 main{max-width:1100px;margin:18px auto;padding:0 14px}
-.tools{
-display:flex;
-gap:9px;
-flex-wrap:wrap;
-margin:14px 0
-}
-.tools input,.tools select{flex:1;min-width:140px}
-input,select,textarea{
-font:inherit;
-border:1px solid var(--line);
-border-radius:11px;
-padding:12px;
-background:#fff;
-color:var(--ink);
-width:100%
-}
-.categories{
-display:flex;
-gap:8px;
-overflow:auto;
-padding:2px 0 12px
-}
-.cat{
-border:1px solid var(--line);
-background:white;
-border-radius:22px;
-padding:8px 14px;
-white-space:nowrap;
-cursor:pointer
-}
-.cat.active{
-background:var(--green);
-color:white;
-border-color:var(--green)
-}
-.hero{
-background:white;
-border:1px solid var(--line);
-border-radius:18px;
-padding:18px;
-margin:12px 0
-}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
-gap:13px
-}
-.product{
-background:white;
-border:1px solid var(--line);
-border-radius:16px;
-overflow:hidden;
-box-shadow:0 4px 15px #0b684010
-}
-.photo{
-height:145px;
-background:#e9f4ee;
-display:grid;
-place-items:center;
-color:#8aa99a;
-font-size:42px;
-overflow:hidden
-}
-.photo img{
-display:block;
-width:100%;
-height:100%;
-object-fit:contain;
-background:#fff
-}
-.info{padding:12px}
-.name{font-weight:750;min-height:42px}
-.price{
-font-weight:850;
-color:var(--green);
-font-size:18px;
-margin:5px 0
-}
-.small{font-size:12px;color:var(--muted)}
-button{
-border:0;
-border-radius:11px;
-background:var(--green);
-color:white;
-font:inherit;
-font-weight:700;
-padding:11px 14px;
-cursor:pointer
-}
-button.secondary{background:#e8f4ee;color:var(--dark)}
-button:disabled{opacity:.45;cursor:not-allowed}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{padding:5px 11px}
-.cart{
-background:white;
-border:1px solid var(--line);
-border-radius:18px;
-padding:16px;
-margin:18px 0
-}
-.cartrow{
-display:flex;
-justify-content:space-between;
-gap:12px;
-padding:10px 0;
-border-bottom:1px solid var(--line)
-}
-.hidden{display:none!important}
-.empty{
-text-align:center;
-padding:36px 12px;
-color:var(--muted);
-background:white;
-border:1px dashed #bdd7ca;
-border-radius:16px
-}
-.formgrid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:10px;
-margin-top:12px
-}
-footer{
-text-align:center;
-color:var(--muted);
-font-size:12px;
-padding:24px
-}
-a{color:var(--green)}
-.notice{
-font-size:13px;
-color:#8b5a12;
-background:#fff6df;
-padding:10px;
-border-radius:10px
-}
-@media(min-width:700px){
-.product .photo{height:180px}
-}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.tools input,.tools select{flex:1;min-width:140px}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;color:var(--ink);width:100%}
+.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}
+.cat{border:1px solid var(--line);background:white;border-radius:22px;padding:8px 14px;white-space:nowrap;cursor:pointer}
+.cat.active{background:var(--green);color:white;border-color:var(--green)}
+.hero{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:13px}
+.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 15px #0b684010}
+.photo{height:145px;background:#e9f4ee;display:grid;place-items:center;color:#8aa99a;font-size:42px}
+.photo img{width:100%;height:100%;object-fit:cover}.info{padding:12px}
+.name{font-weight:750;min-height:42px}.price{font-weight:850;color:var(--green);font-size:18px;margin:5px 0}
+.small{font-size:12px;color:var(--muted)}button{border:0;border-radius:11px;background:var(--green);color:white;font:inherit;font-weight:700;padding:11px 14px;cursor:pointer}
+button.secondary{background:#e8f4ee;color:var(--dark)}button:disabled{opacity:.45;cursor:not-allowed}
+.qty{display:flex;align-items:center;gap:8px}.qty button{padding:5px 11px}.cart{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
+.cartrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hidden{display:none!important}.empty{text-align:center;padding:36px 12px;color:var(--muted);background:white;border:1px dashed #bdd7ca;border-radius:16px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+a{color:var(--green)}.notice{font-size:13px;color:#8b5a12;background:#fff6df;padding:10px;border-radius:10px}
+@media(min-width:700px){.product .photo{height:180px}}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="head">
-<div>
-<div class="brand">🛒 BALAJI MART</div>
-<div class="tag">आपकी अपनी भरोसेमंद दुकान</div>
-</div>
-<div class="pill">गुणवत्ता • भरोसा • सुविधा</div>
-</div>
-</header>
-
+<header><div class="head"><div><div class="brand">🛒 BALAJI MART</div><div class="tag">आपकी अपनी भरोसेमंद दुकान</div></div><div class="pill">गुणवत्ता • भरोसा • सुविधा</div></div></header>
 <main>
-
-<section class="hero">
-<h2 style="margin:0 0 5px">हमारे उत्पाद देखें</h2>
-<div class="small">
-पसंद का सामान चुनें और ऑर्डर भेजें।
-दुकान पर आकर सामान देखने का विकल्प भी उपलब्ध है।
-</div>
-
-<div class="tools">
-<input id="search" placeholder="उत्पाद खोजें…">
-<select id="sort">
-<option value="default">सामान्य क्रम</option>
-<option value="low">कम कीमत पहले</option>
-<option value="high">ज्यादा कीमत पहले</option>
-</select>
-</div>
-
-<div class="categories" id="categories"></div>
+<section class="hero"><h2 style="margin:0 0 5px">हमारे उत्पाद देखें</h2><div class="small">पसंद का सामान चुनें और ऑर्डर भेजें। दुकान पर आकर सामान देखने का विकल्प भी उपलब्ध है।</div>
+<div class="tools"><input id="search" placeholder="उत्पाद खोजें…"><select id="sort"><option value="default">सामान्य क्रम</option><option value="low">कम कीमत पहले</option><option value="high">ज्यादा कीमत पहले</option></select></div>
+<div class="categories" id="categories"></div></section>
+<div id="loading" class="empty">उत्पाद लोड हो रहे हैं…</div><div id="products" class="grid"></div>
+<div id="noProducts" class="empty hidden"><b>उत्पाद सूची तैयार की जा रही है।</b><br>जल्द ही यहाँ दुकान के उत्पाद दिखाई देंगे।</div>
+<section id="cartSection" class="cart hidden"><h3 style="margin-top:0">आपकी खरीदारी</h3><div id="cartItems"></div><div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:800"><span>कुल राशि</span><span id="cartTotal">₹0</span></div>
+<div class="formgrid"><input id="customerName" placeholder="आपका नाम"><input id="phone" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"><textarea id="address" placeholder="पता (होम डिलीवरी के लिए)" rows="2"></textarea><textarea id="note" placeholder="कोई विशेष निर्देश (वैकल्पिक)" rows="2"></textarea></div>
+<div class="formgrid"><select id="fulfillment"><option value="pickup">दुकान से प्राप्त करें</option><option value="delivery">होम डिलीवरी (अभी स्थान सेट होने पर)</option></select><select id="payment"><option value="COD">कैश ऑन डिलीवरी / दुकान पर भुगतान</option><option value="UPI">UPI भुगतान</option></select></div>
+<div id="deliveryNote" class="notice hidden">होम डिलीवरी की दूरी और शुल्क अभी सेट नहीं हैं। कृपया दुकान से संपर्क करें या दुकान से सामान प्राप्त करें।</div>
+<div id="upiNote" class="notice hidden">UPI सुविधा सक्रिय करने के लिए एडमिन पैनल में UPI ID सेट करनी होगी।</div>
+<p class="small">ऑर्डर भेजने के बाद WhatsApp पर विवरण खुलेगा। दुकान द्वारा पुष्टि होने पर ऑर्डर की स्थिति ट्रैक कर सकेंगे।</p>
+<button id="placeOrder" style="width:100%">WhatsApp पर ऑर्डर भेजें</button><div id="message" class="small" style="margin-top:9px"></div>
 </section>
-
-<div id="loading" class="empty">उत्पाद लोड हो रहे हैं…</div>
-<div id="products" class="grid"></div>
-
-<div id="noProducts" class="empty hidden">
-<b>उत्पाद सूची तैयार की जा रही है।</b>
-<br>जल्द ही यहाँ दुकान के उत्पाद दिखाई देंगे।
-</div>
-
-<section id="cartSection" class="cart hidden">
-
-<h3 style="margin-top:0">आपकी खरीदारी</h3>
-<div id="cartItems"></div>
-
-<div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:800">
-<span>कुल राशि</span>
-<span id="cartTotal">₹0</span>
-</div>
-
-<div class="formgrid">
-<input id="customerName" placeholder="आपका नाम">
-<input id="phone" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
-<textarea id="address" placeholder="पता (होम डिलीवरी के लिए)" rows="2"></textarea>
-<textarea id="note" placeholder="कोई विशेष निर्देश (वैकल्पिक)" rows="2"></textarea>
-</div>
-
-<div class="formgrid">
-<select id="fulfillment">
-<option value="pickup">दुकान से प्राप्त करें</option>
-<option value="delivery">होम डिलीवरी (अभी सक्रिय नहीं)</option>
-</select>
-
-<select id="payment">
-<option value="COD">कैश ऑन डिलीवरी / दुकान पर भुगतान</option>
-<option value="UPI">UPI भुगतान</option>
-</select>
-</div>
-
-<div id="deliveryNote" class="notice hidden">
-होम डिलीवरी अभी सक्रिय नहीं है। कृपया दुकान से सामान प्राप्त करें।
-</div>
-
-<div id="upiNote" class="notice hidden">
-UPI सुविधा सक्रिय करने के लिए एडमिन पैनल में UPI ID सेट करनी होगी।
-</div>
-
-<p class="small">
-ऑर्डर भेजने के बाद WhatsApp पर विवरण खुलेगा।
-दुकान द्वारा पुष्टि होने पर ऑर्डर की स्थिति ट्रैक कर सकेंगे।
-</p>
-
-<button id="placeOrder" style="width:100%">
-WhatsApp पर ऑर्डर भेजें
-</button>
-
-<div id="message" class="small" style="margin-top:9px"></div>
-
-</section>
-</main>
-
-<footer>BALAJI MART • धन्यवाद, फिर पधारें</footer>
-
+</main><footer>BALAJI MART • धन्यवाद, फिर पधारें</footer>
 <script type="module">
-
 import { db } from "./firebase.js";
-
-import {
-collection,
-getDocs,
-doc,
-writeBatch,
-serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
-
+import { collection,getDocs,addDoc,doc,writeBatch,serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 const WHATSAPP_NUMBER="918000058244";
 const UPI_ID="";
-const MIN_ORDER_AMOUNT=500;
-
-let allProducts=[];
-let cart=new Map();
-let activeCategory="सभी";
-
-const $=id=>document.getElementById(id);
-
-const money=n=>"₹"+Number(n||0).toFixed(2);
-
-function safe(s){
-return String(s??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
-}
-
-function productName(p){
-return p.name||p.title||"उत्पाद";
-}
-
-// Firebase में फोटो के अलग-अलग नामों को पहचानना
-function getProductImage(p){
-let value=
-p.imageUrl||
-p.imageURL||
-p.image||
-p.photoURL||
-p.photoUrl||
-p.image_url||
-p.photo||
-p.picture||
-"";
-
-return String(value).trim();
-}
-
-function renderCategories(){
-
-let cats=["सभी",...new Set(allProducts.map(p=>p.category||"अन्य"))];
-
-$("categories").innerHTML=cats.map(c=>
-`<button class="cat ${c===activeCategory?"active":""}" data-cat="${safe(c)}">${safe(c)}</button>`
-).join("");
-
-}
-
-function renderProducts(){
-
-let q=$("search").value.trim().toLowerCase();
-
-let list=allProducts.filter(p=>
-(activeCategory==="सभी"||(p.category||"अन्य")===activeCategory)
-&&productName(p).toLowerCase().includes(q)
-);
-
-let sort=$("sort").value;
-
-if(sort==="low")list.sort((a,b)=>Number(a.price)-Number(b.price));
-if(sort==="high")list.sort((a,b)=>Number(b.price)-Number(a.price));
-
-$("products").innerHTML=list.map(p=>{
-
-let id=p.id;
-let qty=cart.get(id)?.quantity||0;
-let img=getProductImage(p);
-
-console.log("BALAJI MART Product:",productName(p));
-console.log("BALAJI MART Image URL:",img);
-
-let photoHTML=img
-?`<img
-src="${safe(img)}"
-alt="${safe(productName(p))}"
-loading="lazy"
-decoding="async"
-referrerpolicy="no-referrer"
-onerror="console.error('Product image failed:',this.src);this.onerror=null;this.style.display='none';this.parentElement.textContent='🛍️';"
->`
-:"🛍️";
-
-return `
-<article class="product">
-<div class="photo">
-${photoHTML}
-</div>
-
-<div class="info">
-<div class="name">${safe(productName(p))}</div>
-
-<div class="price">
-${money(p.price)}
-<span class="small">/ ${safe(p.unit||"पीस")}</span>
-</div>
-
-<div class="small">
-उपलब्ध मात्रा: ${safe(p.stock)} ${safe(p.unit||"")}
-</div>
-
-<div style="margin-top:10px">
-${qty
-?`<div class="qty">
-<button data-minus="${safe(id)}">−</button>
-<b>${qty}</b>
-<button data-plus="${safe(id)}">+</button>
-</div>`
-:`<button data-add="${safe(id)}" style="width:100%">कार्ट में जोड़ें</button>`}
-</div>
-</div>
-</article>
-`;
-
-}).join("");
-
-$("noProducts").classList.toggle("hidden",list.length>0||allProducts.length>0);
-$("loading").classList.add("hidden");
-
-}
-
-function renderCart(){
-
-let rows=[...cart.values()];
-
-$("cartSection").classList.toggle("hidden",!rows.length);
-
-$("cartItems").innerHTML=rows.map(x=>`
-<div class="cartrow">
-<div>
-<b>${safe(x.name)}</b>
-<div class="small">${x.quantity} × ${money(x.price)}</div>
-</div>
-
-<div class="qty">
-<button data-cartminus="${safe(x.id)}">−</button>
-<b>${x.quantity}</b>
-<button data-cartplus="${safe(x.id)}">+</button>
-</div>
-</div>
-`).join("");
-
-let total=rows.reduce((s,x)=>s+x.price*x.quantity,0);
-$("cartTotal").textContent=money(total);
-
-}
-
-function add(id,delta){
-
-let p=allProducts.find(x=>x.id===id);
-if(!p)return;
-
-let old=cart.get(id);
-
-let step=Number(p.quantityStep||1);
-let min=Number(p.minQuantity||step);
-let max=Number(p.maxQuantity||p.stock);
-
-let next=old
-?old.quantity+delta*step
-:(delta>0?min:0);
-
-next=Math.max(0,Math.min(max,Math.round(next*1000)/1000));
-
-if(next===0){
-cart.delete(id);
-}else{
-cart.set(id,{
-id,
-name:productName(p),
-price:Number(p.price)||0,
-quantity:next,
-unit:p.unit||"पीस"
+const SHOP_LATITUDE=null, SHOP_LONGITUDE=null, DELIVERY_RADIUS_KM=10, DELIVERY_RATE_PER_KM=5;
+let allProducts=[],cart=new Map(),activeCategory="सभी";
+const $=id=>document.getElementById(id), money=n=>"₹"+Number(n||0).toFixed(2);
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function productName(p){return p.name||p.title||"उत्पाद";}
+function renderCategories(){let cats=["सभी",...new Set(allProducts.map(p=>p.category||"अन्य"))];$("categories").innerHTML=cats.map(c=>`<button class="cat ${c===activeCategory?"active":""}" data-cat="${safe(c)}">${safe(c)}</button>`).join("");}
+function renderProducts(){let q=$("search").value.trim().toLowerCase(),list=allProducts.filter(p=>(activeCategory==="सभी"||(p.category||"अन्य")===activeCategory)&&productName(p).toLowerCase().includes(q));let sort=$("sort").value;if(sort==="low")list.sort((a,b)=>Number(a.price)-Number(b.price));if(sort==="high")list.sort((a,b)=>Number(b.price)-Number(a.price));
+$("products").innerHTML=list.map(p=>{let id=p.id,qty=cart.get(id)?.quantity||0,img=p.imageUrl||p.image||p.imageURL||p.photoURL||"";return `<article class="product"><div class="photo">${img?`<img loading="lazy" src="${safe(img)}" alt="${safe(productName(p))}">`:"🛍️"}</div><div class="info"><div class="name">${safe(productName(p))}</div><div class="price">${money(p.price)} <span class="small">/ ${safe(p.unit||"पीस")}</span></div><div class="small">उपलब्ध मात्रा: ${safe(p.stock)} ${safe(p.unit||"")}</div><div style="margin-top:10px">${qty?`<div class="qty"><button data-minus="${safe(id)}">−</button><b>${qty}</b><button data-plus="${safe(id)}">+</button></div>`:`<button data-add="${safe(id)}" style="width:100%">कार्ट में जोड़ें</button>`}</div></div></article>`}).join("");
+$("noProducts").classList.toggle("hidden",list.length>0||allProducts.length>0);$("loading").classList.add("hidden");}
+function renderCart(){let rows=[...cart.values()];$("cartSection").classList.toggle("hidden",!rows.length);$("cartItems").innerHTML=rows.map(x=>`<div class="cartrow"><div><b>${safe(x.name)}</b><div class="small">${x.quantity} × ${money(x.price)}</div></div><div class="qty"><button data-cartminus="${safe(x.id)}">−</button><b>${x.quantity}</b><button data-cartplus="${safe(x.id)}">+</button></div></div>`).join("");$("cartTotal").textContent=money(rows.reduce((s,x)=>s+x.price*x.quantity,0));}
+function add(id,delta){let p=allProducts.find(x=>x.id===id);if(!p)return;let old=cart.get(id),step=Number(p.quantityStep||1),min=Number(p.minQuantity||step),max=Number(p.maxQuantity||p.stock),next=old?old.quantity+delta*step:(delta>0?min:0);next=Math.max(0,Math.min(max,Math.round(next*1000)/1000));if(next===0)cart.delete(id);else cart.set(id,{id,name:productName(p),price:Number(p.price)||0,quantity:next,unit:p.unit||"पीस"});renderProducts();renderCart();}
+async function load(){try{let snap=await getDocs(collection(db,"products"));allProducts=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>Number(p.stock)>0&&Number(p.price)>=0);renderCategories();renderProducts();}catch(e){$("loading").textContent="उत्पाद लोड नहीं हो सके। इंटरनेट या Firebase सेटिंग जाँचें।";console.error(e);}}
+$("categories").addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(b){activeCategory=b.dataset.cat;renderCategories();renderProducts();}});
+$("products").addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.add)add(b.dataset.add,1);if(b.dataset.plus)add(b.dataset.plus,1);if(b.dataset.minus)add(b.dataset.minus,-1);});
+$("cartItems").addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.cartplus)add(b.dataset.cartplus,1);if(b.dataset.cartminus)add(b.dataset.cartminus,-1);});
+$("search").addEventListener("input",renderProducts);$("sort").addEventListener("change",renderProducts);
+$("fulfillment").addEventListener("change",()=>{$("deliveryNote").classList.toggle("hidden",$("fulfillment").value!=="delivery");});
+$("payment").addEventListener("change",()=>{$("upiNote").classList.toggle("hidden",$("payment").value!=="UPI"||!!UPI_ID);});
+$("placeOrder").addEventListener("click",async()=>{let rows=[...cart.values()],name=$("customerName").value.trim(),phone=$("phone").value.replace(/\D/g,""),address=$("address").value.trim(),fulfillment=$("fulfillment").value,paymentMethod=$("payment").value;
+if(!rows.length)return;if(!name||!/^[6-9]\d{9}$/.test(phone)){alert("कृपया नाम और सही 10 अंकों का मोबाइल नंबर भरें।");return;}
+if(fulfillment==="delivery"){alert("होम डिलीवरी अभी सक्रिय नहीं है। कृपया दुकान से सामान प्राप्त करें।");return;}
+if(paymentMethod==="UPI"&&!UPI_ID){alert("UPI अभी सक्रिय नहीं है। कृपया कैश ऑन डिलीवरी चुनें।");return;}
+let total=rows.reduce((s,x)=>s+x.price*x.quantity,0),token=crypto.randomUUID().replaceAll("-",""),order={customerName:name,phone,address,note:$("note").value.trim(),items:rows.map(x=>({productId:x.id,name:x.name,price:x.price,quantity:x.quantity,unit:x.unit})),subtotal:total,deliveryCharge:0,total,fulfillment:"pickup",paymentMethod,status:"Pending",trackingToken:token,createdAt:serverTimestamp()};
+$("placeOrder").disabled=true;$("message").textContent="ऑर्डर बनाया जा रहा है…";
+try{let batch=writeBatch(db),orderRef=doc(collection(db,"orders")),trackRef=doc(db,"tracking",token);batch.set(orderRef,order);batch.set(trackRef,{orderId:orderRef.id,status:"Pending",createdAt:serverTimestamp()});await batch.commit();
+let lines=rows.map(x=>`${x.name} - ${x.quantity} ${x.unit} × ₹${x.price} = ₹${(x.quantity*x.price).toFixed(2)}`).join("\n");
+let track=location.origin+location.pathname.replace(/index\.html?$/,"")+"track.html?token="+token;
+let msg=`नमस्ते BALAJI MART,\nमेरा ऑर्डर:\n${lines}\nकुल: ₹${total.toFixed(2)}\nनाम: ${name}\nमोबाइल: ${phone}\nप्राप्ति: दुकान से\nभुगतान: ${paymentMethod}\nऑर्डर ID: ${orderRef.id}\nट्रैकिंग: ${track}`;
+window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank");cart.clear();renderProducts();renderCart();$("message").innerHTML=`ऑर्डर दर्ज हो गया। <a href="${track}" target="_blank">ऑर्डर ट्रैक करें</a>`;$("customerName").value=$("phone").value=$("address").value=$("note").value="";
+}catch(e){console.error(e);$("message").textContent="ऑर्डर नहीं बन सका। कृपया दोबारा प्रयास करें।";alert("ऑर्डर सेव नहीं हुआ: "+e.message);}finally{$("placeOrder").disabled=false;}
 });
-}
-
-renderProducts();
-renderCart();
-
-}
-
-async function load(){
-
-try{
-
-let snap=await getDocs(collection(db,"products"));
-
-allProducts=snap.docs.map(d=>({
-id:d.id,
-...d.data()
-})).filter(p=>Number(p.stock)>0&&Number(p.price)>=0);
-
-console.log("BALAJI MART: कुल उत्पाद",allProducts.length);
-
-renderCategories();
-renderProducts();
-
-}catch(e){
-
-console.error("Firebase product loading error:",e);
-
-$("loading").textContent="उत्पाद लोड नहीं हो सके। इंटरनेट या Firebase सेटिंग जाँचें।";
-
-}
-
-}
-
-$("categories").addEventListener("click",e=>{
-
-let b=e.target.closest("[data-cat]");
-
-if(b){
-activeCategory=b.dataset.cat;
-renderCategories();
-renderProducts();
-}
-
-});
-
-$("products").addEventListener("click",e=>{
-
-let b=e.target.closest("button");
-if(!b)return;
-
-if(b.dataset.add)add(b.dataset.add,1);
-if(b.dataset.plus)add(b.dataset.plus,1);
-if(b.dataset.minus)add(b.dataset.minus,-1);
-
-});
-
-$("cartItems").addEventListener("click",e=>{
-
-let b=e.target.closest("button");
-if(!b)return;
-
-if(b.dataset.cartplus)add(b.dataset.cartplus,1);
-if(b.dataset.cartminus)add(b.dataset.cartminus,-1);
-
-});
-
-$("search").addEventListener("input",renderProducts);
-$("sort").addEventListener("change",renderProducts);
-
-$("fulfillment").addEventListener("change",()=>{
-
-$("deliveryNote").classList.toggle(
-"hidden",
-$("fulfillment").value!=="delivery"
-);
-
-});
-
-$("payment").addEventListener("change",()=>{
-
-$("upiNote").classList.toggle(
-"hidden",
-$("payment").value!=="UPI"||!!UPI_ID
-);
-
-});
-
-$("placeOrder").addEventListener("click",async()=>{
-
-let rows=[...cart.values()];
-let name=$("customerName").value.trim();
-let phone=$("phone").value.replace(/\D/g,"");
-let address=$("address").value.trim();
-let fulfillment=$("fulfillment").value;
-let paymentMethod=$("payment").value;
-
-if(!rows.length)return;
-
-if(!name||!/^[6-9]\d{9}$/.test(phone)){
-alert("कृपया नाम और सही 10 अंकों का मोबाइल नंबर भरें।");
-return;
-}
-
-if(fulfillment==="delivery"){
-alert("होम डिलीवरी अभी सक्रिय नहीं है। कृपया दुकान से सामान प्राप्त करें।");
-return;
-}
-
-if(paymentMethod==="UPI"&&!UPI_ID){
-alert("UPI अभी सक्रिय नहीं है। कृपया कैश ऑन डिलीवरी चुनें।");
-return;
-}
-
-// न्यूनतम ऑर्डर ₹500 की जाँच
-let total=rows.reduce((s,x)=>s+x.price*x.quantity,0);
-
-if(total<MIN_ORDER_AMOUNT){
-
-let remaining=MIN_ORDER_AMOUNT-total;
-
-alert(
-"माफ कीजिए! BALAJI MART में न्यूनतम ऑर्डर ₹500 का है। आपके कार्ट में अभी ₹"
-+total.toFixed(2)
-+" का सामान है। कृपया ₹"
-+remaining.toFixed(2)
-+" का और सामान जोड़ें।"
-);
-
-return;
-}
-
-let token=crypto.randomUUID().replaceAll("-","");
-
-let order={
-
-customerName:name,
-phone,
-address,
-note:$("note").value.trim(),
-
-items:rows.map(x=>({
-productId:x.id,
-name:x.name,
-price:x.price,
-quantity:x.quantity,
-unit:x.unit
-})),
-
-subtotal:total,
-deliveryCharge:0,
-total,
-
-fulfillment:"pickup",
-paymentMethod,
-status:"Pending",
-trackingToken:token,
-createdAt:serverTimestamp()
-
-};
-
-$("placeOrder").disabled=true;
-$("message").textContent="ऑर्डर बनाया जा रहा है…";
-
-try{
-
-let batch=writeBatch(db);
-
-let orderRef=doc(collection(db,"orders"));
-let trackRef=doc(db,"tracking",token);
-
-batch.set(orderRef,order);
-
-batch.set(trackRef,{
-orderId:orderRef.id,
-status:"Pending",
-createdAt:serverTimestamp()
-});
-
-await batch.commit();
-
-let lines=rows.map(x=>
-`${x.name} - ${x.quantity} ${x.unit} × ₹${x.price} = ₹${(x.quantity*x.price).toFixed(2)}`
-).join("\n");
-
-let track=location.origin+
-location.pathname.replace(/index\.html?$/,"")+
-"track.html?token="+token;
-
-let msg=`नमस्ते BALAJI MART,
-मेरा ऑर्डर:
-${lines}
-कुल: ₹${total.toFixed(2)}
-नाम: ${name}
-मोबाइल: ${phone}
-प्राप्ति: दुकान से
-भुगतान: ${paymentMethod}
-ऑर्डर ID: ${orderRef.id}
-ट्रैकिंग: ${track}`;
-
-window.open(
-"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),
-"_blank"
-);
-
-cart.clear();
-
-renderProducts();
-renderCart();
-
-$("message").innerHTML=
-`ऑर्डर दर्ज हो गया। <a href="${track}" target="_blank" rel="noopener">ऑर्डर ट्रैक करें</a>`;
-
-$("customerName").value="";
-$("phone").value="";
-$("address").value="";
-$("note").value="";
-
-}catch(e){
-
-console.error("Order saving error:",e);
-
-$("message").textContent="ऑर्डर नहीं बन सका। कृपया दोबारा प्रयास करें।";
-
-alert("ऑर्डर सेव नहीं हुआ: "+e.message);
-
-}finally{
-
-$("placeOrder").disabled=false;
-
-}
-
-});
-
 load();
-
-</script>
-
-</body>
-</html>
+</script></body></html>
