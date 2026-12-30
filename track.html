@@ -1,7 +1,201 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Tracking | BALAJI MART</title>
-<style>body{font-family:Arial;background:#f3faf6;color:#17352b;padding:22px}.box{max-width:520px;margin:35px auto;background:white;padding:22px;border-radius:16px;border:1px solid #dcebe4}h1{color:#087f5b}.status{font-size:24px;font-weight:bold;padding:14px;background:#e7f5ee;border-radius:10px}</style></head>
-<body><div class="box"><h1>BALAJI MART</h1><h2>ऑर्डर ट्रैकिंग</h2><p id="info">स्टेटस देखा जा रहा है...</p><div class="status" id="status">लोड हो रहा है</div><p>ऑर्डर से जुड़ी निजी जानकारी यहाँ नहीं दिखाई जाती।</p></div>
-<script type="module">import{db}from"./firebase.js";import{doc,getDoc}from"https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
-const token=new URLSearchParams(location.search).get("token");const el=document.getElementById("status"),info=document.getElementById("info");
-if(!token){el.textContent="लिंक सही नहीं है";info.textContent="कृपया WhatsApp में मिला पूरा tracking link खोलें।"}
-else{try{const s=await getDoc(doc(db,"tracking",token));if(!s.exists()){el.textContent="ऑर्डर नहीं मिला";info.textContent="लिंक की जाँच करें।"}else{const v=s.data();el.textContent=v.status==="Confirmed"?"ऑर्डर Confirmed":v.status==="Cancelled"?"ऑर्डर Cancelled":"ऑर्डर Pending";info.textContent="ऑर्डर ID: "+v.orderId}}catch(e){el.textContent="स्टेटस उपलब्ध नहीं";info.textContent="कृपया बाद में फिर प्रयास करें।"}}</script></body></html>
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087f5b">
+
+<title>Order Tracking | BALAJI MART</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+background:#f3faf6;
+color:#17352b;
+padding:15px;
+}
+
+.box{
+max-width:520px;
+margin:35px auto;
+background:white;
+padding:22px;
+border-radius:16px;
+border:1px solid #dcebe4;
+}
+
+h1{color:#087f5b}
+
+.status{
+font-size:22px;
+font-weight:bold;
+padding:14px;
+background:#e7f5ee;
+border-radius:10px;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+gap:12px;
+padding:12px 0;
+border-bottom:1px solid #dcebe4;
+}
+
+.total{
+font-size:20px;
+font-weight:bold;
+color:#087f5b;
+}
+
+.pending{
+background:#fff6df;
+padding:12px;
+border-radius:10px;
+color:#805b16;
+margin-top:15px;
+}
+
+.hidden{display:none}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>BALAJI MART</h1>
+
+<h2>ऑर्डर ट्रैकिंग</h2>
+
+<p id="info">ऑर्डर की जानकारी लोड हो रही है...</p>
+
+<div class="status" id="status">
+लोड हो रहा है...
+</div>
+
+<div id="billing" class="hidden">
+
+<h3>ऑर्डर बिल</h3>
+
+<div class="row">
+<span>सामान की राशि</span>
+<b id="subtotal">₹0</b>
+</div>
+
+<div class="row">
+<span>डिलीवरी दूरी</span>
+<b id="distance">अभी तय नहीं</b>
+</div>
+
+<div class="row">
+<span>डिलीवरी चार्ज</span>
+<b id="delivery">अभी तय नहीं</b>
+</div>
+
+<div class="row total">
+<span>कुल भुगतान</span>
+<span id="total">₹0</span>
+</div>
+
+<div id="pending" class="pending hidden">
+आपके ऑर्डर का डिलीवरी चार्ज अभी तय नहीं हुआ है।
+दुकान द्वारा चार्ज अपडेट होने पर यहाँ दिखाई देगा।
+</div>
+
+<p>भुगतान: Cash on Delivery (COD)</p>
+
+</div>
+
+<p class="small">
+BALAJI MART • धन्यवाद
+</p>
+
+</div>
+
+<script type="module">
+
+import{db}from"./firebase.js";
+
+import{
+doc,
+onSnapshot
+}from"https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+const token=new URLSearchParams(location.search).get("token");
+
+const $=id=>document.getElementById(id);
+
+const money=n=>"₹"+Number(n||0).toFixed(2);
+
+if(!token){
+
+$("status").textContent="लिंक सही नहीं है";
+$("info").textContent="कृपया पूरा Tracking Link खोलें।";
+
+}else{
+
+onSnapshot(
+doc(db,"tracking",token),
+
+snapshot=>{
+
+if(!snapshot.exists()){
+
+$("status").textContent="ऑर्डर नहीं मिला";
+$("info").textContent="कृपया लिंक की जाँच करें।";
+return;
+
+}
+
+const v=snapshot.data();
+
+$("info").textContent="ऑर्डर ID: "+v.orderId;
+
+$("status").textContent=
+v.status==="Confirmed"?"ऑर्डर Confirmed":
+v.status==="Cancelled"?"ऑर्डर Cancelled":
+"ऑर्डर Pending";
+
+$("billing").classList.remove("hidden");
+
+const pending=v.deliveryChargePending!==false;
+
+$("subtotal").textContent=money(v.subtotal);
+
+$("distance").textContent=
+v.deliveryDistanceKm
+?v.deliveryDistanceKm+" KM"
+:"अभी तय नहीं";
+
+$("delivery").textContent=
+pending?"अभी तय नहीं":money(v.deliveryCharge);
+
+$("total").textContent=
+money(pending?v.subtotal:v.total);
+
+$("pending").classList.toggle("hidden",!pending);
+
+},
+
+error=>{
+
+console.error(error);
+
+$("status").textContent="जानकारी उपलब्ध नहीं";
+$("info").textContent="कृपया बाद में फिर प्रयास करें।";
+
+}
+
+);
+
+}
+
+</script>
+
+</body>
+</html>
