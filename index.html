@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="hi">
 <head>
@@ -8,43 +9,288 @@
 <title>BALAJI MART | ऑनलाइन कैटलॉग</title>
 
 <style>
-:root{--green:#087f5b;--dark:#075c43;--bg:#f4faf7;--ink:#18352b;--muted:#688077;--line:#dcebe4;--white:#fff}
+:root{
+--green:#087f5b;
+--dark:#075c43;
+--bg:#f5f6f6;
+--ink:#171717;
+--muted:#777;
+--line:#e5e7eb;
+--white:#fff;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
-header{background:linear-gradient(120deg,#075c43,#0b9870);color:white;padding:22px 16px 18px}
-.head{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif
+}
+
+header{
+background:linear-gradient(120deg,#075c43,#0b9870);
+color:white;
+padding:22px 16px 18px
+}
+
+.head{
+max-width:1100px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+flex-wrap:wrap
+}
+
 .brand{font-size:25px;font-weight:900;letter-spacing:.5px}
 .tag{opacity:.9;font-size:13px}
-.pill{border:1px solid #ffffff70;border-radius:30px;padding:8px 13px;font-size:13px}
-main{max-width:1100px;margin:18px auto;padding:0 14px}
-.tools{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+
+.pill{
+border:1px solid #ffffff70;
+border-radius:30px;
+padding:8px 13px;
+font-size:13px
+}
+
+main{
+max-width:1100px;
+margin:18px auto;
+padding:0 14px
+}
+
+.tools{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+margin:14px 0
+}
+
 .tools input,.tools select{flex:1;min-width:140px}
-input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;color:var(--ink);width:100%}
-.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}
-.cat{border:1px solid var(--line);background:white;border-radius:22px;padding:8px 14px;white-space:nowrap;cursor:pointer}
-.cat.active{background:var(--green);color:white;border-color:var(--green)}
-.hero{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:13px}
-.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 15px #0b684010}
-.photo{height:145px;background:#e9f4ee;display:grid;place-items:center;color:#8aa99a;font-size:42px}
-.photo img{width:100%;height:100%;object-fit:cover}
-.info{padding:12px}
-.name{font-weight:750;min-height:42px}
-.price{font-weight:850;color:var(--green);font-size:18px;margin:5px 0}
-.small{font-size:12px;color:var(--muted)}
-button{border:0;border-radius:11px;background:var(--green);color:white;font:inherit;font-weight:700;padding:11px 14px;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
-.qty{display:flex;align-items:center;gap:8px}
+
+input,select,textarea{
+font:inherit;
+border:1px solid var(--line);
+border-radius:11px;
+padding:12px;
+background:#fff;
+color:var(--ink);
+width:100%
+}
+
+.categories{
+display:flex;
+gap:8px;
+overflow:auto;
+padding:2px 0 12px
+}
+
+.cat{
+border:1px solid var(--line);
+background:white;
+border-radius:22px;
+padding:8px 14px;
+white-space:nowrap;
+cursor:pointer
+}
+
+.cat.active{
+background:var(--green);
+color:white;
+border-color:var(--green)
+}
+
+.hero{
+background:white;
+border:1px solid var(--line);
+border-radius:18px;
+padding:18px;
+margin:12px 0
+}
+
+/* PREMIUM PRODUCT GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px
+}
+
+.product{
+background:#fff;
+border:1px solid #e8e8e8;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 2px 8px rgba(0,0,0,.045);
+min-width:0
+}
+
+/* PRODUCT PHOTO */
+
+.photo{
+height:190px;
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#8aa99a;
+font-size:42px;
+padding:8px
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:contain;
+display:block
+}
+
+/* PRODUCT INFORMATION */
+
+.info{
+padding:10px 11px 13px;
+background:#fff
+}
+
+/* PRICE BELOW PHOTO */
+
+.price{
+font-weight:900;
+color:#087f5b;
+font-size:21px;
+margin:2px 0 7px;
+line-height:1.3;
+letter-spacing:-.3px
+}
+
+.price .small{
+font-size:11px;
+font-weight:600;
+color:#777
+}
+
+.name{
+font-weight:750;
+font-size:14px;
+line-height:1.45;
+color:#171717;
+min-height:40px;
+margin-bottom:6px
+}
+
+.small{
+font-size:12px;
+color:var(--muted)
+}
+
+button{
+border:0;
+border-radius:9px;
+background:var(--green);
+color:white;
+font:inherit;
+font-weight:700;
+padding:11px 14px;
+cursor:pointer
+}
+
+button:disabled{
+opacity:.45;
+cursor:not-allowed
+}
+
+.qty{
+display:flex;
+align-items:center;
+gap:8px
+}
+
 .qty button{padding:5px 11px}
-.cart{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
-.cartrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+
+.cart{
+background:white;
+border:1px solid var(--line);
+border-radius:18px;
+padding:16px;
+margin:18px 0
+}
+
+.cartrow{
+display:flex;
+justify-content:space-between;
+gap:12px;
+padding:10px 0;
+border-bottom:1px solid var(--line)
+}
+
 .hidden{display:none!important}
-.empty{text-align:center;padding:36px 12px;color:var(--muted);background:white;border:1px dashed #bdd7ca;border-radius:16px}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+
+.empty{
+text-align:center;
+padding:36px 12px;
+color:var(--muted);
+background:white;
+border:1px dashed #bdd7ca;
+border-radius:16px
+}
+
+.formgrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:10px;
+margin-top:12px
+}
+
+footer{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+padding:24px
+}
+
 a{color:var(--green)}
-.notice{font-size:13px;color:#8b5a12;background:#fff6df;padding:10px;border-radius:10px;margin-top:10px}
-.deliverybox{background:#effaf4;border:1px solid #cce8d8;border-radius:12px;padding:14px;margin-top:12px}
+
+.notice{
+font-size:13px;
+color:#8b5a12;
+background:#fff6df;
+padding:10px;
+border-radius:10px;
+margin-top:10px
+}
+
+.deliverybox{
+background:#effaf4;
+border:1px solid #cce8d8;
+border-radius:12px;
+padding:14px;
+margin-top:12px
+}
+
+/* LARGE SCREEN */
+
+@media(min-width:700px){
+.grid{
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:16px
+}
+
+.photo{height:230px}
+
+.info{padding:13px}
+
+.name{font-size:15px}
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:360px){
+.photo{height:155px}
+.info{padding:8px}
+.price{font-size:19px}
+.name{font-size:13px}
+}
 </style>
 </head>
 
@@ -215,10 +461,18 @@ return `
 <div class="photo">
 ${img?`<img loading="lazy" src="${safe(img)}" alt="${safe(productName(p))}">`:"🛍️"}
 </div>
+
 <div class="info">
+
+<div class="price">
+${money(p.price)}
+<span class="small">/ ${safe(p.unit||"पीस")}</span>
+</div>
+
 <div class="name">${safe(productName(p))}</div>
-<div class="price">${money(p.price)} <span class="small">/ ${safe(p.unit||"पीस")}</span></div>
+
 <div class="small">उपलब्ध मात्रा: ${safe(p.stock)} ${safe(p.unit||"")}</div>
+
 <div style="margin-top:10px">
 ${qty?
 `<div class="qty">
@@ -229,6 +483,7 @@ ${qty?
 `<button data-add="${safe(id)}" style="width:100%">कार्ट में जोड़ें</button>`
 }
 </div>
+
 </div>
 </article>
 `;
@@ -404,7 +659,6 @@ unit:x.unit
 
 subtotal:total,
 
-// दुकान द्वारा दूरी और चार्ज की पुष्टि बाकी है।
 deliveryCharge:0,
 deliveryChargePending:true,
 deliveryRatePerKm:DELIVERY_RATE_PER_KM,
