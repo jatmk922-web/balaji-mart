@@ -13,6 +13,7 @@ h1{color:#d7b46a}
 section{background:#1b241e;border:1px solid #35483b;border-radius:13px;padding:15px;margin:14px 0}
 input,select,textarea{padding:10px;border-radius:8px;border:1px solid #526657;background:#101a13;color:white;width:100%;margin:4px 0}
 button{background:#d7b46a;color:#161b16;border:0;padding:10px 13px;border-radius:8px;font-weight:bold;margin:4px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
 .red{background:#b84b4b;color:white}
 .green{background:#17865c;color:white}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
@@ -372,7 +373,7 @@ const charge=Math.ceil(distance*DELIVERY_RATE);
 output.textContent="डिलीवरी चार्ज: "+money(charge);
 };
 
-// SAVE DELIVERY CHARGE
+// SAVE DELIVERY CHARGE AND UPDATE TRACKING
 window.saveDelivery=async(id)=>{
 try{
 const order=orders.find(o=>o.id===id);
@@ -404,15 +405,36 @@ throw Error("ऑर्डर का Subtotal सही नहीं है");
 }
 
 const total=subtotal+charge;
+const updatedAt=serverTimestamp();
 
-await updateDoc(doc(db,"orders",id),{
+const orderRef=doc(db,"orders",id);
+
+await runTransaction(db,async(tx)=>{
+tx.update(orderRef,{
 deliveryCharge:charge,
 deliveryChargePending:false,
 deliveryDistanceKm:distance,
 deliveryRatePerKm:DELIVERY_RATE,
 deliveryRadiusKm:MAX_DISTANCE,
 total:total,
-deliveryChargeUpdatedAt:serverTimestamp()
+deliveryChargeUpdatedAt:updatedAt
+});
+
+if(order.trackingToken){
+const trackingRef=doc(db,"tracking",order.trackingToken);
+
+tx.set(trackingRef,{
+orderId:id,
+status:order.status||"Pending",
+subtotal:subtotal,
+deliveryCharge:charge,
+deliveryChargePending:false,
+deliveryDistanceKm:distance,
+deliveryRatePerKm:DELIVERY_RATE,
+total:total,
+updatedAt:serverTimestamp()
+},{merge:true});
+}
 });
 
 alert(
