@@ -428,11 +428,14 @@ throw Error("ऑर्डर का Subtotal सही नहीं है");
 }
 
 const total=subtotal+charge;
-const updatedAt=serverTimestamp();
-
 const orderRef=doc(db,"orders",id);
 
 await runTransaction(db,async(tx)=>{
+const currentSnap=await tx.get(orderRef);
+if(!currentSnap.exists())throw Error("ऑर्डर नहीं मिला");
+
+const current=currentSnap.data();
+
 tx.update(orderRef,{
 deliveryCharge:charge,
 deliveryChargePending:false,
@@ -440,15 +443,17 @@ deliveryDistanceKm:distance,
 deliveryRatePerKm:DELIVERY_RATE,
 deliveryRadiusKm:MAX_DISTANCE,
 total:total,
-deliveryChargeUpdatedAt:updatedAt
+deliveryChargeUpdatedAt:serverTimestamp()
+});
 });
 
-if(order.trackingToken){
-const trackingRef=doc(db,"tracking",order.trackingToken);
+const latest=await getDoc(orderRef);
+const latestOrder=latest.data();
 
-tx.set(trackingRef,{
+if(latestOrder.trackingToken){
+await setDoc(doc(db,"tracking",latestOrder.trackingToken),{
 orderId:id,
-status:order.status||"Pending",
+status:latestOrder.status||"Pending",
 subtotal:subtotal,
 deliveryCharge:charge,
 deliveryChargePending:false,
@@ -458,7 +463,6 @@ total:total,
 updatedAt:serverTimestamp()
 },{merge:true});
 }
-});
 
 alert(
 "डिलीवरी चार्ज सेव हो गया।\n"+
@@ -478,23 +482,21 @@ alert("डिलीवरी चार्ज सेव नहीं हुआ: "
 // CHANGE ORDER STATUS AND STOCK
 async function changeStatus(id,next){
 try{
+const orderRef=doc(db,"orders",id);
+let trackingToken="";
+
 await runTransaction(db,async tx=>{
-const or=doc(db,"orders",id);
-const os=await tx.get(or);
+const os=await tx.get(orderRef);
 
 if(!os.exists())throw Error("Order नहीं मिला");
 
 const o=os.data();
-const prev=o.status;
+const prev=o.status||"Pending";
 
-if(prev===next)return;
+if(prev===next)throw Error("ऑर्डर पहले से "+next+" है");
 
-if(prev==="Delivered"){
-throw Error("Delivered ऑर्डर का स्टेटस दोबारा नहीं बदला जा सकता");
-}
-
-if(prev==="Cancelled"){
-throw Error("Cancelled ऑर्डर का स्टेटस दोबारा नहीं बदला जा सकता");
+if(prev==="Delivered"||prev==="Cancelled"){
+throw Error("इस ऑर्डर का स्टेटस दोबारा नहीं बदला जा सकता");
 }
 
 if(next==="Delivered"&&prev!=="Confirmed"){
@@ -509,19 +511,25 @@ if(next==="Delivered"&&o.fulfillment==="delivery"&&o.deliveryChargePending===tru
 throw Error("पहले डिलीवरी चार्ज तय करके सेव करें।");
 }
 
+trackingToken=o.trackingToken||"";
+
 const shouldDeduct=next==="Confirmed"&&prev!=="Confirmed";
 const shouldRestore=next==="Cancelled"&&prev==="Confirmed"&&!o.stockRestored;
 
-const productRefs=(o.items||[]).map(item=>doc(db,"products",item.productId));
+const items=o.items||[];
+const productRefs=items.map(item=>doc(db,"products",item.productId));
 const productSnaps=[];
 
+// Transaction में पहले सभी reads
 if(shouldDeduct||shouldRestore){
-for(const pr of productRefs)productSnaps.push(await tx.get(pr));
+for(const pr of productRefs){
+productSnaps.push(await tx.get(pr));
+}
 }
 
 if(shouldDeduct){
-for(let i=0;i<(o.items||[]).length;i++){
-const item=o.items[i];
+for(let i=0;i<items.length;i++){
+const item=items[i];
 const ps=productSnaps[i];
 
 if(!ps.exists())throw Error("Product missing: "+item.name);
@@ -531,54 +539,74 @@ throw Error("स्टॉक कम है: "+item.name);
 }
 }
 
+// Stock deduction
 if(shouldDeduct){
-for(let i=0;i<(o.items||[]).length;i++){
-const item=o.items[i];
-const ps=productSnaps[i];
-
+for(let i=0;i<items.length;i++){
 tx.update(productRefs[i],{
-stock:Number(ps.data().stock||0)-Number(item.quantity)
+stock:Number(productSnaps[i].data().stock||0)-Number(items[i].quantity)
 });
 }
 }
 
+// Stock restoration
 if(shouldRestore){
-for(let i=0;i<(o.items||[]).length;i++){
-const item=o.items[i];
+for(let i=0;i<items.length;i++){
 const ps=productSnaps[i];
 
 if(ps.exists()){
 tx.update(productRefs[i],{
-stock:Number(ps.data().stock||0)+Number(item.quantity)
+stock:Number(ps.data().stock||0)+Number(items[i].quantity)
 });
 }
 }
 }
 
-tx.update(or,{
+const orderUpdate={
 status:next,
-stockRestored:next==="Confirmed"?false:(shouldRestore?true:(o.stockRestored||false)),
-statusUpdatedAt:serverTimestamp(),
-...(next==="Delivered"?{deliveredAt:serverTimestamp()}: {})
+statusUpdatedAt:serverTimestamp()
+};
+
+if(next==="Confirmed"){
+orderUpdate.stockRestored=false;
+}
+
+if(shouldRestore){
+orderUpdate.stockRestored=true;
+}
+
+if(next==="Delivered"){
+orderUpdate.deliveredAt=serverTimestamp();
+}
+
+tx.update(orderRef,orderUpdate);
 });
 
-if(o.trackingToken){
-tx.set(doc(db,"tracking",o.trackingToken),{
+// मुख्य ऑर्डर अपडेट हो चुका है। अब Tracking अपडेट करें।
+if(trackingToken){
+await setDoc(doc(db,"tracking",trackingToken),{
 orderId:id,
 status:next,
-...(next==="Delivered"?{deliveredAt:serverTimestamp()}: {}),
-updatedAt:serverTimestamp()
+statusUpdatedAt:serverTimestamp(),
+updatedAt:serverTimestamp(),
+...(next==="Delivered"?{deliveredAt:serverTimestamp()}: {})
 },{merge:true});
 }
-});
 
 await loadOrders();
 dashboard();
 
-alert(next==="Delivered"?"✓ ऑर्डर Delivered मार्क हो गया।":"Order status updated");
+alert(
+next==="Delivered"
+?"✓ ऑर्डर Delivered मार्क हो गया।"
+:"Order status updated"
+);
 
 }catch(e){
-alert("Status update नहीं हुआ: "+e.message);
+console.error("Status update error:",e);
+alert("Status update नहीं हुआ: "+(e.message||e));
+
+await loadOrders();
+dashboard();
 }
 }
 
