@@ -33,7 +33,6 @@ input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:11
 .price{font-weight:850;color:var(--green);font-size:18px;margin:5px 0}
 .small{font-size:12px;color:var(--muted)}
 button{border:0;border-radius:11px;background:var(--green);color:white;font:inherit;font-weight:700;padding:11px 14px;cursor:pointer}
-button.secondary{background:#e8f4ee;color:var(--dark)}
 button:disabled{opacity:.45;cursor:not-allowed}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{padding:5px 11px}
@@ -45,9 +44,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 a{color:var(--green)}
 .notice{font-size:13px;color:#8b5a12;background:#fff6df;padding:10px;border-radius:10px;margin-top:10px}
-.deliveryBox{background:#effaf4;border:1px solid #cce8d8;border-radius:12px;padding:13px;margin-top:12px}
-.deliveryBox p{margin:5px 0}
-@media(min-width:700px){.product .photo{height:180px}}
+.deliverybox{background:#effaf4;border:1px solid #cce8d8;border-radius:12px;padding:14px;margin-top:12px}
 </style>
 </head>
 
@@ -92,6 +89,7 @@ a{color:var(--green)}
 <section id="cartSection" class="cart hidden">
 
 <h3 style="margin-top:0">आपकी खरीदारी</h3>
+
 <div id="cartItems"></div>
 
 <div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:800">
@@ -102,23 +100,15 @@ a{color:var(--green)}
 <div class="formgrid">
 <input id="customerName" placeholder="आपका नाम">
 <input id="phone" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
-<textarea id="address" placeholder="पूरा डिलीवरी पता" rows="2"></textarea>
+<textarea id="address" placeholder="पूरा डिलीवरी पता (मोहल्ला, गांव, पिन कोड)" rows="2"></textarea>
 <textarea id="note" placeholder="कोई विशेष निर्देश (वैकल्पिक)" rows="2"></textarea>
 </div>
 
-<div class="deliveryBox">
+<div class="deliverybox">
 <b>🚚 BALAJI MART होम डिलीवरी</b>
-<p>अधिकतम डिलीवरी दूरी: 5 KM</p>
+<p>डिलीवरी क्षेत्र: दुकान से अधिकतम 10 KM</p>
 <p>डिलीवरी चार्ज: ₹5 प्रति KM</p>
-<p class="small">डिलीवरी की दूरी सड़क के रास्ते से GPS द्वारा मापी जाएगी।</p>
-
-<button type="button" id="getLocation" style="width:100%;margin-top:10px">
-अपनी लोकेशन सेट करें
-</button>
-
-<div id="deliveryResult" class="small" style="margin-top:10px">
-ऑर्डर से पहले अपनी लोकेशन सेट करें।
-</div>
+<p class="small">आपका पता मिलने के बाद दुकान द्वारा डिलीवरी की उपलब्धता और चार्ज की पुष्टि की जाएगी।</p>
 </div>
 
 <div class="formgrid">
@@ -126,21 +116,24 @@ a{color:var(--green)}
 <input value="कैश ऑन डिलीवरी (COD)" readonly>
 </div>
 
-<div id="deliveryNote" class="notice hidden"></div>
+<div class="notice">
+ध्यान दें: अभी दिख रही कुल राशि में डिलीवरी चार्ज शामिल नहीं है। दुकान से दूरी और डिलीवरी चार्ज की पुष्टि WhatsApp पर की जाएगी।
+</div>
 
 <div style="display:flex;justify-content:space-between;margin-top:14px;font-weight:800">
-<span>डिलीवरी चार्ज</span>
-<span id="deliveryCharge">₹0</span>
+<span>सामान की राशि</span>
+<span id="orderSubtotal">₹0</span>
 </div>
 
 <div style="display:flex;justify-content:space-between;margin-top:10px;font-weight:900;font-size:18px">
-<span>कुल भुगतान</span>
+<span>अभी की कुल राशि</span>
 <span id="grandTotal">₹0</span>
 </div>
 
 <p class="small">ऑर्डर भेजने के बाद WhatsApp पर विवरण खुलेगा। दुकान द्वारा पुष्टि होने पर ऑर्डर ट्रैक कर सकेंगे।</p>
 
 <button id="placeOrder" style="width:100%">WhatsApp पर ऑर्डर भेजें</button>
+
 <div id="message" class="small" style="margin-top:9px"></div>
 
 </section>
@@ -162,15 +155,12 @@ serverTimestamp
 
 const WHATSAPP_NUMBER="918000058244";
 
-const DELIVERY_RADIUS_KM=5;
+const DELIVERY_RADIUS_KM=10;
 const DELIVERY_RATE_PER_KM=5;
 
 let allProducts=[];
 let cart=new Map();
 let activeCategory="सभी";
-
-let customerLocation=null;
-let deliveryQuote=null;
 
 const $=id=>document.getElementById(id);
 
@@ -250,12 +240,6 @@ $("loading").classList.add("hidden");
 
 }
 
-function subtotal(){
-
-return [...cart.values()].reduce((s,x)=>s+x.price*x.quantity,0);
-
-}
-
 function renderCart(){
 
 let rows=[...cart.values()];
@@ -276,25 +260,17 @@ $("cartItems").innerHTML=rows.map(x=>`
 </div>
 `).join("");
 
-$("cartTotal").textContent=money(subtotal());
+let total=rows.reduce((s,x)=>s+x.price*x.quantity,0);
 
-updateTotals();
-
-}
-
-function updateTotals(){
-
-let charge=deliveryQuote?.deliveryCharge||0;
-
-$("deliveryCharge").textContent=money(charge);
-$("grandTotal").textContent=money(subtotal()+charge);
+$("cartTotal").textContent=money(total);
+$("orderSubtotal").textContent=money(total);
+$("grandTotal").textContent=money(total);
 
 }
 
 function add(id,delta){
 
 let p=allProducts.find(x=>x.id===id);
-
 if(!p)return;
 
 let old=cart.get(id);
@@ -358,7 +334,6 @@ renderProducts();
 $("products").addEventListener("click",e=>{
 
 let b=e.target.closest("button");
-
 if(!b)return;
 
 if(b.dataset.add)add(b.dataset.add,1);
@@ -370,7 +345,6 @@ if(b.dataset.minus)add(b.dataset.minus,-1);
 $("cartItems").addEventListener("click",e=>{
 
 let b=e.target.closest("button");
-
 if(!b)return;
 
 if(b.dataset.cartplus)add(b.dataset.cartplus,1);
@@ -380,128 +354,6 @@ if(b.dataset.cartminus)add(b.dataset.cartminus,-1);
 
 $("search").addEventListener("input",renderProducts);
 $("sort").addEventListener("change",renderProducts);
-
-// लोकेशन और सड़क की दूरी की गणना
-
-$("getLocation").addEventListener("click",()=>{
-
-if(!navigator.geolocation){
-
-$("deliveryResult").textContent="आपके ब्राउज़र में GPS सुविधा उपलब्ध नहीं है।";
-return;
-
-}
-
-$("getLocation").disabled=true;
-$("deliveryResult").textContent="आपकी लोकेशन प्राप्त की जा रही है…";
-
-navigator.geolocation.getCurrentPosition(async position=>{
-
-try{
-
-let latitude=position.coords.latitude;
-let longitude=position.coords.longitude;
-
-$("deliveryResult").textContent="सड़क की दूरी की गणना हो रही है…";
-
-let response=await fetch("/.netlify/functions/road-distance",{
-
-method:"POST",
-
-headers:{
-"Content-Type":"application/json"
-},
-
-body:JSON.stringify({
-latitude,
-longitude
-})
-
-});
-
-let data=await response.json();
-
-if(!response.ok){
-throw new Error(data.error||"दूरी की गणना नहीं हो सकी।");
-}
-
-let distanceKm=Number(data.distanceKm);
-let deliveryCharge=Number(data.deliveryCharge);
-
-if(!Number.isFinite(distanceKm)||!Number.isFinite(deliveryCharge)){
-throw new Error("दूरी का सही परिणाम नहीं मिला।");
-}
-
-customerLocation={latitude,longitude};
-
-if(distanceKm>DELIVERY_RADIUS_KM){
-
-deliveryQuote=null;
-
-$("deliveryResult").innerHTML=
-`<b>आपकी दूरी: ${distanceKm.toFixed(2)} KM</b><br>
-माफ कीजिए, 5 KM से ज्यादा दूरी पर होम डिलीवरी उपलब्ध नहीं है।`;
-
-$("deliveryNote").classList.remove("hidden");
-$("deliveryNote").textContent="आपका पता डिलीवरी क्षेत्र से बाहर है।";
-
-}else{
-
-deliveryQuote={
-distanceKm,
-deliveryCharge
-};
-
-$("deliveryResult").innerHTML=
-`<b>लोकेशन सफलतापूर्वक सेट हो गई।</b><br>
-सड़क की दूरी: ${distanceKm.toFixed(2)} KM<br>
-डिलीवरी चार्ज: ${money(deliveryCharge)}<br>
-डिलीवरी उपलब्ध है।`;
-
-$("deliveryNote").classList.add("hidden");
-
-}
-
-updateTotals();
-
-}catch(error){
-
-customerLocation=null;
-deliveryQuote=null;
-
-$("deliveryResult").textContent=
-"दूरी की गणना नहीं हो सकी। कृपया दोबारा प्रयास करें।";
-
-$("deliveryNote").classList.remove("hidden");
-$("deliveryNote").textContent="GPS या दूरी सेवा उपलब्ध नहीं है। अभी ऑर्डर स्वीकार नहीं किया जा सकता।";
-
-console.error(error);
-updateTotals();
-
-}finally{
-
-$("getLocation").disabled=false;
-
-}
-
-},error=>{
-
-customerLocation=null;
-deliveryQuote=null;
-
-$("deliveryResult").textContent=
-"लोकेशन नहीं मिल सकी। कृपया GPS चालू करके दोबारा प्रयास करें।";
-
-$("getLocation").disabled=false;
-updateTotals();
-
-},{
-enableHighAccuracy:true,
-timeout:20000,
-maximumAge:0
-});
-
-});
 
 // ऑर्डर भेजना
 
@@ -515,7 +367,10 @@ let phone=$("phone").value.replace(/\D/g,"");
 
 let address=$("address").value.trim();
 
-if(!rows.length)return;
+if(!rows.length){
+alert("कृपया पहले सामान कार्ट में जोड़ें।");
+return;
+}
 
 if(!name||!/^[6-9]\d{9}$/.test(phone)){
 alert("कृपया नाम और सही 10 अंकों का मोबाइल नंबर भरें।");
@@ -527,19 +382,7 @@ alert("कृपया पूरा डिलीवरी पता भरें
 return;
 }
 
-if(!customerLocation||!deliveryQuote){
-alert("कृपया पहले अपनी GPS लोकेशन सेट करें।");
-return;
-}
-
-if(deliveryQuote.distanceKm>DELIVERY_RADIUS_KM){
-alert("आपकी दूरी 5 KM से ज्यादा है। होम डिलीवरी उपलब्ध नहीं है।");
-return;
-}
-
-let total=subtotal();
-let deliveryCharge=deliveryQuote.deliveryCharge;
-let grandTotal=total+deliveryCharge;
+let total=rows.reduce((s,x)=>s+x.price*x.quantity,0);
 
 let token=crypto.randomUUID().replaceAll("-","");
 
@@ -560,12 +403,14 @@ unit:x.unit
 })),
 
 subtotal:total,
-deliveryCharge,
-distanceKm:deliveryQuote.distanceKm,
-customerLatitude:customerLocation.latitude,
-customerLongitude:customerLocation.longitude,
 
-total:grandTotal,
+// दुकान द्वारा दूरी और चार्ज की पुष्टि बाकी है।
+deliveryCharge:0,
+deliveryChargePending:true,
+deliveryRatePerKm:DELIVERY_RATE_PER_KM,
+deliveryRadiusKm:DELIVERY_RADIUS_KM,
+
+total:total,
 
 fulfillment:"delivery",
 paymentMethod:"COD",
@@ -612,9 +457,10 @@ let msg=`नमस्ते BALAJI MART,
 ${lines}
 
 सामान की राशि: ₹${total.toFixed(2)}
-सड़क की दूरी: ${deliveryQuote.distanceKm.toFixed(2)} KM
-डिलीवरी चार्ज: ₹${deliveryCharge}
-कुल भुगतान: ₹${grandTotal.toFixed(2)}
+
+डिलीवरी क्षेत्र: अधिकतम 10 KM
+डिलीवरी चार्ज: दुकान द्वारा पुष्टि किया जाएगा।
+दर: ₹5 प्रति KM
 
 नाम: ${name}
 मोबाइल: ${phone}
@@ -622,6 +468,8 @@ ${lines}
 
 प्राप्ति: होम डिलीवरी
 भुगतान: Cash on Delivery (COD)
+
+कृपया डिलीवरी की उपलब्धता और अंतिम कुल राशि की पुष्टि करें।
 
 ऑर्डर ID: ${orderRef.id}
 ट्रैकिंग: ${track}`;
@@ -633,13 +481,8 @@ window.open(
 
 cart.clear();
 
-customerLocation=null;
-deliveryQuote=null;
-
 renderProducts();
 renderCart();
-
-$("deliveryResult").textContent="ऑर्डर के लिए नई लोकेशन सेट करें।";
 
 $("message").innerHTML=
 `ऑर्डर दर्ज हो गया। <a href="${track}" target="_blank">ऑर्डर ट्रैक करें</a>`;
