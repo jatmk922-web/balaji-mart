@@ -16,6 +16,7 @@ button{background:#d7b46a;color:#161b16;border:0;padding:10px 13px;border-radius
 button:disabled{opacity:.5;cursor:not-allowed}
 .red{background:#b84b4b;color:white}
 .green{background:#17865c;color:white}
+.blue{background:#3979bd;color:white}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
 .muted{color:#a8b8aa;font-size:13px}
 .item{padding:12px;border:1px solid #425344;border-radius:10px;margin:8px 0;overflow-wrap:anywhere}
@@ -24,6 +25,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 a{color:#8edbb5}
 .delivery-box{background:#111b14;border:1px solid #657b60;padding:12px;border-radius:10px;margin-top:10px}
 .delivery-result{color:#d7b46a;font-size:19px;font-weight:bold;margin:8px 0}
+.status-delivered{color:#61d99a;font-weight:bold}
 </style>
 </head>
 <body>
@@ -78,6 +80,7 @@ a{color:#8edbb5}
 <option value="">सभी स्टेटस</option>
 <option>Pending</option>
 <option>Confirmed</option>
+<option>Delivered</option>
 <option>Cancelled</option>
 </select>
 <input id="orderDate" type="date">
@@ -290,15 +293,18 @@ const list=orders.filter(o=>
 $("orders").innerHTML=list.map(o=>{
 const pending=o.fulfillment==="delivery"&&o.deliveryChargePending===true;
 const distance=Number(o.deliveryDistanceKm||0);
+const delivered=o.status==="Delivered";
+const cancelled=o.status==="Cancelled";
 
 return `
 <div class="item">
-<b>${o.id}</b> · <span class="stat">${o.status}</span><br>
+<b>${o.id}</b> ·
+<span class="${delivered?"status-delivered":"stat"}">${o.status}</span><br>
 ${o.customerName||""} · ${o.phone||""}<br>
 पता: ${o.address||""}<br>
 
 ${(o.items||[]).map(i=>
-`${i.name} × ${i.quantity} ${i.unit} = ${money(i.lineTotal)}`
+`${i.name} × ${i.quantity} ${i.unit} = ${money(Number(i.price||0)*Number(i.quantity||0))}`
 ).join("<br>")}
 
 <br>
@@ -319,13 +325,15 @@ ${o.fulfillment==="delivery"?`
 id="distance-${o.id}"
 placeholder="दूरी KM में"
 value="${o.deliveryDistanceKm||""}"
+${cancelled||delivered?"disabled":""}
 oninput="window.calculateDelivery('${o.id}')">
 
 <div class="delivery-result" id="charge-${o.id}">
 डिलीवरी चार्ज: ${pending?"अभी तय नहीं":money(o.deliveryCharge)}
 </div>
 
-<button class="green" onclick="window.saveDelivery('${o.id}')">
+<button class="green" onclick="window.saveDelivery('${o.id}')"
+${cancelled||delivered?"disabled":""}>
 डिलीवरी चार्ज सेव करें
 </button>
 <p class="muted">₹5 प्रति KM · अधिकतम 10 KM</p>
@@ -336,16 +344,31 @@ oninput="window.calculateDelivery('${o.id}')">
 <a target="_blank" href="https://wa.me/91${o.phone}?text=${encodeURIComponent("BALAJI MART ऑर्डर "+o.id+" का स्टेटस: "+o.status)}">WhatsApp</a>
 <br>
 
-<button class="green" data-confirm="${o.id}" ${pending?"disabled":""}>
+<button class="green" data-confirm="${o.id}"
+${pending||cancelled||delivered?"disabled":""}>
 Confirm
 </button>
-<button class="red" data-cancel="${o.id}">Cancel</button>
+
+<button class="blue" data-delivered="${o.id}"
+${o.status!=="Confirmed"||pending?"disabled":""}>
+✓ Mark as Delivered
+</button>
+
+<button class="red" data-cancel="${o.id}"
+${cancelled||delivered?"disabled":""}>
+Cancel
+</button>
+
+${delivered?'<p class="status-delivered">✓ यह ऑर्डर ग्राहक तक डिलीवर हो चुका है।</p>':""}
 
 </div>`;
 }).join("")||"कोई ऑर्डर नहीं";
 
 $("orders").querySelectorAll("[data-confirm]").forEach(b=>
 b.onclick=()=>changeStatus(b.dataset.confirm,"Confirmed"));
+
+$("orders").querySelectorAll("[data-delivered]").forEach(b=>
+b.onclick=()=>changeStatus(b.dataset.delivered,"Delivered"));
 
 $("orders").querySelectorAll("[data-cancel]").forEach(b=>
 b.onclick=()=>changeStatus(b.dataset.cancel,"Cancelled"));
@@ -383,8 +406,8 @@ if(order.fulfillment!=="delivery"){
 throw Error("यह Delivery Order नहीं है");
 }
 
-if(order.status==="Cancelled"){
-throw Error("Cancelled ऑर्डर में चार्ज सेव नहीं हो सकता");
+if(order.status==="Cancelled"||order.status==="Delivered"){
+throw Error("इस ऑर्डर में अब डिलीवरी चार्ज नहीं बदला जा सकता");
 }
 
 const distance=Number($("distance-"+id).value);
@@ -466,7 +489,23 @@ const prev=o.status;
 
 if(prev===next)return;
 
+if(prev==="Delivered"){
+throw Error("Delivered ऑर्डर का स्टेटस दोबारा नहीं बदला जा सकता");
+}
+
+if(prev==="Cancelled"){
+throw Error("Cancelled ऑर्डर का स्टेटस दोबारा नहीं बदला जा सकता");
+}
+
+if(next==="Delivered"&&prev!=="Confirmed"){
+throw Error("पहले ऑर्डर Confirm करें।");
+}
+
 if(next==="Confirmed"&&o.fulfillment==="delivery"&&o.deliveryChargePending===true){
+throw Error("पहले डिलीवरी चार्ज तय करके सेव करें।");
+}
+
+if(next==="Delivered"&&o.fulfillment==="delivery"&&o.deliveryChargePending===true){
 throw Error("पहले डिलीवरी चार्ज तय करके सेव करें।");
 }
 
@@ -519,20 +558,24 @@ stock:Number(ps.data().stock||0)+Number(item.quantity)
 tx.update(or,{
 status:next,
 stockRestored:next==="Confirmed"?false:(shouldRestore?true:(o.stockRestored||false)),
-statusUpdatedAt:serverTimestamp()
+statusUpdatedAt:serverTimestamp(),
+...(next==="Delivered"?{deliveredAt:serverTimestamp()}: {})
 });
 
 if(o.trackingToken){
 tx.set(doc(db,"tracking",o.trackingToken),{
 orderId:id,
-status:next
+status:next,
+...(next==="Delivered"?{deliveredAt:serverTimestamp()}: {}),
+updatedAt:serverTimestamp()
 },{merge:true});
 }
 });
 
 await loadOrders();
 dashboard();
-alert("Order status updated");
+
+alert(next==="Delivered"?"✓ ऑर्डर Delivered मार्क हो गया।":"Order status updated");
 
 }catch(e){
 alert("Status update नहीं हुआ: "+e.message);
@@ -583,7 +626,8 @@ const now=new Date();
 const today=now.toISOString().slice(0,10);
 const month=today.slice(0,7);
 
-const confirmed=orders.filter(o=>o.status==="Confirmed");
+const confirmed=orders.filter(o=>o.status==="Confirmed"||o.status==="Delivered");
+const delivered=orders.filter(o=>o.status==="Delivered");
 
 const sum=arr=>arr.reduce((a,o)=>a+Number(o.total||0),0);
 
@@ -600,10 +644,11 @@ const exp=expenses.filter(e=>
 ).reduce((a,e)=>a+Number(e.amount||0),0);
 
 $("stats").innerHTML=[
-["आज की Confirmed बिक्री",money(todaySales)],
+["आज की Confirmed/Delivered बिक्री",money(todaySales)],
 ["इस महीने की बिक्री",money(monthSales)],
 ["Pending Orders",orders.filter(o=>o.status==="Pending").length],
-["Confirmed Orders",confirmed.length],
+["Confirmed Orders",orders.filter(o=>o.status==="Confirmed").length],
+["Delivered Orders",delivered.length],
 ["Cancelled Orders",orders.filter(o=>o.status==="Cancelled").length],
 ["इस महीने के खर्च",money(exp)]
 ].map(x=>`
