@@ -67,7 +67,6 @@ color:#718278;
 font-size:13px;
 margin-top:20px;
 }
-
 </style>
 </head>
 
@@ -164,16 +163,21 @@ const v=snapshot.data();
 
 $("info").textContent="ऑर्डर ID: "+(v.orderId||"उपलब्ध नहीं");
 
+const statusLabels={
+Pending:"ऑर्डर Pending",
+Confirmed:"ऑर्डर Confirmed",
+Cancelled:"ऑर्डर Cancelled",
+Delivered:"ऑर्डर Delivered"
+};
+
 $("status").textContent=
-v.status==="Confirmed"?"ऑर्डर Confirmed":
-v.status==="Cancelled"?"ऑर्डर Cancelled":
-"ऑर्डर Pending";
+statusLabels[v.status]||"ऑर्डर "+(v.status||"Pending");
 
 $("billing").classList.remove("hidden");
 
-// पुराने tracking records में subtotal न होने पर
-// उसे शून्य दिखाने के बजाय जानकारी उपलब्ध नहीं दिखाएँ।
-const hasSubtotal=Number.isFinite(Number(v.subtotal))&&v.subtotal!==undefined;
+const hasSubtotal=
+v.subtotal!==undefined &&
+Number.isFinite(Number(v.subtotal));
 
 $("subtotal").textContent=
 hasSubtotal?money(v.subtotal):"जानकारी उपलब्ध नहीं";
