@@ -20,579 +20,166 @@
 --line:#e8e9e1;
 --gold:#e4ad36;
 }
-
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
 body{
-margin:0;
-background:var(--cream);
-color:var(--ink);
+margin:0;background:var(--cream);color:var(--ink);
 font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;
 }
-
 button,input,select,textarea{font:inherit}
-
 button{cursor:pointer}
-
 header{
-background:#fff;
-border-bottom:1px solid var(--line);
-position:sticky;
-top:0;
-z-index:20;
+background:#fff;border-bottom:1px solid var(--line);
+position:sticky;top:0;z-index:20;
 }
-
 .head{
-max-width:1250px;
-margin:auto;
-min-height:65px;
-padding:10px 20px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:15px;
+max-width:1250px;margin:auto;min-height:65px;padding:10px 20px;
+display:flex;align-items:center;justify-content:space-between;gap:15px;
 }
-
-.brand{
-font-size:24px;
-font-weight:900;
-color:var(--green);
-white-space:nowrap;
-}
-
+.brand{font-size:24px;font-weight:900;color:var(--green);white-space:nowrap}
 .brand span{color:#b18b36}
-
-.nav{
-display:flex;
-align-items:center;
-gap:8px;
-}
-
+.nav{display:flex;align-items:center;gap:8px}
 .nav a{
-text-decoration:none;
-color:#333;
-font-size:13px;
-padding:9px 14px;
-border-radius:22px;
+text-decoration:none;color:#333;font-size:13px;
+padding:9px 14px;border-radius:22px;
 }
-
-.nav a.active,.nav a:hover{
-background:var(--light);
-color:var(--green);
-}
-
-.head-actions{
-display:flex;
-align-items:center;
-gap:9px;
-}
-
+.nav a.active,.nav a:hover{background:var(--light);color:var(--green)}
+.head-actions{display:flex;align-items:center;gap:9px}
 .icon-btn{
-border:0;
-background:#f5f6f1;
-color:var(--green);
-width:39px;
-height:39px;
-border-radius:50%;
-font-size:18px;
-position:relative;
+border:0;background:#f5f6f1;color:var(--green);
+width:39px;height:39px;border-radius:50%;font-size:18px;position:relative;
 }
-
 .cart-count{
-position:absolute;
-top:-4px;
-right:-4px;
-background:var(--green);
-color:white;
-font-size:10px;
-min-width:17px;
-height:17px;
-border-radius:20px;
-display:grid;
-place-items:center;
+position:absolute;top:-4px;right:-4px;background:var(--green);color:white;
+font-size:10px;min-width:17px;height:17px;border-radius:20px;
+display:grid;place-items:center;
 }
-
-main{
-max-width:1250px;
-margin:auto;
-padding:18px 20px 35px;
-}
-
-/* HERO */
-
+main{max-width:1250px;margin:auto;padding:18px 20px 35px}
 .hero{
-min-height:270px;
-border-radius:22px;
-overflow:hidden;
+min-height:270px;border-radius:22px;overflow:hidden;
 background:
 radial-gradient(circle at 82% 30%,#b6c89a 0 8%,transparent 9%),
 radial-gradient(circle at 92% 75%,#d7dfc5 0 13%,transparent 14%),
 linear-gradient(110deg,#f3f2e8 0%,#e5ebd9 55%,#b6c9a4 100%);
-display:flex;
-align-items:center;
-padding:35px 5%;
-position:relative;
+display:flex;align-items:center;padding:35px 5%;position:relative;
 }
-
 .hero:after{
-content:"🛍️";
-position:absolute;
-right:8%;
-bottom:12px;
-font-size:125px;
-opacity:.8;
-transform:rotate(-8deg);
+content:"🛍️";position:absolute;right:8%;bottom:12px;
+font-size:125px;opacity:.8;transform:rotate(-8deg);
 }
-
-.hero-content{
-max-width:570px;
-position:relative;
-z-index:1;
-}
-
-.eyebrow{
-font-size:12px;
-letter-spacing:3px;
-font-weight:800;
-color:var(--green);
-}
-
-.hero h1{
-font-size:clamp(30px,5vw,48px);
-line-height:1.12;
-margin:12px 0;
-color:#1c2920;
-}
-
+.hero-content{max-width:570px;position:relative;z-index:1}
+.eyebrow{font-size:12px;letter-spacing:3px;font-weight:800;color:var(--green)}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0;color:#1c2920}
 .hero h1 span{color:var(--green)}
-
-.hero p{
-font-size:15px;
-color:#536254;
-line-height:1.6;
-max-width:420px;
-}
-
+.hero p{font-size:15px;color:#536254;line-height:1.6;max-width:420px}
 .primary-btn{
-background:var(--green);
-color:#fff;
-border:0;
-border-radius:25px;
-padding:12px 23px;
-font-weight:750;
+background:var(--green);color:#fff;border:0;border-radius:25px;
+padding:12px 23px;font-weight:750;
 }
-
 .primary-btn:hover{background:var(--dark)}
-
-/* SEARCH */
-
 .search-area{
-background:white;
-border:1px solid var(--line);
-border-radius:17px;
-padding:17px;
-margin:18px 0;
-display:flex;
-gap:12px;
-align-items:center;
+background:white;border:1px solid var(--line);border-radius:17px;
+padding:17px;margin:18px 0;display:flex;gap:12px;align-items:center;
 }
-
-.search-area input{
-flex:1;
-min-width:0;
-border:0;
-outline:0;
-padding:10px;
-background:transparent;
-}
-
-.search-icon{
-font-size:20px;
-color:var(--muted);
-}
-
-/* SHOP LAYOUT */
-
-.shop-layout{
-display:grid;
-grid-template-columns:205px minmax(0,1fr);
-gap:20px;
-align-items:start;
-}
-
+.search-area input{flex:1;min-width:0;border:0;outline:0;padding:10px;background:transparent}
+.search-icon{font-size:20px;color:var(--muted)}
+.shop-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:20px;align-items:start}
 .sidebar{
-background:#fff;
-border:1px solid var(--line);
-border-radius:17px;
-padding:17px;
-position:sticky;
-top:83px;
+background:#fff;border:1px solid var(--line);border-radius:17px;
+padding:17px;position:sticky;top:83px;
 }
-
-.sidebar h3{
-font-size:17px;
-margin:0 0 13px;
-}
-
-.category-list{
-display:grid;
-gap:5px;
-}
-
+.sidebar h3{font-size:17px;margin:0 0 13px}
+.category-list{display:grid;gap:5px}
 .cat{
-width:100%;
-border:0;
-background:transparent;
-color:#3b443c;
-text-align:left;
-padding:11px 10px;
-border-radius:10px;
-font-size:13px;
-display:flex;
-align-items:center;
-gap:9px;
+width:100%;border:0;background:transparent;color:#3b443c;
+text-align:left;padding:11px 10px;border-radius:10px;font-size:13px;
+display:flex;align-items:center;gap:9px;
 }
-
-.cat:hover,.cat.active{
-background:var(--light);
-color:var(--green);
-font-weight:800;
-}
-
-.cat-count{
-margin-left:auto;
-font-size:11px;
-background:#dce9ce;
-border-radius:15px;
-padding:3px 7px;
-}
-
-.sidebar-line{
-height:1px;
-background:var(--line);
-margin:15px 0;
-}
-
-.side-link{
-display:block;
-padding:9px 5px;
-color:#424b43;
-font-size:13px;
-text-decoration:none;
-}
-
-/* MOBILE CATEGORIES */
-
-.mobile-categories{
-display:none;
-overflow-x:auto;
-gap:8px;
-padding:4px 0 14px;
-}
-
-.mobile-categories .cat{
-width:auto;
-white-space:nowrap;
-border:1px solid var(--line);
-padding:9px 13px;
-}
-
-/* PRODUCTS */
-
-.section-head{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-margin:3px 0 15px;
-}
-
-.section-head h2{
-font-size:22px;
-margin:0;
-}
-
-.section-head select{
-border:1px solid var(--line);
-background:white;
-border-radius:9px;
-padding:9px;
-color:var(--green);
-max-width:165px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:15px;
-}
-
+.cat:hover,.cat.active{background:var(--light);color:var(--green);font-weight:800}
+.cat-count{margin-left:auto;font-size:11px;background:#dce9ce;border-radius:15px;padding:3px 7px}
+.sidebar-line{height:1px;background:var(--line);margin:15px 0}
+.side-link{display:block;padding:9px 5px;color:#424b43;font-size:13px;text-decoration:none}
+.mobile-categories{display:none;overflow-x:auto;gap:8px;padding:4px 0 14px}
+.mobile-categories .cat{width:auto;white-space:nowrap;border:1px solid var(--line);padding:9px 13px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:3px 0 15px}
+.section-head h2{font-size:22px;margin:0}
+.section-head select{border:1px solid var(--line);background:white;border-radius:9px;padding:9px;color:var(--green);max-width:165px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .product{
-background:#fff;
-border:1px solid var(--line);
-border-radius:16px;
-overflow:hidden;
-min-width:0;
-transition:transform .2s,box-shadow .2s;
+background:#fff;border:1px solid var(--line);border-radius:16px;
+overflow:hidden;min-width:0;transition:transform .2s,box-shadow .2s;
 }
-
-.product:hover{
-transform:translateY(-3px);
-box-shadow:0 8px 22px rgba(25,55,35,.09);
-}
-
+.product:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(25,55,35,.09)}
 .photo{
-height:190px;
-background:linear-gradient(145deg,#f4f3ed,#e9ebdf);
-display:flex;
-align-items:center;
-justify-content:center;
-padding:10px;
-position:relative;
+height:190px;background:linear-gradient(145deg,#f4f3ed,#e9ebdf);
+display:flex;align-items:center;justify-content:center;padding:10px;position:relative;
 }
-
-.photo img{
-width:100%;
-height:100%;
-object-fit:contain;
-}
-
-.photo-fallback{
-font-size:65px;
-}
-
+.photo img{width:100%;height:100%;object-fit:contain}
+.photo-fallback{font-size:65px}
 .info{padding:12px}
-
-.name{
-font-size:14px;
-font-weight:800;
-line-height:1.45;
-min-height:40px;
-margin-bottom:5px;
-}
-
-.price{
-font-size:20px;
-font-weight:900;
-color:#1c2c20;
-}
-
-.unit{
-font-size:11px;
-color:var(--muted);
-font-weight:500;
-}
-
-.stock{
-font-size:11px;
-color:#68766a;
-margin-top:5px;
-}
-
-.product-actions{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:7px;
-margin-top:12px;
-}
-
-.add-btn,.buy-btn{
-padding:9px 5px;
-border-radius:22px;
-font-size:11px;
-font-weight:800;
-}
-
-.add-btn{
-background:white;
-border:1px solid var(--green);
-color:var(--green);
-}
-
-.buy-btn{
-background:var(--green);
-color:white;
-border:1px solid var(--green);
-}
-
-.qty{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:12px;
-margin-top:12px;
-}
-
+.name{font-size:14px;font-weight:800;line-height:1.45;min-height:40px;margin-bottom:5px}
+.price{font-size:20px;font-weight:900;color:#1c2c20}
+.unit{font-size:11px;color:var(--muted);font-weight:500}
+.stock{font-size:11px;color:#68766a;margin-top:5px}
+.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.add-btn,.buy-btn{padding:9px 5px;border-radius:22px;font-size:11px;font-weight:800}
+.add-btn{background:white;border:1px solid var(--green);color:var(--green)}
+.buy-btn{background:var(--green);color:white;border:1px solid var(--green)}
+.qty{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
 .qty button{
-border:0;
-background:var(--light);
-color:var(--green);
-border-radius:50%;
-width:29px;
-height:29px;
-font-weight:900;
+border:0;background:var(--light);color:var(--green);
+border-radius:50%;width:29px;height:29px;font-weight:900;
 }
-
-/* CART */
-
 .cart{
-background:white;
-border:1px solid var(--line);
-border-radius:18px;
-padding:18px;
-margin:25px 0;
-scroll-margin-top:85px;
+background:white;border:1px solid var(--line);border-radius:18px;
+padding:18px;margin:25px 0;scroll-margin-top:85px;
 }
-
 .cart h2{margin:0 0 14px}
-
 .cartrow{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-padding:12px 0;
-border-bottom:1px solid var(--line);
+display:flex;justify-content:space-between;align-items:center;gap:10px;
+padding:12px 0;border-bottom:1px solid var(--line);
 }
-
 .cartrow .qty{margin:0}
-
-.formgrid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px;
-margin-top:14px;
-}
-
-input,textarea,select{
-font:inherit;
-}
-
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .formgrid input,.formgrid textarea{
-width:100%;
-padding:12px;
-border:1px solid var(--line);
-border-radius:10px;
-background:#fff;
-color:var(--ink);
+width:100%;padding:12px;border:1px solid var(--line);
+border-radius:10px;background:#fff;color:var(--ink);
 }
-
 .formgrid textarea{resize:vertical}
-
 .full{grid-column:1/-1}
-
 .deliverybox{
-background:#f3f7ed;
-border:1px solid #dce8d0;
-padding:14px;
-border-radius:12px;
-margin-top:14px;
-font-size:13px;
+background:#f3f7ed;border:1px solid #dce8d0;padding:14px;
+border-radius:12px;margin-top:14px;font-size:13px;
 }
-
 .notice{
-background:#fff8e6;
-border:1px solid #f0dfad;
-padding:11px;
-border-radius:10px;
-font-size:12px;
-margin-top:12px;
-color:#66521e;
+background:#fff8e6;border:1px solid #f0dfad;padding:11px;
+border-radius:10px;font-size:12px;margin-top:12px;color:#66521e;
 }
-
-.total-row{
-display:flex;
-justify-content:space-between;
-margin-top:12px;
-font-weight:800;
-}
-
-.grand{
-font-size:19px;
-color:var(--green);
-}
-
-.checkout{
-width:100%;
-margin-top:15px;
-padding:14px;
-border-radius:12px;
-font-size:15px;
-}
-
-/* RECOMMENDED */
-
-.recommend{
-margin-top:30px;
-}
-
-.recommend-grid{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:13px;
-}
-
-.recommend-card{
-background:white;
-border:1px solid var(--line);
-border-radius:14px;
-overflow:hidden;
-}
-
+.total-row{display:flex;justify-content:space-between;margin-top:12px;font-weight:800}
+.grand{font-size:19px;color:var(--green)}
+.checkout{width:100%;margin-top:15px;padding:14px;border-radius:12px;font-size:15px}
+.recommend{margin-top:30px}
+.recommend-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.recommend-card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .recommend-card .photo{height:125px}
 .recommend-card .info{padding:10px}
 .recommend-card .name{font-size:12px;min-height:34px}
 .recommend-card .price{font-size:17px}
-
 .empty{
-text-align:center;
-padding:35px 12px;
-background:white;
-border:1px dashed #cbd5c6;
-border-radius:15px;
-color:var(--muted);
+text-align:center;padding:35px 12px;background:white;
+border:1px dashed #cbd5c6;border-radius:15px;color:var(--muted);
 }
-
 .hidden{display:none!important}
-
-footer{
-background:#173e2a;
-color:#fff;
-margin-top:30px;
-padding:28px 20px;
-}
-
-.footer-inner{
-max-width:1200px;
-margin:auto;
-display:grid;
-grid-template-columns:2fr 1fr 1fr;
-gap:20px;
-}
-
+.small{font-size:12px;color:var(--muted)}
+footer{background:#173e2a;color:#fff;margin-top:30px;padding:28px 20px}
+.footer-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}
 footer h3{margin:0 0 8px}
-footer p,footer a{
-font-size:12px;
-color:#e2eadf;
-line-height:1.7;
-text-decoration:none;
-}
-
+footer p,footer a{font-size:12px;color:#e2eadf;line-height:1.7;text-decoration:none}
 .copyright{
-max-width:1200px;
-margin:20px auto 0;
-padding-top:15px;
-border-top:1px solid #ffffff30;
-font-size:11px;
-color:#d9e3d8;
+max-width:1200px;margin:20px auto 0;padding-top:15px;
+border-top:1px solid #ffffff30;font-size:11px;color:#d9e3d8;
 }
-
-@media(min-width:1000px){
-.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){
 .nav{display:none}
 .shop-layout{grid-template-columns:1fr}
@@ -600,7 +187,6 @@ color:#d9e3d8;
 .mobile-categories{display:flex}
 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-
 @media(max-width:600px){
 .head{padding:10px 13px}
 .brand{font-size:20px}
@@ -626,7 +212,6 @@ main{padding:12px 12px 25px}
 .footer-inner{grid-template-columns:1fr 1fr}
 .footer-inner>div:first-child{grid-column:1/-1}
 }
-
 @media(max-width:350px){
 .photo{height:125px}
 .brand{font-size:18px}
@@ -635,31 +220,25 @@ main{padding:12px 12px 25px}
 </head>
 
 <body>
-
 <header>
 <div class="head">
-
 <div class="brand">⌂ BALAJI <span>MART</span></div>
-
 <nav class="nav">
 <a href="#" class="active">Home</a>
 <a href="#shop">Shop</a>
 <a href="#categories">Categories</a>
 <a href="#recommend">Popular</a>
 </nav>
-
 <div class="head-actions">
 <button class="icon-btn" id="searchBtn" aria-label="Search">⌕</button>
 <button class="icon-btn" id="cartBtn" aria-label="Cart">
 🛒<span class="cart-count" id="cartCount">0</span>
 </button>
 </div>
-
 </div>
 </header>
 
 <main>
-
 <section class="hero">
 <div class="hero-content">
 <div class="eyebrow">YOUR LOCAL SHOPPING DESTINATION</div>
@@ -677,7 +256,6 @@ main{padding:12px 12px 25px}
 </div>
 
 <div class="shop-layout" id="shop">
-
 <aside class="sidebar" id="categories">
 <h3>कैटेगरी</h3>
 <div class="category-list" id="categoriesList"></div>
@@ -687,9 +265,7 @@ main{padding:12px 12px 25px}
 </aside>
 
 <section>
-
 <div class="mobile-categories" id="mobileCategories"></div>
-
 <div class="section-head">
 <h2 id="sectionTitle">सभी प्रोडक्ट</h2>
 <select id="sort">
@@ -698,62 +274,50 @@ main{padding:12px 12px 25px}
 <option value="high">ज्यादा कीमत पहले</option>
 </select>
 </div>
-
 <div id="loading" class="empty">आपके प्रोडक्ट लोड हो रहे हैं...</div>
 <div id="products" class="grid"></div>
-
 <div id="noProducts" class="empty hidden">
 <h3>कोई प्रोडक्ट नहीं मिला</h3>
 <p>दूसरा नाम या कैटेगरी खोजकर देखें।</p>
 </div>
-
 </section>
 </div>
 
 <section id="cartSection" class="cart hidden">
 <h2>🛒 आपकी खरीदारी</h2>
 <div id="cartItems"></div>
-
 <div class="total-row">
 <span>सामान की कुल राशि</span>
 <span id="cartTotal">₹0</span>
 </div>
-
 <div class="formgrid">
 <input id="customerName" placeholder="आपका नाम">
 <input id="phone" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
 <textarea class="full" id="address" placeholder="पूरा डिलीवरी पता (मोहल्ला, गांव, पिन कोड)" rows="2"></textarea>
 <textarea class="full" id="note" placeholder="कोई विशेष निर्देश (वैकल्पिक)" rows="2"></textarea>
 </div>
-
 <div class="deliverybox">
 <b>🚚 BALAJI MART होम डिलीवरी</b>
 <p>डिलीवरी क्षेत्र: दुकान से अधिकतम 10 KM</p>
 <p>डिलीवरी चार्ज: ₹5 प्रति KM</p>
 <p>आपका पता मिलने के बाद दुकान द्वारा डिलीवरी की उपलब्धता और चार्ज की पुष्टि की जाएगी।</p>
 </div>
-
 <div class="formgrid">
 <input value="होम डिलीवरी" readonly>
 <input value="कैश ऑन डिलीवरी (COD)" readonly>
 </div>
-
 <div class="notice">
 ध्यान दें: अभी दिख रही कुल राशि में डिलीवरी चार्ज शामिल नहीं है। दुकान से दूरी और डिलीवरी चार्ज की पुष्टि WhatsApp पर की जाएगी।
 </div>
-
 <div class="total-row">
 <span>सामान की राशि</span>
 <span id="orderSubtotal">₹0</span>
 </div>
-
 <div class="total-row grand">
 <span>अभी की कुल राशि</span>
 <span id="grandTotal">₹0</span>
 </div>
-
 <p class="small">ऑर्डर भेजने के बाद WhatsApp पर विवरण खुलेगा। दुकान द्वारा पुष्टि होने पर ऑर्डर ट्रैक कर सकेंगे।</p>
-
 <button id="placeOrder" class="primary-btn checkout">WhatsApp पर ऑर्डर भेजें</button>
 <div id="message" class="small" style="margin-top:10px"></div>
 </section>
@@ -765,7 +329,6 @@ main{padding:12px 12px 25px}
 </div>
 <div class="recommend-grid" id="recommendProducts"></div>
 </section>
-
 </main>
 
 <footer>
@@ -787,12 +350,11 @@ main{padding:12px 12px 25px}
 </footer>
 
 <script type="module">
-
 import { db } from "./firebase.js";
 
 import {
 collection,
-getDocs,
+onSnapshot,
 writeBatch,
 doc,
 serverTimestamp
@@ -821,7 +383,6 @@ return p.name||p.title||"उत्पाद";
 }
 
 function renderCategories(){
-
 let cats=["सभी",...new Set(allProducts.map(p=>p.category||"अन्य"))];
 
 const html=cats.map(c=>{
@@ -840,26 +401,22 @@ $("mobileCategories").innerHTML=html;
 }
 
 function productCard(p,recommend=false){
-
 let id=p.id;
 let qty=cart.get(id)?.quantity||0;
 let img=p.imageUrl||p.image||p.imageURL||p.photoURL||"";
 
 return `
 <article class="${recommend?"recommend-card":"product"}">
-
 <div class="photo">
 ${img?
 `<img loading="lazy" src="${safe(img)}" alt="${safe(productName(p))}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`
 :""}
 <div class="photo-fallback" style="${img?"display:none":""}">🛍️</div>
 </div>
-
 <div class="info">
 <div class="name">${safe(productName(p))}</div>
 <div class="price">${money(p.price)} <span class="unit">/ ${safe(p.unit||"पीस")}</span></div>
 <div class="stock">उपलब्ध: ${safe(p.stock)} ${safe(p.unit||"")}</div>
-
 ${recommend?`
 <button class="buy-btn" style="width:100%;margin-top:10px" data-buy="${safe(id)}">अभी खरीदें</button>
 `:`
@@ -881,7 +438,6 @@ ${qty?`
 }
 
 function renderProducts(){
-
 let q=$("search").value.trim().toLowerCase();
 
 let list=allProducts.filter(p=>
@@ -893,34 +449,23 @@ productName(p).toLowerCase().includes(q)
 );
 
 let sort=$("sort").value;
-
 if(sort==="low")list.sort((a,b)=>Number(a.price)-Number(b.price));
 if(sort==="high")list.sort((a,b)=>Number(b.price)-Number(a.price));
 
 $("products").innerHTML=list.map(p=>productCard(p)).join("");
-
 $("noProducts").classList.toggle("hidden",list.length>0);
 $("loading").classList.add("hidden");
-
-$("sectionTitle").textContent=
-activeCategory==="सभी"?"सभी प्रोडक्ट":activeCategory;
+$("sectionTitle").textContent=activeCategory==="सभी"?"सभी प्रोडक्ट":activeCategory;
 }
 
 function renderRecommendations(){
-
 let items=allProducts.slice(0,4);
-
-$("recommendProducts").innerHTML=items.map(p=>
-productCard(p,true)
-).join("");
-
+$("recommendProducts").innerHTML=items.map(p=>productCard(p,true)).join("");
 $("recommend").classList.toggle("hidden",!items.length);
 }
 
 function renderCart(){
-
 let rows=[...cart.values()];
-
 $("cartSection").classList.toggle("hidden",!rows.length);
 
 $("cartItems").innerHTML=rows.map(x=>`
@@ -938,16 +483,13 @@ $("cartItems").innerHTML=rows.map(x=>`
 `).join("");
 
 let total=rows.reduce((s,x)=>s+x.price*x.quantity,0);
-
 $("cartTotal").textContent=money(total);
 $("orderSubtotal").textContent=money(total);
 $("grandTotal").textContent=money(total);
-
 $("cartCount").textContent=rows.reduce((s,x)=>s+x.quantity,0);
 }
 
 function add(id,delta){
-
 let p=allProducts.find(x=>x.id===id);
 if(!p)return;
 
@@ -955,9 +497,9 @@ let old=cart.get(id);
 let step=Number(p.quantityStep||1);
 let min=Number(p.minQuantity||step);
 let max=Number(p.maxQuantity||p.stock);
+max=Math.min(max,Number(p.stock));
 
 let next=old?old.quantity+delta*step:(delta>0?min:0);
-
 next=Math.max(0,Math.min(max,Math.round(next*1000)/1000));
 
 if(next===0)cart.delete(id);
@@ -973,47 +515,65 @@ renderProducts();
 renderCart();
 }
 
-async function load(){
+// REAL-TIME STOCK UPDATE
+function load(){
 
-try{
-
-let snap=await getDocs(collection(db,"products"));
+onSnapshot(collection(db,"products"),snap=>{
 
 allProducts=snap.docs.map(d=>({
 id:d.id,
 ...d.data()
-})).filter(p=>Number(p.stock)>0&&Number(p.price)>=0);
+})).filter(p=>
+Number(p.stock)>0 &&
+Number(p.price)>=0
+);
 
+// स्टॉक खत्म या कम होने पर कार्ट भी अपडेट होगा
+for(const [id,item] of cart.entries()){
+
+const product=allProducts.find(p=>p.id===id);
+
+if(!product){
+cart.delete(id);
+continue;
+}
+
+if(item.quantity>Number(product.stock)){
+item.quantity=Number(product.stock);
+}
+
+}
+
+// सभी प्रोडक्ट सेक्शन तुरंत रिफ्रेश
 renderCategories();
 renderProducts();
 renderRecommendations();
 renderCart();
 
-}catch(e){
+$("loading").classList.add("hidden");
 
-$("loading").textContent="प्रोडक्ट लोड नहीं हो सके। इंटरनेट या Firebase सेटिंग जाँचें।";
-console.error(e);
+},error=>{
 
-}
+console.error("Product listener error:",error);
+$("loading").textContent=
+"प्रोडक्ट लोड नहीं हो सके। इंटरनेट या Firebase सेटिंग जाँचें।";
+
+});
+
 }
 
 function buyNow(id){
-
 add(id,1);
-
 $("cartSection").scrollIntoView({behavior:"smooth",block:"start"});
-
 }
 
 function categoryClick(e){
-
 let b=e.target.closest("[data-cat]");
 if(!b)return;
 
 activeCategory=b.dataset.cat;
 renderCategories();
 renderProducts();
-
 $("shop").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
@@ -1021,7 +581,6 @@ $("categoriesList").addEventListener("click",categoryClick);
 $("mobileCategories").addEventListener("click",categoryClick);
 
 $("products").addEventListener("click",e=>{
-
 let b=e.target.closest("button");
 if(!b)return;
 
@@ -1029,24 +588,19 @@ if(b.dataset.add)add(b.dataset.add,1);
 if(b.dataset.plus)add(b.dataset.plus,1);
 if(b.dataset.minus)add(b.dataset.minus,-1);
 if(b.dataset.buy)buyNow(b.dataset.buy);
-
 });
 
 $("recommendProducts").addEventListener("click",e=>{
-
 let b=e.target.closest("[data-buy]");
 if(b)buyNow(b.dataset.buy);
-
 });
 
 $("cartItems").addEventListener("click",e=>{
-
 let b=e.target.closest("button");
 if(!b)return;
 
 if(b.dataset.cartplus)add(b.dataset.cartplus,1);
 if(b.dataset.cartminus)add(b.dataset.cartminus,-1);
-
 });
 
 $("search").addEventListener("input",renderProducts);
@@ -1066,7 +620,6 @@ alert("आपका कार्ट अभी खाली है।");
 });
 
 // ऑर्डर भेजना
-
 $("placeOrder").addEventListener("click",async()=>{
 
 let rows=[...cart.values()];
@@ -1089,18 +642,29 @@ alert("कृपया पूरा डिलीवरी पता भरें
 return;
 }
 
-let total=rows.reduce((s,x)=>s+x.price*x.quantity,0);
+// ऑर्डर भेजने से पहले नवीनतम उपलब्ध स्टॉक जाँचें
+for(const item of rows){
+const current=allProducts.find(p=>p.id===item.id);
 
+if(!current || Number(current.stock)<item.quantity){
+alert("माफ कीजिए, "+item.name+" का पर्याप्त स्टॉक उपलब्ध नहीं है। कार्ट अपडेट कर दिया गया है।");
+if(!current)cart.delete(item.id);
+else item.quantity=Number(current.stock);
+
+renderProducts();
+renderCart();
+return;
+}
+}
+
+let total=rows.reduce((s,x)=>s+x.price*x.quantity,0);
 let token=crypto.randomUUID().replaceAll("-","");
 
 let order={
-
 customerName:name,
 phone,
 address,
-
 note:$("note").value.trim(),
-
 items:rows.map(x=>({
 productId:x.id,
 name:x.name,
@@ -1108,21 +672,17 @@ price:x.price,
 quantity:x.quantity,
 unit:x.unit
 })),
-
 subtotal:total,
 deliveryCharge:0,
 deliveryChargePending:true,
 deliveryRatePerKm:DELIVERY_RATE_PER_KM,
 deliveryRadiusKm:DELIVERY_RADIUS_KM,
 total:total,
-
 fulfillment:"delivery",
 paymentMethod:"COD",
-
 status:"Pending",
 trackingToken:token,
 createdAt:serverTimestamp()
-
 };
 
 $("placeOrder").disabled=true;
@@ -1131,12 +691,10 @@ $("message").textContent="ऑर्डर बनाया जा रहा ह�
 try{
 
 let batch=writeBatch(db);
-
 let orderRef=doc(collection(db,"orders"));
 let trackRef=doc(db,"tracking",token);
 
 batch.set(orderRef,order);
-
 batch.set(trackRef,{
 orderId:orderRef.id,
 status:"Pending",
@@ -1183,7 +741,6 @@ window.open(
 );
 
 cart.clear();
-
 renderProducts();
 renderCart();
 
@@ -1202,15 +759,12 @@ $("message").textContent="ऑर्डर नहीं बन सका। क�
 alert("ऑर्डर सेव नहीं हुआ: "+e.message);
 
 }finally{
-
 $("placeOrder").disabled=false;
-
 }
 
 });
 
 load();
-
 </script>
 </body>
 </html>
