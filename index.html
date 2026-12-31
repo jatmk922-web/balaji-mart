@@ -4,19 +4,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#087f5b">
+<meta name="theme-color" content="#013E37">
 <meta name="description" content="BALAJI MART - आपके नजदीक भरोसेमंद दुकान">
 <title>BALAJI MART | ऑनलाइन कैटलॉग</title>
 
 <style>
 :root{
---green:#087f5b;
---dark:#075c43;
---bg:#f5f6f6;
---ink:#171717;
---muted:#777;
---line:#e5e7eb;
---white:#fff;
+--green:#013E37;
+--dark:#002F29;
+--bg:#FFEFB3;
+--ink:#013E37;
+--muted:#53665E;
+--line:#D9D7B5;
+--white:#FFFDF2;
+--cream:#FFF8D9;
 }
 
 *{box-sizing:border-box}
@@ -29,8 +30,8 @@ font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif
 }
 
 header{
-background:linear-gradient(120deg,#075c43,#0b9870);
-color:white;
+background:linear-gradient(120deg,#013E37,#00594B);
+color:#FFEFB3;
 padding:22px 16px 18px
 }
 
@@ -44,14 +45,25 @@ gap:12px;
 flex-wrap:wrap
 }
 
-.brand{font-size:25px;font-weight:900;letter-spacing:.5px}
-.tag{opacity:.9;font-size:13px}
+.brand{
+font-size:25px;
+font-weight:900;
+letter-spacing:.5px;
+color:#FFEFB3
+}
+
+.tag{
+opacity:.9;
+font-size:13px;
+color:#FFEFB3
+}
 
 .pill{
-border:1px solid #ffffff70;
+border:1px solid #FFEFB380;
 border-radius:30px;
 padding:8px 13px;
-font-size:13px
+font-size:13px;
+color:#FFEFB3
 }
 
 main{
@@ -67,16 +79,24 @@ flex-wrap:wrap;
 margin:14px 0
 }
 
-.tools input,.tools select{flex:1;min-width:140px}
+.tools input,.tools select{
+flex:1;
+min-width:140px
+}
 
 input,select,textarea{
 font:inherit;
 border:1px solid var(--line);
 border-radius:11px;
 padding:12px;
-background:#fff;
-color:var(--ink);
+background:#FFFDF2;
+color:var(--green);
 width:100%
+}
+
+input:focus,select:focus,textarea:focus{
+outline:2px solid #013E37;
+border-color:#013E37
 }
 
 .categories{
@@ -87,8 +107,9 @@ padding:2px 0 12px
 }
 
 .cat{
-border:1px solid var(--line);
-background:white;
+border:1px solid #013E37;
+background:#FFF8D9;
+color:#013E37;
 border-radius:22px;
 padding:8px 14px;
 white-space:nowrap;
@@ -96,17 +117,22 @@ cursor:pointer
 }
 
 .cat.active{
-background:var(--green);
-color:white;
-border-color:var(--green)
+background:#013E37;
+color:#FFEFB3;
+border-color:#013E37
 }
 
 .hero{
-background:white;
-border:1px solid var(--line);
+background:#FFF8D9;
+border:1px solid #D9D7B5;
 border-radius:18px;
 padding:18px;
-margin:12px 0
+margin:12px 0;
+color:#013E37
+}
+
+.hero h2{
+color:#013E37
 }
 
 /* PREMIUM PRODUCT GRID */
@@ -118,11 +144,11 @@ gap:10px
 }
 
 .product{
-background:#fff;
-border:1px solid #e8e8e8;
+background:#FFFDF2;
+border:1px solid #D9D7B5;
 border-radius:12px;
 overflow:hidden;
-box-shadow:0 2px 8px rgba(0,0,0,.045);
+box-shadow:0 3px 10px rgba(1,62,55,.09);
 min-width:0
 }
 
@@ -130,11 +156,11 @@ min-width:0
 
 .photo{
 height:190px;
-background:#fff;
+background:#FFFDF2;
 display:flex;
 align-items:center;
 justify-content:center;
-color:#8aa99a;
+color:#013E37;
 font-size:42px;
 padding:8px
 }
@@ -150,14 +176,14 @@ display:block
 
 .info{
 padding:10px 11px 13px;
-background:#fff
+background:#FFFDF2
 }
 
 /* PRICE BELOW PHOTO */
 
 .price{
 font-weight:900;
-color:#087f5b;
+color:#013E37;
 font-size:21px;
 margin:2px 0 7px;
 line-height:1.3;
@@ -167,14 +193,14 @@ letter-spacing:-.3px
 .price .small{
 font-size:11px;
 font-weight:600;
-color:#777
+color:#53665E
 }
 
 .name{
 font-weight:750;
 font-size:14px;
 line-height:1.45;
-color:#171717;
+color:#013E37;
 min-height:40px;
 margin-bottom:6px
 }
@@ -187,12 +213,17 @@ color:var(--muted)
 button{
 border:0;
 border-radius:9px;
-background:var(--green);
-color:white;
+background:#013E37;
+color:#FFEFB3;
 font:inherit;
 font-weight:700;
 padding:11px 14px;
-cursor:pointer
+cursor:pointer;
+transition:background .2s ease
+}
+
+button:active{
+background:#002F29
 }
 
 button:disabled{
@@ -206,14 +237,21 @@ align-items:center;
 gap:8px
 }
 
-.qty button{padding:5px 11px}
+.qty button{
+padding:5px 11px
+}
 
 .cart{
-background:white;
-border:1px solid var(--line);
+background:#FFF8D9;
+border:1px solid #013E37;
 border-radius:18px;
 padding:16px;
-margin:18px 0
+margin:18px 0;
+color:#013E37
+}
+
+.cart h3{
+color:#013E37
 }
 
 .cartrow{
@@ -224,14 +262,16 @@ padding:10px 0;
 border-bottom:1px solid var(--line)
 }
 
-.hidden{display:none!important}
+.hidden{
+display:none!important
+}
 
 .empty{
 text-align:center;
 padding:36px 12px;
-color:var(--muted);
-background:white;
-border:1px dashed #bdd7ca;
+color:#013E37;
+background:#FFF8D9;
+border:1px dashed #013E37;
 border-radius:16px
 }
 
@@ -244,28 +284,38 @@ margin-top:12px
 
 footer{
 text-align:center;
-color:var(--muted);
+color:#FFEFB3;
+background:#013E37;
 font-size:12px;
 padding:24px
 }
 
-a{color:var(--green)}
+a{
+color:#013E37;
+font-weight:700
+}
 
 .notice{
 font-size:13px;
-color:#8b5a12;
-background:#fff6df;
+color:#654D0B;
+background:#FFEFB3;
+border:1px solid #E6D58D;
 padding:10px;
 border-radius:10px;
 margin-top:10px
 }
 
 .deliverybox{
-background:#effaf4;
-border:1px solid #cce8d8;
+background:#FFFDF2;
+border:1px solid #013E37;
 border-radius:12px;
 padding:14px;
-margin-top:12px
+margin-top:12px;
+color:#013E37
+}
+
+.deliverybox b{
+color:#013E37
 }
 
 /* LARGE SCREEN */
