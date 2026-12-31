@@ -7,12 +7,13 @@
 <title>BALAJI MART Admin</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101512;color:#edf7f0;font-family:Arial;padding:16px}
+body{margin:0;background:#101512;color:#edf7f0;font-family:Arial;padding:14px}
 .wrap{max-width:1100px;margin:auto}
-h1{color:#d7b46a}
-section{background:#1b241e;border:1px solid #35483b;border-radius:13px;padding:15px;margin:14px 0}
-input,select,textarea{padding:10px;border-radius:8px;border:1px solid #526657;background:#101a13;color:white;width:100%;margin:4px 0}
-button{background:#d7b46a;color:#161b16;border:0;padding:10px 13px;border-radius:8px;font-weight:bold;margin:4px;cursor:pointer}
+h1{color:#d7b46a;font-size:23px}
+h2{font-size:19px}
+section{background:#1b241e;border:1px solid #35483b;border-radius:13px;padding:15px;margin:12px 0}
+input,select,textarea{padding:11px;border-radius:8px;border:1px solid #526657;background:#101a13;color:white;width:100%;margin:5px 0}
+button{background:#d7b46a;color:#161b16;border:0;padding:11px 14px;border-radius:8px;font-weight:bold;margin:4px;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
 .red{background:#b84b4b;color:white}
 .green{background:#17865c;color:white}
@@ -20,16 +21,28 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
 .muted{color:#a8b8aa;font-size:13px}
 .item{padding:12px;border:1px solid #425344;border-radius:10px;margin:8px 0;overflow-wrap:anywhere}
-.hidden{display:none}
+.hidden{display:none!important}
 .stat{font-size:22px;color:#d7b46a;font-weight:bold}
 a{color:#8edbb5}
 .delivery-box{background:#111b14;border:1px solid #657b60;padding:12px;border-radius:10px;margin-top:10px}
 .delivery-result{color:#d7b46a;font-size:19px;font-weight:bold;margin:8px 0}
 .status-delivered{color:#61d99a;font-weight:bold}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.menu-btn{margin:0;min-height:75px;background:#202e24;color:#edf7f0;border:1px solid #536b54;text-align:left;padding:13px}
+.menu-btn.active{background:#28563d;border-color:#d7b46a}
+.menu-btn span{display:block;font-size:12px;color:#b7c9ba;margin-top:6px;font-weight:normal}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.back{background:#526657;color:white}
+@media(max-width:430px){
+body{padding:9px}
+.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.menu-btn{font-size:13px;padding:10px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+
 <h1>⚙ BALAJI MART — Admin Panel</h1>
 
 <section id="login">
@@ -42,19 +55,74 @@ a{color:#8edbb5}
 
 <div id="app" class="hidden">
 
-<section>
-<div style="display:flex;justify-content:space-between;align-items:center">
-<h2>Dashboard</h2>
-<button id="logout">Logout</button>
+<!-- MAIN MENU -->
+<section id="menuPage">
+<div class="page-head">
+<h2>मुख्य Dashboard</h2>
+<button id="logout" class="red">Logout</button>
 </div>
+
 <div class="grid" id="stats"></div>
+
+<h2>सभी कैटेगरी</h2>
+<div class="menu-grid">
+<button class="menu-btn active" data-page="dashboardPage">
+📊 Dashboard
+<span>बिक्री और रिपोर्ट</span>
+</button>
+<button class="menu-btn" data-page="addPage">
+➕ Product Add
+<span>नया प्रोडक्ट जोड़ें</span>
+</button>
+<button class="menu-btn" data-page="editPage">
+✏️ Product Edit
+<span>प्रोडक्ट अपडेट और डिलीट</span>
+</button>
+<button class="menu-btn" data-page="pendingPage">
+🛒 New Orders
+<span>नए ऑर्डर रिक्वेस्ट</span>
+</button>
+<button class="menu-btn" data-page="confirmedPage">
+✅ Confirmed Orders
+<span>कन्फर्म ऑर्डर</span>
+</button>
+<button class="menu-btn" data-page="deliveredPage">
+🚚 Delivered Orders
+<span>डिलीवर ऑर्डर</span>
+</button>
+<button class="menu-btn" data-page="cancelledPage">
+❌ Cancelled Orders
+<span>कैंसिल ऑर्डर</span>
+</button>
+<button class="menu-btn" data-page="expensesPage">
+💰 Expenses
+<span>खर्चों का हिसाब</span>
+</button>
+<button class="menu-btn" data-page="deliveryPage">
+📍 Delivery Settings
+<span>डिलीवरी जानकारी</span>
+</button>
+</div>
 </section>
 
-<section>
-<h2>प्रोडक्ट जोड़ें / अपडेट करें</h2>
-<input id="pid" placeholder="Product ID (नया छोड़ दें)">
+<!-- DASHBOARD -->
+<section id="dashboardPage" class="page hidden">
+<div class="page-head">
+<h2>📊 Dashboard</h2>
+<button class="back" onclick="showPage('menuPage')">← Menu</button>
+</div>
+<div class="grid" id="dashboardStats"></div>
+</section>
+
+<!-- PRODUCT ADD -->
+<section id="addPage" class="page hidden">
+<div class="page-head">
+<h2>➕ नया Product जोड़ें</h2>
+<button class="back" onclick="showPage('menuPage')">← Menu</button>
+</div>
+
 <div class="grid">
-<input id="pname" placeholder="नाम">
+<input id="pname" placeholder="प्रोडक्ट का नाम">
 <input id="pcat" placeholder="कैटेगरी">
 <input id="price" type="number" min="0" placeholder="Selling Price ₹">
 <input id="stock" type="number" min="0" placeholder="Stock मात्रा">
@@ -67,30 +135,83 @@ a{color:#8edbb5}
 <input id="cost" type="number" min="0" placeholder="Purchase Cost ₹ (private)">
 </div>
 <button id="saveProduct">Save Product</button>
-<button id="clearProduct">Clear</button>
-<p class="muted">Purchase cost केवल Admin की privateProducts collection में रखा जाता है।</p>
-<div id="productList"></div>
+<button id="clearProduct" class="blue">Clear</button>
+<p class="muted">Purchase cost केवल Admin की privateProducts collection में रखा जाएगा।</p>
+<p id="addMessage" class="muted"></p>
 </section>
 
-<section>
-<h2>ऑर्डर मैनेजमेंट</h2>
-<div class="grid">
-<input id="orderSearch" placeholder="मोबाइल / ऑर्डर ID">
-<select id="orderStatus">
-<option value="">सभी स्टेटस</option>
-<option>Pending</option>
-<option>Confirmed</option>
-<option>Delivered</option>
-<option>Cancelled</option>
-</select>
-<input id="orderDate" type="date">
+<!-- PRODUCT EDIT -->
+<section id="editPage" class="page hidden">
+<div class="page-head">
+<h2>✏️ Product Edit</h2>
+<button class="back" onclick="showPage('menuPage')">← Menu</button>
 </div>
-<button id="refreshOrders">Refresh Orders</button>
-<div id="orders"></div>
+<input id="productSearch" placeholder="प्रोडक्ट का नाम खोजें">
+<div id="productList"></div>
+
+<div id="editForm" class="hidden">
+<h3>प्रोडक्ट अपडेट करें</h3>
+<input id="pid" readonly placeholder="Product ID">
+<div class="grid">
+<input id="epname" placeholder="नाम">
+<input id="epcat" placeholder="कैटेगरी">
+<input id="eprice" type="number" min="0" placeholder="Selling Price ₹">
+<input id="estock" type="number" min="0" placeholder="Stock मात्रा">
+<input id="eunit" placeholder="Unit">
+<input id="estep" type="number" min="0.001" step="0.001" placeholder="Quantity Step">
+<input id="eminq" type="number" min="0.001" step="0.001" placeholder="Minimum Quantity">
+<input id="emaxq" type="number" min="0" step="0.001" placeholder="Maximum Quantity">
+<input id="eimage" placeholder="Image URL">
+<input id="emodel" placeholder="3D Model URL">
+<input id="ecost" type="number" min="0" placeholder="Purchase Cost ₹">
+</div>
+<button id="updateProduct" class="green">Update Product</button>
+<button id="closeEdit" class="blue">Close</button>
+</div>
 </section>
 
-<section>
-<h2>खर्च दर्ज करें</h2>
+<!-- PENDING ORDERS -->
+<section id="pendingPage" class="page hidden">
+<div class="page-head">
+<h2>🛒 New Order Requests</h2>
+<button class="back" onclick="showPage('menuPage')">← Menu</button>
+</div>
+<div id="pendingOrders"></div>
+</section>
+
+<!-- CONFIRMED ORDERS -->
+<section id="confirmedPage" class="page hidden">
+<div class="page-head">
+<h2>✅ Confirmed Orders</h2>
+<button class="back" onclick="showPage('menuPage')">← Menu</button>
+</div>
+<div id="confirmedOrders"></div>
+</section>
+
+<!-- DELIVERED ORDERS -->
+<section id="deliveredPage" class="page hidden">
+<div class="page-head">
+<h2>🚚 Delivered Orders</h2>
+<button class="back" onclick="showPage('menuPage')">← Menu</button>
+</div>
+<div id="deliveredOrders"></div>
+</section>
+
+<!-- CANCELLED ORDERS -->
+<section id="cancelledPage" class="page hidden">
+<div class="page-head">
+<h2>❌ Cancelled Orders</h2>
+<button class="back" onclick="showPage('menuPage')">← Menu</button>
+</div>
+<div id="cancelledOrders"></div>
+</section>
+
+<!-- EXPENSES -->
+<section id="expensesPage" class="page hidden">
+<div class="page-head">
+<h2>💰 खर्च दर्ज करें</h2>
+<button class="back" onclick="showPage('menuPage')">← Menu</button>
+</div>
 <div class="grid">
 <input id="expenseAmount" type="number" min="0" placeholder="राशि ₹">
 <input id="expenseCategory" placeholder="खर्च कैटेगरी">
@@ -101,15 +222,19 @@ a{color:#8edbb5}
 <div id="expenseList"></div>
 </section>
 
-<section>
-<h2>डिलीवरी की जानकारी</h2>
+<!-- DELIVERY -->
+<section id="deliveryPage" class="page hidden">
+<div class="page-head">
+<h2>📍 Delivery Settings</h2>
+<button class="back" onclick="showPage('menuPage')">← Menu</button>
+</div>
 <p class="muted">
 अधिकतम डिलीवरी दूरी 10 KM है। प्रति किलोमीटर चार्ज ₹5 है।
 Admin प्रत्येक ऑर्डर की दूरी देखकर उसका चार्ज तय करेगा।
 </p>
 <div class="grid">
-<div class="item">अधिकतम दूरी <div class="stat">10 KM</div></div>
-<div class="item">प्रति किलोमीटर <div class="stat">₹5</div></div>
+<div class="item">अधिकतम दूरी<div class="stat">10 KM</div></div>
+<div class="item">प्रति किलोमीटर<div class="stat">₹5</div></div>
 </div>
 <p class="muted">डिलीवरी चार्ज प्रत्येक ऑर्डर में अलग से तय होगा।</p>
 </section>
@@ -138,6 +263,31 @@ const $=id=>document.getElementById(id);
 
 let orders=[],products=[],expenses=[];
 
+window.showPage=function(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+$("menuPage").classList.add("hidden");
+
+if(id==="menuPage"){
+$("menuPage").classList.remove("hidden");
+}else{
+$(id).classList.remove("hidden");
+}
+
+document.querySelectorAll(".menu-btn").forEach(b=>{
+b.classList.toggle("active",b.dataset.page===id);
+});
+
+if(id==="editPage")renderProducts();
+if(id==="pendingPage")renderOrders("Pending","pendingOrders");
+if(id==="confirmedPage")renderOrders("Confirmed","confirmedOrders");
+if(id==="deliveredPage")renderOrders("Delivered","deliveredOrders");
+if(id==="cancelledPage")renderOrders("Cancelled","cancelledOrders");
+};
+
+document.querySelectorAll(".menu-btn").forEach(b=>{
+b.onclick=()=>showPage(b.dataset.page);
+});
+
 $("loginBtn").onclick=async()=>{
 try{
 await signInWithEmailAndPassword(auth,$("email").value,$("password").value);
@@ -151,6 +301,7 @@ onAuthStateChanged(auth,async u=>{
 if(u&&u.uid===ADMIN_UID){
 $("login").classList.add("hidden");
 $("app").classList.remove("hidden");
+showPage("menuPage");
 await refreshAll();
 }else{
 $("login").classList.remove("hidden");
@@ -173,14 +324,24 @@ dashboard();
 async function loadProducts(){
 const s=await getDocs(collection(db,"products"));
 products=s.docs.map(d=>({id:d.id,...d.data()}));
+renderProducts();
+}
 
-$("productList").innerHTML=products.map(p=>`
+function renderProducts(){
+const search=val("productSearch").toLowerCase();
+const list=products.filter(p=>
+!search||String(p.name||"").toLowerCase().includes(search)||
+p.id.toLowerCase().includes(search)
+);
+
+$("productList").innerHTML=list.map(p=>`
 <div class="item">
-<b>${p.name||"नाम नहीं"}</b> · ${money(p.price)} · Stock ${p.stock??"सेट नहीं"} ${p.unit||""}
+<b>${p.name||"नाम नहीं"}</b><br>
+${money(p.price)} · Stock ${p.stock??"सेट नहीं"} ${p.unit||""}
 <br>
 <button data-edit="${p.id}">Edit</button>
 <button class="red" data-del="${p.id}">Delete</button>
-</div>`).join("");
+</div>`).join("")||"कोई प्रोडक्ट नहीं मिला";
 
 $("productList").querySelectorAll("[data-edit]").forEach(b=>
 b.onclick=()=>editProduct(b.dataset.edit));
@@ -189,35 +350,47 @@ $("productList").querySelectorAll("[data-del]").forEach(b=>
 b.onclick=()=>removeProduct(b.dataset.del));
 }
 
-function editProduct(id){
+async function editProduct(id){
 const p=products.find(x=>x.id===id);
 if(!p)return;
 
+$("editForm").classList.remove("hidden");
 $("pid").value=id;
-$("pname").value=p.name||"";
-$("pcat").value=p.category||"";
-$("price").value=p.price??"";
-$("stock").value=p.stock??"";
-$("unit").value=p.unit||"piece";
-$("step").value=p.quantityStep??1;
-$("minq").value=p.minQuantity??p.quantityStep??1;
-$("maxq").value=p.maxQuantity??"";
-$("image").value=p.imageUrl||"";
-$("model").value=p.modelUrl||"";
+$("epname").value=p.name||"";
+$("epcat").value=p.category||"";
+$("eprice").value=p.price??"";
+$("estock").value=p.stock??"";
+$("eunit").value=p.unit||"piece";
+$("estep").value=p.quantityStep??1;
+$("eminq").value=p.minQuantity??p.quantityStep??1;
+$("emaxq").value=p.maxQuantity??"";
+$("eimage").value=p.imageUrl||"";
+$("emodel").value=p.modelUrl||"";
 
-getDoc(doc(db,"privateProducts",id)).then(s=>
-$("cost").value=s.exists()?s.data().purchasePrice??"": "");
+const s=await getDoc(doc(db,"privateProducts",id));
+$("ecost").value=s.exists()?s.data().purchasePrice??"":"";
+
+$("editForm").scrollIntoView({behavior:"smooth"});
 }
+
+$("closeEdit").onclick=()=>{$("editForm").classList.add("hidden")};
 
 async function removeProduct(id){
 if(!confirm("क्या यह प्रोडक्ट हटाना है?"))return;
+try{
 await deleteDoc(doc(db,"products",id));
 await deleteDoc(doc(db,"privateProducts",id));
 await loadProducts();
+dashboard();
+alert("प्रोडक्ट डिलीट हो गया");
+}catch(e){alert("Delete error: "+e.message)}
 }
 
+$("productSearch").oninput=renderProducts;
+
 $("clearProduct").onclick=()=>{
-["pid","pname","pcat","price","stock","unit","step","minq","maxq","image","model","cost"].forEach(id=>$(id).value="");
+["pname","pcat","price","stock","unit","step","minq","maxq","image","model","cost"].forEach(id=>$(id).value="");
+$("addMessage").textContent="";
 };
 
 $("saveProduct").onclick=async()=>{
@@ -226,26 +399,25 @@ const price=Number(val("price"));
 const stock=Number(val("stock"));
 const step=Number(val("step")||1);
 const min=Number(val("minq")||step);
+const max=val("maxq")?Number(val("maxq")):null;
 
 if(!name||!Number.isFinite(price)||price<0||
-!Number.isFinite(stock)||stock<0||step<=0||min<=0){
+!Number.isFinite(stock)||stock<0||
+!Number.isFinite(step)||step<=0||
+!Number.isFinite(min)||min<=0||
+(max!==null&&(!Number.isFinite(max)||max<min))){
 alert("नाम, कीमत, स्टॉक और मात्रा सही भरें।");
 return;
 }
 
-const id=val("pid")||("p"+Date.now());
+const id="p"+Date.now();
 
 const data={
-name,
-category:val("pcat"),
-price,
-stock,
+name,category:val("pcat"),price,stock,
 unit:val("unit")||"piece",
-quantityStep:step,
-minQuantity:min,
-maxQuantity:val("maxq")?Number(val("maxq")):null,
-imageUrl:val("image"),
-modelUrl:val("model"),
+quantityStep:step,minQuantity:min,
+maxQuantity:max,
+imageUrl:val("image"),modelUrl:val("model"),
 updatedAt:serverTimestamp()
 };
 
@@ -259,13 +431,53 @@ updatedAt:serverTimestamp()
 },{merge:true});
 }
 
-alert("प्रोडक्ट सेव हो गया");
+$("addMessage").textContent="✓ प्रोडक्ट सेव हो गया";
 $("clearProduct").click();
 await loadProducts();
-
+dashboard();
 }catch(e){
 alert("Save error: "+e.message);
 }
+};
+
+$("updateProduct").onclick=async()=>{
+const id=val("pid");
+const name=val("epname");
+const price=Number(val("eprice"));
+const stock=Number(val("estock"));
+const step=Number(val("estep")||1);
+const min=Number(val("eminq")||step);
+const max=val("emaxq")?Number(val("emaxq")):null;
+
+if(!id||!name||!Number.isFinite(price)||price<0||
+!Number.isFinite(stock)||stock<0||step<=0||min<=0||
+(max!==null&&(!Number.isFinite(max)||max<min))){
+alert("सभी जानकारी सही भरें");
+return;
+}
+
+try{
+await setDoc(doc(db,"products",id),{
+name,category:val("epcat"),price,stock,
+unit:val("eunit")||"piece",
+quantityStep:step,minQuantity:min,
+maxQuantity:max,imageUrl:val("eimage"),
+modelUrl:val("emodel"),
+updatedAt:serverTimestamp()
+},{merge:true});
+
+if(val("ecost")!==""){
+await setDoc(doc(db,"privateProducts",id),{
+purchasePrice:Number(val("ecost")),
+updatedAt:serverTimestamp()
+},{merge:true});
+}
+
+alert("प्रोडक्ट अपडेट हो गया");
+$("editForm").classList.add("hidden");
+await loadProducts();
+dashboard();
+}catch(e){alert("Update error: "+e.message)}
 };
 
 // ORDERS
@@ -273,24 +485,25 @@ async function loadOrders(){
 try{
 const s=await getDocs(query(collection(db,"orders"),orderBy("createdAt","desc")));
 orders=s.docs.map(d=>({id:d.id,...d.data()}));
-renderOrders();
+renderAllOrderPages();
 }catch(e){
-$("orders").textContent="ऑर्डर लोड नहीं हुए: "+e.message;
+["pendingOrders","confirmedOrders","deliveredOrders","cancelledOrders"].forEach(id=>{
+$(id).textContent="ऑर्डर लोड नहीं हुए: "+e.message;
+});
 }
 }
 
-function renderOrders(){
-const q=val("orderSearch");
-const st=val("orderStatus");
-const date=val("orderDate");
+function renderAllOrderPages(){
+renderOrders("Pending","pendingOrders");
+renderOrders("Confirmed","confirmedOrders");
+renderOrders("Delivered","deliveredOrders");
+renderOrders("Cancelled","cancelledOrders");
+}
 
-const list=orders.filter(o=>
-(!q||o.id.toLowerCase().includes(q.toLowerCase())||String(o.phone||"").includes(q))&&
-(!st||o.status===st)&&
-(!date||o.createdAt?.toDate?.().toISOString().slice(0,10)===date)
-);
+function renderOrders(status,target){
+const list=orders.filter(o=>(o.status||"Pending")===status);
 
-$("orders").innerHTML=list.map(o=>{
+$(target).innerHTML=list.map(o=>{
 const pending=o.fulfillment==="delivery"&&o.deliveryChargePending===true;
 const distance=Number(o.deliveryDistanceKm||0);
 const delivered=o.status==="Delivered";
@@ -299,12 +512,12 @@ const cancelled=o.status==="Cancelled";
 return `
 <div class="item">
 <b>${o.id}</b> ·
-<span class="${delivered?"status-delivered":"stat"}">${o.status}</span><br>
+<span class="${delivered?"status-delivered":"stat"}">${o.status||"Pending"}</span><br>
 ${o.customerName||""} · ${o.phone||""}<br>
 पता: ${o.address||""}<br>
 
 ${(o.items||[]).map(i=>
-`${i.name} × ${i.quantity} ${i.unit} = ${money(Number(i.price||0)*Number(i.quantity||0))}`
+`${i.name} × ${i.quantity} ${i.unit||""} = ${money(Number(i.price||0)*Number(i.quantity||0))}`
 ).join("<br>")}
 
 <br>
@@ -325,14 +538,13 @@ ${o.fulfillment==="delivery"?`
 id="distance-${o.id}"
 placeholder="दूरी KM में"
 value="${o.deliveryDistanceKm||""}"
-${cancelled||delivered?"disabled":""}
-oninput="window.calculateDelivery('${o.id}')">
+${cancelled||delivered?"disabled":""}>
 
 <div class="delivery-result" id="charge-${o.id}">
 डिलीवरी चार्ज: ${pending?"अभी तय नहीं":money(o.deliveryCharge)}
 </div>
 
-<button class="green" onclick="window.saveDelivery('${o.id}')"
+<button class="green" data-save-delivery="${o.id}"
 ${cancelled||delivered?"disabled":""}>
 डिलीवरी चार्ज सेव करें
 </button>
@@ -340,42 +552,42 @@ ${cancelled||delivered?"disabled":""}>
 </div>`:""}
 
 <br>
-<a href="tel:${o.phone}">Call</a> ·
-<a target="_blank" href="https://wa.me/91${o.phone}?text=${encodeURIComponent("BALAJI MART ऑर्डर "+o.id+" का स्टेटस: "+o.status)}">WhatsApp</a>
+<a href="tel:${o.phone||""}">Call</a> ·
+<a target="_blank" href="https://wa.me/91${String(o.phone||"").replace(/\D/g,"")}?text=${encodeURIComponent("BALAJI MART ऑर्डर "+o.id+" का स्टेटस: "+o.status)}">WhatsApp</a>
 <br>
 
-<button class="green" data-confirm="${o.id}"
-${pending||cancelled||delivered?"disabled":""}>
-Confirm
-</button>
+${status==="Pending"?`
+<button class="green" data-confirm="${o.id}" ${pending?"disabled":""}>Confirm</button>
+<button class="red" data-cancel="${o.id}">Cancel</button>
+`:""}
 
-<button class="blue" data-delivered="${o.id}"
-${o.status!=="Confirmed"||pending?"disabled":""}>
-✓ Mark as Delivered
-</button>
-
-<button class="red" data-cancel="${o.id}"
-${cancelled||delivered?"disabled":""}>
-Cancel
-</button>
+${status==="Confirmed"?`
+<button class="blue" data-delivered="${o.id}" ${pending?"disabled":""}>✓ Mark as Delivered</button>
+<button class="red" data-cancel="${o.id}">Cancel</button>
+`:""}
 
 ${delivered?'<p class="status-delivered">✓ यह ऑर्डर ग्राहक तक डिलीवर हो चुका है।</p>':""}
-
 </div>`;
-}).join("")||"कोई ऑर्डर नहीं";
+}).join("")||"इस कैटेगरी में कोई ऑर्डर नहीं है";
 
-$("orders").querySelectorAll("[data-confirm]").forEach(b=>
+$(target).querySelectorAll("[data-confirm]").forEach(b=>
 b.onclick=()=>changeStatus(b.dataset.confirm,"Confirmed"));
 
-$("orders").querySelectorAll("[data-delivered]").forEach(b=>
+$(target).querySelectorAll("[data-delivered]").forEach(b=>
 b.onclick=()=>changeStatus(b.dataset.delivered,"Delivered"));
 
-$("orders").querySelectorAll("[data-cancel]").forEach(b=>
+$(target).querySelectorAll("[data-cancel]").forEach(b=>
 b.onclick=()=>changeStatus(b.dataset.cancel,"Cancelled"));
+
+$(target).querySelectorAll("[data-save-delivery]").forEach(b=>
+b.onclick=()=>saveDelivery(b.dataset.saveDelivery));
+
+$(target).querySelectorAll("[id^='distance-']").forEach(input=>{
+input.oninput=()=>calculateDelivery(input.id.replace("distance-",""));
+});
 }
 
-// DELIVERY CALCULATION
-window.calculateDelivery=(id)=>{
+function calculateDelivery(id){
 const input=$("distance-"+id);
 const output=$("charge-"+id);
 if(!input||!output)return;
@@ -386,55 +598,34 @@ if(!Number.isFinite(distance)||distance<=0){
 output.textContent="सही दूरी भरें";
 return;
 }
-
 if(distance>MAX_DISTANCE){
 output.textContent="डिलीवरी उपलब्ध नहीं: अधिकतम 10 KM";
 return;
 }
+output.textContent="डिलीवरी चार्ज: "+money(Math.ceil(distance*DELIVERY_RATE));
+}
 
-const charge=Math.ceil(distance*DELIVERY_RATE);
-output.textContent="डिलीवरी चार्ज: "+money(charge);
-};
-
-// SAVE DELIVERY CHARGE AND UPDATE TRACKING
-window.saveDelivery=async(id)=>{
+async function saveDelivery(id){
 try{
 const order=orders.find(o=>o.id===id);
 if(!order)throw Error("ऑर्डर नहीं मिला");
-
-if(order.fulfillment!=="delivery"){
-throw Error("यह Delivery Order नहीं है");
-}
-
-if(order.status==="Cancelled"||order.status==="Delivered"){
-throw Error("इस ऑर्डर में अब डिलीवरी चार्ज नहीं बदला जा सकता");
-}
+if(order.fulfillment!=="delivery")throw Error("यह Delivery Order नहीं है");
+if(order.status==="Cancelled"||order.status==="Delivered")throw Error("इस ऑर्डर में अब डिलीवरी चार्ज नहीं बदला जा सकता");
 
 const distance=Number($("distance-"+id).value);
-
-if(!Number.isFinite(distance)||distance<=0){
-throw Error("कृपया सही दूरी भरें");
-}
-
-if(distance>MAX_DISTANCE){
-throw Error("यह पता 10 KM की अधिकतम डिलीवरी सीमा से बाहर है");
-}
+if(!Number.isFinite(distance)||distance<=0)throw Error("कृपया सही दूरी भरें");
+if(distance>MAX_DISTANCE)throw Error("यह पता 10 KM की अधिकतम डिलीवरी सीमा से बाहर है");
 
 const charge=Math.ceil(distance*DELIVERY_RATE);
 const subtotal=Number(order.subtotal);
-
-if(!Number.isFinite(subtotal)||subtotal<0){
-throw Error("ऑर्डर का Subtotal सही नहीं है");
-}
+if(!Number.isFinite(subtotal)||subtotal<0)throw Error("ऑर्डर का Subtotal सही नहीं है");
 
 const total=subtotal+charge;
 const orderRef=doc(db,"orders",id);
 
-await runTransaction(db,async(tx)=>{
-const currentSnap=await tx.get(orderRef);
-if(!currentSnap.exists())throw Error("ऑर्डर नहीं मिला");
-
-const current=currentSnap.data();
+await runTransaction(db,async tx=>{
+const snap=await tx.get(orderRef);
+if(!snap.exists())throw Error("ऑर्डर नहीं मिला");
 
 tx.update(orderRef,{
 deliveryCharge:charge,
@@ -442,7 +633,7 @@ deliveryChargePending:false,
 deliveryDistanceKm:distance,
 deliveryRatePerKm:DELIVERY_RATE,
 deliveryRadiusKm:MAX_DISTANCE,
-total:total,
+total,
 deliveryChargeUpdatedAt:serverTimestamp()
 });
 });
@@ -452,34 +643,22 @@ const latestOrder=latest.data();
 
 if(latestOrder.trackingToken){
 await setDoc(doc(db,"tracking",latestOrder.trackingToken),{
-orderId:id,
-status:latestOrder.status||"Pending",
-subtotal:subtotal,
-deliveryCharge:charge,
+orderId:id,status:latestOrder.status||"Pending",
+subtotal,deliveryCharge:charge,
 deliveryChargePending:false,
 deliveryDistanceKm:distance,
 deliveryRatePerKm:DELIVERY_RATE,
-total:total,
-updatedAt:serverTimestamp()
+total,updatedAt:serverTimestamp()
 },{merge:true});
 }
 
-alert(
-"डिलीवरी चार्ज सेव हो गया।\n"+
-"दूरी: "+distance+" KM\n"+
-"चार्ज: "+money(charge)+"\n"+
-"कुल बिल: "+money(total)
-);
+alert("डिलीवरी चार्ज सेव हो गया।\nदूरी: "+distance+" KM\nचार्ज: "+money(charge)+"\nकुल बिल: "+money(total));
 
 await loadOrders();
 dashboard();
-
-}catch(e){
-alert("डिलीवरी चार्ज सेव नहीं हुआ: "+e.message);
+}catch(e){alert("डिलीवरी चार्ज सेव नहीं हुआ: "+e.message)}
 }
-};
 
-// CHANGE ORDER STATUS AND STOCK
 async function changeStatus(id,next){
 try{
 const orderRef=doc(db,"orders",id);
@@ -487,27 +666,17 @@ let trackingToken="";
 
 await runTransaction(db,async tx=>{
 const os=await tx.get(orderRef);
-
 if(!os.exists())throw Error("Order नहीं मिला");
 
 const o=os.data();
 const prev=o.status||"Pending";
 
 if(prev===next)throw Error("ऑर्डर पहले से "+next+" है");
+if(prev==="Delivered"||prev==="Cancelled")throw Error("इस ऑर्डर का स्टेटस दोबारा नहीं बदला जा सकता");
+if(next==="Delivered"&&prev!=="Confirmed")throw Error("पहले ऑर्डर Confirm करें।");
 
-if(prev==="Delivered"||prev==="Cancelled"){
-throw Error("इस ऑर्डर का स्टेटस दोबारा नहीं बदला जा सकता");
-}
-
-if(next==="Delivered"&&prev!=="Confirmed"){
-throw Error("पहले ऑर्डर Confirm करें।");
-}
-
-if(next==="Confirmed"&&o.fulfillment==="delivery"&&o.deliveryChargePending===true){
-throw Error("पहले डिलीवरी चार्ज तय करके सेव करें।");
-}
-
-if(next==="Delivered"&&o.fulfillment==="delivery"&&o.deliveryChargePending===true){
+if((next==="Confirmed"||next==="Delivered")&&
+o.fulfillment==="delivery"&&o.deliveryChargePending===true){
 throw Error("पहले डिलीवरी चार्ज तय करके सेव करें।");
 }
 
@@ -520,18 +689,14 @@ const items=o.items||[];
 const productRefs=items.map(item=>doc(db,"products",item.productId));
 const productSnaps=[];
 
-// Transaction में पहले सभी reads
 if(shouldDeduct||shouldRestore){
-for(const pr of productRefs){
-productSnaps.push(await tx.get(pr));
-}
+for(const pr of productRefs)productSnaps.push(await tx.get(pr));
 }
 
 if(shouldDeduct){
 for(let i=0;i<items.length;i++){
 const item=items[i];
 const ps=productSnaps[i];
-
 if(!ps.exists())throw Error("Product missing: "+item.name);
 if(Number(ps.data().stock||0)<Number(item.quantity)){
 throw Error("स्टॉक कम है: "+item.name);
@@ -539,7 +704,6 @@ throw Error("स्टॉक कम है: "+item.name);
 }
 }
 
-// Stock deduction
 if(shouldDeduct){
 for(let i=0;i<items.length;i++){
 tx.update(productRefs[i],{
@@ -548,11 +712,9 @@ stock:Number(productSnaps[i].data().stock||0)-Number(items[i].quantity)
 }
 }
 
-// Stock restoration
 if(shouldRestore){
 for(let i=0;i<items.length;i++){
 const ps=productSnaps[i];
-
 if(ps.exists()){
 tx.update(productRefs[i],{
 stock:Number(ps.data().stock||0)+Number(items[i].quantity)
@@ -566,26 +728,16 @@ status:next,
 statusUpdatedAt:serverTimestamp()
 };
 
-if(next==="Confirmed"){
-orderUpdate.stockRestored=false;
-}
-
-if(shouldRestore){
-orderUpdate.stockRestored=true;
-}
-
-if(next==="Delivered"){
-orderUpdate.deliveredAt=serverTimestamp();
-}
+if(next==="Confirmed")orderUpdate.stockRestored=false;
+if(shouldRestore)orderUpdate.stockRestored=true;
+if(next==="Delivered")orderUpdate.deliveredAt=serverTimestamp();
 
 tx.update(orderRef,orderUpdate);
 });
 
-// मुख्य ऑर्डर अपडेट हो चुका है। अब Tracking अपडेट करें।
 if(trackingToken){
 await setDoc(doc(db,"tracking",trackingToken),{
-orderId:id,
-status:next,
+orderId:id,status:next,
 statusUpdatedAt:serverTimestamp(),
 updatedAt:serverTimestamp(),
 ...(next==="Delivered"?{deliveredAt:serverTimestamp()}: {})
@@ -593,27 +745,18 @@ updatedAt:serverTimestamp(),
 }
 
 await loadOrders();
+await loadProducts();
 dashboard();
 
-alert(
-next==="Delivered"
-?"✓ ऑर्डर Delivered मार्क हो गया।"
-:"Order status updated"
-);
+alert(next==="Delivered"?"✓ ऑर्डर Delivered मार्क हो गया।":"Order status updated");
 
 }catch(e){
 console.error("Status update error:",e);
 alert("Status update नहीं हुआ: "+(e.message||e));
-
 await loadOrders();
 dashboard();
 }
 }
-
-$("refreshOrders").onclick=loadOrders;
-$("orderSearch").oninput=renderOrders;
-$("orderStatus").onchange=renderOrders;
-$("orderDate").onchange=renderOrders;
 
 // EXPENSES
 async function loadExpenses(){
@@ -623,7 +766,7 @@ expenses=s.docs.map(d=>({id:d.id,...d.data()}));
 $("expenseList").innerHTML=expenses.map(e=>`
 <div class="item">
 ${e.date||""} · ${e.category||""} · ${money(e.amount)} · ${e.note||""}
-</div>`).join("");
+</div>`).join("")||"अभी कोई खर्च दर्ज नहीं है";
 }
 
 $("addExpense").onclick=async()=>{
@@ -634,11 +777,10 @@ alert("राशि और तारीख भरें");
 return;
 }
 
+try{
 await addDoc(collection(db,"expenses"),{
-amount,
-category:val("expenseCategory"),
-date:val("expenseDate"),
-note:val("expenseNote"),
+amount,category:val("expenseCategory"),
+date:val("expenseDate"),note:val("expenseNote"),
 createdAt:serverTimestamp()
 });
 
@@ -646,6 +788,8 @@ createdAt:serverTimestamp()
 
 await loadExpenses();
 dashboard();
+alert("खर्च सेव हो गया");
+}catch(e){alert("खर्च सेव नहीं हुआ: "+e.message)}
 };
 
 // DASHBOARD
@@ -656,7 +800,6 @@ const month=today.slice(0,7);
 
 const confirmed=orders.filter(o=>o.status==="Confirmed"||o.status==="Delivered");
 const delivered=orders.filter(o=>o.status==="Delivered");
-
 const sum=arr=>arr.reduce((a,o)=>a+Number(o.total||0),0);
 
 const todaySales=sum(confirmed.filter(o=>
@@ -667,23 +810,23 @@ const monthSales=sum(confirmed.filter(o=>
 o.createdAt?.toDate?.().toISOString().slice(0,7)===month
 ));
 
-const exp=expenses.filter(e=>
-(e.date||"").slice(0,7)===month
-).reduce((a,e)=>a+Number(e.amount||0),0);
+const exp=expenses.filter(e=>(e.date||"").slice(0,7)===month)
+.reduce((a,e)=>a+Number(e.amount||0),0);
 
-$("stats").innerHTML=[
+const stats=[
 ["आज की Confirmed/Delivered बिक्री",money(todaySales)],
 ["इस महीने की बिक्री",money(monthSales)],
-["Pending Orders",orders.filter(o=>o.status==="Pending").length],
+["Pending Orders",orders.filter(o=>(o.status||"Pending")==="Pending").length],
 ["Confirmed Orders",orders.filter(o=>o.status==="Confirmed").length],
 ["Delivered Orders",delivered.length],
 ["Cancelled Orders",orders.filter(o=>o.status==="Cancelled").length],
 ["इस महीने के खर्च",money(exp)]
-].map(x=>`
-<div class="item">
-${x[0]}
-<div class="stat">${x[1]}</div>
-</div>`).join("");
+];
+
+$("stats").innerHTML=stats.map(x=>`
+<div class="item">${x[0]}<div class="stat">${x[1]}</div></div>`).join("");
+
+$("dashboardStats").innerHTML=$("stats").innerHTML;
 }
 </script>
 </body>
