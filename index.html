@@ -4,342 +4,632 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#013E37">
+<meta name="theme-color" content="#17452d">
 <meta name="description" content="BALAJI MART - आपके नजदीक भरोसेमंद दुकान">
-<title>BALAJI MART | ऑनलाइन कैटलॉग</title>
+<title>BALAJI MART | ऑनलाइन शॉपिंग</title>
 
 <style>
 :root{
---green:#013E37;
---dark:#002F29;
---bg:#FFEFB3;
---ink:#013E37;
---muted:#53665E;
---line:#D9D7B5;
---white:#FFFDF2;
---cream:#FFF8D9;
+--green:#17452d;
+--dark:#103521;
+--light:#eaf1df;
+--cream:#faf9f3;
+--white:#fff;
+--ink:#202820;
+--muted:#737b72;
+--line:#e8e9e1;
+--gold:#e4ad36;
 }
 
 *{box-sizing:border-box}
 
+html{scroll-behavior:smooth}
+
 body{
 margin:0;
-background:var(--bg);
+background:var(--cream);
 color:var(--ink);
-font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif
+font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;
 }
 
+button,input,select,textarea{font:inherit}
+
+button{cursor:pointer}
+
 header{
-background:linear-gradient(120deg,#013E37,#00594B);
-color:#FFEFB3;
-padding:22px 16px 18px
+background:#fff;
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:20;
 }
 
 .head{
-max-width:1100px;
+max-width:1250px;
 margin:auto;
+min-height:65px;
+padding:10px 20px;
 display:flex;
-justify-content:space-between;
 align-items:center;
-gap:12px;
-flex-wrap:wrap
+justify-content:space-between;
+gap:15px;
 }
 
 .brand{
-font-size:25px;
+font-size:24px;
 font-weight:900;
-letter-spacing:.5px;
-color:#FFEFB3
+color:var(--green);
+white-space:nowrap;
 }
 
-.tag{
-opacity:.9;
-font-size:13px;
-color:#FFEFB3
+.brand span{color:#b18b36}
+
+.nav{
+display:flex;
+align-items:center;
+gap:8px;
 }
 
-.pill{
-border:1px solid #FFEFB380;
-border-radius:30px;
-padding:8px 13px;
+.nav a{
+text-decoration:none;
+color:#333;
 font-size:13px;
-color:#FFEFB3
+padding:9px 14px;
+border-radius:22px;
+}
+
+.nav a.active,.nav a:hover{
+background:var(--light);
+color:var(--green);
+}
+
+.head-actions{
+display:flex;
+align-items:center;
+gap:9px;
+}
+
+.icon-btn{
+border:0;
+background:#f5f6f1;
+color:var(--green);
+width:39px;
+height:39px;
+border-radius:50%;
+font-size:18px;
+position:relative;
+}
+
+.cart-count{
+position:absolute;
+top:-4px;
+right:-4px;
+background:var(--green);
+color:white;
+font-size:10px;
+min-width:17px;
+height:17px;
+border-radius:20px;
+display:grid;
+place-items:center;
 }
 
 main{
-max-width:1100px;
-margin:18px auto;
-padding:0 14px
+max-width:1250px;
+margin:auto;
+padding:18px 20px 35px;
 }
 
-.tools{
+/* HERO */
+
+.hero{
+min-height:270px;
+border-radius:22px;
+overflow:hidden;
+background:
+radial-gradient(circle at 82% 30%,#b6c89a 0 8%,transparent 9%),
+radial-gradient(circle at 92% 75%,#d7dfc5 0 13%,transparent 14%),
+linear-gradient(110deg,#f3f2e8 0%,#e5ebd9 55%,#b6c9a4 100%);
 display:flex;
-gap:9px;
-flex-wrap:wrap;
-margin:14px 0
+align-items:center;
+padding:35px 5%;
+position:relative;
 }
 
-.tools input,.tools select{
-flex:1;
-min-width:140px
+.hero:after{
+content:"🛍️";
+position:absolute;
+right:8%;
+bottom:12px;
+font-size:125px;
+opacity:.8;
+transform:rotate(-8deg);
 }
 
-input,select,textarea{
-font:inherit;
-border:1px solid var(--line);
-border-radius:11px;
-padding:12px;
-background:#FFFDF2;
+.hero-content{
+max-width:570px;
+position:relative;
+z-index:1;
+}
+
+.eyebrow{
+font-size:12px;
+letter-spacing:3px;
+font-weight:800;
 color:var(--green);
-width:100%
 }
 
-input:focus,select:focus,textarea:focus{
-outline:2px solid #013E37;
-border-color:#013E37
+.hero h1{
+font-size:clamp(30px,5vw,48px);
+line-height:1.12;
+margin:12px 0;
+color:#1c2920;
 }
 
-.categories{
+.hero h1 span{color:var(--green)}
+
+.hero p{
+font-size:15px;
+color:#536254;
+line-height:1.6;
+max-width:420px;
+}
+
+.primary-btn{
+background:var(--green);
+color:#fff;
+border:0;
+border-radius:25px;
+padding:12px 23px;
+font-weight:750;
+}
+
+.primary-btn:hover{background:var(--dark)}
+
+/* SEARCH */
+
+.search-area{
+background:white;
+border:1px solid var(--line);
+border-radius:17px;
+padding:17px;
+margin:18px 0;
 display:flex;
-gap:8px;
-overflow:auto;
-padding:2px 0 12px
+gap:12px;
+align-items:center;
+}
+
+.search-area input{
+flex:1;
+min-width:0;
+border:0;
+outline:0;
+padding:10px;
+background:transparent;
+}
+
+.search-icon{
+font-size:20px;
+color:var(--muted);
+}
+
+/* SHOP LAYOUT */
+
+.shop-layout{
+display:grid;
+grid-template-columns:205px minmax(0,1fr);
+gap:20px;
+align-items:start;
+}
+
+.sidebar{
+background:#fff;
+border:1px solid var(--line);
+border-radius:17px;
+padding:17px;
+position:sticky;
+top:83px;
+}
+
+.sidebar h3{
+font-size:17px;
+margin:0 0 13px;
+}
+
+.category-list{
+display:grid;
+gap:5px;
 }
 
 .cat{
-border:1px solid #013E37;
-background:#FFF8D9;
-color:#013E37;
-border-radius:22px;
-padding:8px 14px;
+width:100%;
+border:0;
+background:transparent;
+color:#3b443c;
+text-align:left;
+padding:11px 10px;
+border-radius:10px;
+font-size:13px;
+display:flex;
+align-items:center;
+gap:9px;
+}
+
+.cat:hover,.cat.active{
+background:var(--light);
+color:var(--green);
+font-weight:800;
+}
+
+.cat-count{
+margin-left:auto;
+font-size:11px;
+background:#dce9ce;
+border-radius:15px;
+padding:3px 7px;
+}
+
+.sidebar-line{
+height:1px;
+background:var(--line);
+margin:15px 0;
+}
+
+.side-link{
+display:block;
+padding:9px 5px;
+color:#424b43;
+font-size:13px;
+text-decoration:none;
+}
+
+/* MOBILE CATEGORIES */
+
+.mobile-categories{
+display:none;
+overflow-x:auto;
+gap:8px;
+padding:4px 0 14px;
+}
+
+.mobile-categories .cat{
+width:auto;
 white-space:nowrap;
-cursor:pointer
+border:1px solid var(--line);
+padding:9px 13px;
 }
 
-.cat.active{
-background:#013E37;
-color:#FFEFB3;
-border-color:#013E37
+/* PRODUCTS */
+
+.section-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin:3px 0 15px;
 }
 
-.hero{
-background:#FFF8D9;
-border:1px solid #D9D7B5;
-border-radius:18px;
-padding:18px;
-margin:12px 0;
-color:#013E37
+.section-head h2{
+font-size:22px;
+margin:0;
 }
 
-.hero h2{
-color:#013E37
+.section-head select{
+border:1px solid var(--line);
+background:white;
+border-radius:9px;
+padding:9px;
+color:var(--green);
+max-width:165px;
 }
-
-/* PREMIUM PRODUCT GRID */
 
 .grid{
 display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:15px;
 }
 
 .product{
-background:#FFFDF2;
-border:1px solid #D9D7B5;
-border-radius:12px;
+background:#fff;
+border:1px solid var(--line);
+border-radius:16px;
 overflow:hidden;
-box-shadow:0 3px 10px rgba(1,62,55,.09);
-min-width:0
+min-width:0;
+transition:transform .2s,box-shadow .2s;
 }
 
-/* PRODUCT PHOTO */
+.product:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 22px rgba(25,55,35,.09);
+}
 
 .photo{
 height:190px;
-background:#FFFDF2;
+background:linear-gradient(145deg,#f4f3ed,#e9ebdf);
 display:flex;
 align-items:center;
 justify-content:center;
-color:#013E37;
-font-size:42px;
-padding:8px
+padding:10px;
+position:relative;
 }
 
 .photo img{
 width:100%;
 height:100%;
 object-fit:contain;
-display:block
 }
 
-/* PRODUCT INFORMATION */
-
-.info{
-padding:10px 11px 13px;
-background:#FFFDF2
+.photo-fallback{
+font-size:65px;
 }
 
-/* PRICE BELOW PHOTO */
-
-.price{
-font-weight:900;
-color:#013E37;
-font-size:21px;
-margin:2px 0 7px;
-line-height:1.3;
-letter-spacing:-.3px
-}
-
-.price .small{
-font-size:11px;
-font-weight:600;
-color:#53665E
-}
+.info{padding:12px}
 
 .name{
-font-weight:750;
 font-size:14px;
+font-weight:800;
 line-height:1.45;
-color:#013E37;
 min-height:40px;
-margin-bottom:6px
+margin-bottom:5px;
 }
 
-.small{
-font-size:12px;
-color:var(--muted)
+.price{
+font-size:20px;
+font-weight:900;
+color:#1c2c20;
 }
 
-button{
-border:0;
-border-radius:9px;
-background:#013E37;
-color:#FFEFB3;
-font:inherit;
-font-weight:700;
-padding:11px 14px;
-cursor:pointer;
-transition:background .2s ease
+.unit{
+font-size:11px;
+color:var(--muted);
+font-weight:500;
 }
 
-button:active{
-background:#002F29
+.stock{
+font-size:11px;
+color:#68766a;
+margin-top:5px;
 }
 
-button:disabled{
-opacity:.45;
-cursor:not-allowed
+.product-actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:7px;
+margin-top:12px;
+}
+
+.add-btn,.buy-btn{
+padding:9px 5px;
+border-radius:22px;
+font-size:11px;
+font-weight:800;
+}
+
+.add-btn{
+background:white;
+border:1px solid var(--green);
+color:var(--green);
+}
+
+.buy-btn{
+background:var(--green);
+color:white;
+border:1px solid var(--green);
 }
 
 .qty{
 display:flex;
 align-items:center;
-gap:8px
+justify-content:center;
+gap:12px;
+margin-top:12px;
 }
 
 .qty button{
-padding:5px 11px
+border:0;
+background:var(--light);
+color:var(--green);
+border-radius:50%;
+width:29px;
+height:29px;
+font-weight:900;
 }
+
+/* CART */
 
 .cart{
-background:#FFF8D9;
-border:1px solid #013E37;
+background:white;
+border:1px solid var(--line);
 border-radius:18px;
-padding:16px;
-margin:18px 0;
-color:#013E37
+padding:18px;
+margin:25px 0;
+scroll-margin-top:85px;
 }
 
-.cart h3{
-color:#013E37
-}
+.cart h2{margin:0 0 14px}
 
 .cartrow{
 display:flex;
 justify-content:space-between;
-gap:12px;
-padding:10px 0;
-border-bottom:1px solid var(--line)
+align-items:center;
+gap:10px;
+padding:12px 0;
+border-bottom:1px solid var(--line);
 }
 
-.hidden{
-display:none!important
-}
-
-.empty{
-text-align:center;
-padding:36px 12px;
-color:#013E37;
-background:#FFF8D9;
-border:1px dashed #013E37;
-border-radius:16px
-}
+.cartrow .qty{margin:0}
 
 .formgrid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+grid-template-columns:repeat(2,minmax(0,1fr));
 gap:10px;
-margin-top:12px
+margin-top:14px;
 }
 
-footer{
-text-align:center;
-color:#FFEFB3;
-background:#013E37;
-font-size:12px;
-padding:24px
+input,textarea,select{
+font:inherit;
 }
 
-a{
-color:#013E37;
-font-weight:700
+.formgrid input,.formgrid textarea{
+width:100%;
+padding:12px;
+border:1px solid var(--line);
+border-radius:10px;
+background:#fff;
+color:var(--ink);
+}
+
+.formgrid textarea{resize:vertical}
+
+.full{grid-column:1/-1}
+
+.deliverybox{
+background:#f3f7ed;
+border:1px solid #dce8d0;
+padding:14px;
+border-radius:12px;
+margin-top:14px;
+font-size:13px;
 }
 
 .notice{
-font-size:13px;
-color:#654D0B;
-background:#FFEFB3;
-border:1px solid #E6D58D;
-padding:10px;
+background:#fff8e6;
+border:1px solid #f0dfad;
+padding:11px;
 border-radius:10px;
-margin-top:10px
-}
-
-.deliverybox{
-background:#FFFDF2;
-border:1px solid #013E37;
-border-radius:12px;
-padding:14px;
+font-size:12px;
 margin-top:12px;
-color:#013E37
+color:#66521e;
 }
 
-.deliverybox b{
-color:#013E37
+.total-row{
+display:flex;
+justify-content:space-between;
+margin-top:12px;
+font-weight:800;
 }
 
-/* LARGE SCREEN */
+.grand{
+font-size:19px;
+color:var(--green);
+}
 
-@media(min-width:700px){
-.grid{
+.checkout{
+width:100%;
+margin-top:15px;
+padding:14px;
+border-radius:12px;
+font-size:15px;
+}
+
+/* RECOMMENDED */
+
+.recommend{
+margin-top:30px;
+}
+
+.recommend-grid{
+display:grid;
 grid-template-columns:repeat(4,minmax(0,1fr));
-gap:16px
+gap:13px;
 }
 
-.photo{height:230px}
-
-.info{padding:13px}
-
-.name{font-size:15px}
+.recommend-card{
+background:white;
+border:1px solid var(--line);
+border-radius:14px;
+overflow:hidden;
 }
 
-/* SMALL MOBILE */
+.recommend-card .photo{height:125px}
+.recommend-card .info{padding:10px}
+.recommend-card .name{font-size:12px;min-height:34px}
+.recommend-card .price{font-size:17px}
 
-@media(max-width:360px){
-.photo{height:155px}
-.info{padding:8px}
-.price{font-size:19px}
-.name{font-size:13px}
+.empty{
+text-align:center;
+padding:35px 12px;
+background:white;
+border:1px dashed #cbd5c6;
+border-radius:15px;
+color:var(--muted);
+}
+
+.hidden{display:none!important}
+
+footer{
+background:#173e2a;
+color:#fff;
+margin-top:30px;
+padding:28px 20px;
+}
+
+.footer-inner{
+max-width:1200px;
+margin:auto;
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:20px;
+}
+
+footer h3{margin:0 0 8px}
+footer p,footer a{
+font-size:12px;
+color:#e2eadf;
+line-height:1.7;
+text-decoration:none;
+}
+
+.copyright{
+max-width:1200px;
+margin:20px auto 0;
+padding-top:15px;
+border-top:1px solid #ffffff30;
+font-size:11px;
+color:#d9e3d8;
+}
+
+@media(min-width:1000px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:850px){
+.nav{display:none}
+.shop-layout{grid-template-columns:1fr}
+.sidebar{display:none}
+.mobile-categories{display:flex}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:600px){
+.head{padding:10px 13px}
+.brand{font-size:20px}
+.head-actions{gap:5px}
+.icon-btn{width:35px;height:35px}
+main{padding:12px 12px 25px}
+.hero{min-height:220px;padding:24px 20px}
+.hero:after{font-size:75px;right:3%;opacity:.5}
+.hero h1{font-size:30px;max-width:280px}
+.hero p{font-size:13px;max-width:260px}
+.search-area{padding:10px;margin:12px 0}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.photo{height:145px}
+.info{padding:9px}
+.name{font-size:13px;min-height:37px}
+.price{font-size:18px}
+.product-actions{gap:5px}
+.add-btn,.buy-btn{font-size:10px;padding:9px 2px}
+.recommend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.recommend-card .photo{height:120px}
+.formgrid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.footer-inner{grid-template-columns:1fr 1fr}
+.footer-inner>div:first-child{grid-column:1/-1}
+}
+
+@media(max-width:350px){
+.photo{height:125px}
+.brand{font-size:18px}
 }
 </style>
 </head>
@@ -348,22 +638,60 @@ gap:16px
 
 <header>
 <div class="head">
-<div>
-<div class="brand">🛒 BALAJI MART</div>
-<div class="tag">आपकी अपनी भरोसेमंद दुकान</div>
+
+<div class="brand">⌂ BALAJI <span>MART</span></div>
+
+<nav class="nav">
+<a href="#" class="active">Home</a>
+<a href="#shop">Shop</a>
+<a href="#categories">Categories</a>
+<a href="#recommend">Popular</a>
+</nav>
+
+<div class="head-actions">
+<button class="icon-btn" id="searchBtn" aria-label="Search">⌕</button>
+<button class="icon-btn" id="cartBtn" aria-label="Cart">
+🛒<span class="cart-count" id="cartCount">0</span>
+</button>
 </div>
-<div class="pill">गुणवत्ता • भरोसा • सुविधा</div>
+
 </div>
 </header>
 
 <main>
 
 <section class="hero">
-<h2 style="margin:0 0 5px">हमारे उत्पाद देखें</h2>
-<div class="small">पसंद का सामान चुनें और ऑर्डर भेजें।</div>
+<div class="hero-content">
+<div class="eyebrow">YOUR LOCAL SHOPPING DESTINATION</div>
+<h1>हर जरूरत का सामान,<br><span>एक ही जगह!</span></h1>
+<p>आपकी अपनी भरोसेमंद दुकान। पसंद का सामान चुनें और घर बैठे ऑर्डर करें।</p>
+<button class="primary-btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+अभी खरीदारी करें →
+</button>
+</div>
+</section>
 
-<div class="tools">
-<input id="search" placeholder="उत्पाद खोजें…">
+<div class="search-area">
+<span class="search-icon">⌕</span>
+<input id="search" placeholder="प्रोडक्ट, सामान या कैटेगरी खोजें...">
+</div>
+
+<div class="shop-layout" id="shop">
+
+<aside class="sidebar" id="categories">
+<h3>कैटेगरी</h3>
+<div class="category-list" id="categoriesList"></div>
+<div class="sidebar-line"></div>
+<a class="side-link" href="#shop">✦ सभी प्रोडक्ट</a>
+<a class="side-link" href="#recommend">★ लोकप्रिय सामान</a>
+</aside>
+
+<section>
+
+<div class="mobile-categories" id="mobileCategories"></div>
+
+<div class="section-head">
+<h2 id="sectionTitle">सभी प्रोडक्ट</h2>
 <select id="sort">
 <option value="default">सामान्य क्रम</option>
 <option value="low">कम कीमत पहले</option>
@@ -371,24 +699,22 @@ gap:16px
 </select>
 </div>
 
-<div class="categories" id="categories"></div>
-</section>
-
-<div id="loading" class="empty">उत्पाद लोड हो रहे हैं…</div>
+<div id="loading" class="empty">आपके प्रोडक्ट लोड हो रहे हैं...</div>
 <div id="products" class="grid"></div>
 
 <div id="noProducts" class="empty hidden">
-<b>उत्पाद सूची तैयार की जा रही है।</b><br>
-जल्द ही यहाँ दुकान के उत्पाद दिखाई देंगे।
+<h3>कोई प्रोडक्ट नहीं मिला</h3>
+<p>दूसरा नाम या कैटेगरी खोजकर देखें।</p>
+</div>
+
+</section>
 </div>
 
 <section id="cartSection" class="cart hidden">
-
-<h3 style="margin-top:0">आपकी खरीदारी</h3>
-
+<h2>🛒 आपकी खरीदारी</h2>
 <div id="cartItems"></div>
 
-<div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:800">
+<div class="total-row">
 <span>सामान की कुल राशि</span>
 <span id="cartTotal">₹0</span>
 </div>
@@ -396,15 +722,15 @@ gap:16px
 <div class="formgrid">
 <input id="customerName" placeholder="आपका नाम">
 <input id="phone" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
-<textarea id="address" placeholder="पूरा डिलीवरी पता (मोहल्ला, गांव, पिन कोड)" rows="2"></textarea>
-<textarea id="note" placeholder="कोई विशेष निर्देश (वैकल्पिक)" rows="2"></textarea>
+<textarea class="full" id="address" placeholder="पूरा डिलीवरी पता (मोहल्ला, गांव, पिन कोड)" rows="2"></textarea>
+<textarea class="full" id="note" placeholder="कोई विशेष निर्देश (वैकल्पिक)" rows="2"></textarea>
 </div>
 
 <div class="deliverybox">
 <b>🚚 BALAJI MART होम डिलीवरी</b>
 <p>डिलीवरी क्षेत्र: दुकान से अधिकतम 10 KM</p>
 <p>डिलीवरी चार्ज: ₹5 प्रति KM</p>
-<p class="small">आपका पता मिलने के बाद दुकान द्वारा डिलीवरी की उपलब्धता और चार्ज की पुष्टि की जाएगी।</p>
+<p>आपका पता मिलने के बाद दुकान द्वारा डिलीवरी की उपलब्धता और चार्ज की पुष्टि की जाएगी।</p>
 </div>
 
 <div class="formgrid">
@@ -416,26 +742,49 @@ gap:16px
 ध्यान दें: अभी दिख रही कुल राशि में डिलीवरी चार्ज शामिल नहीं है। दुकान से दूरी और डिलीवरी चार्ज की पुष्टि WhatsApp पर की जाएगी।
 </div>
 
-<div style="display:flex;justify-content:space-between;margin-top:14px;font-weight:800">
+<div class="total-row">
 <span>सामान की राशि</span>
 <span id="orderSubtotal">₹0</span>
 </div>
 
-<div style="display:flex;justify-content:space-between;margin-top:10px;font-weight:900;font-size:18px">
+<div class="total-row grand">
 <span>अभी की कुल राशि</span>
 <span id="grandTotal">₹0</span>
 </div>
 
 <p class="small">ऑर्डर भेजने के बाद WhatsApp पर विवरण खुलेगा। दुकान द्वारा पुष्टि होने पर ऑर्डर ट्रैक कर सकेंगे।</p>
 
-<button id="placeOrder" style="width:100%">WhatsApp पर ऑर्डर भेजें</button>
-
-<div id="message" class="small" style="margin-top:9px"></div>
-
+<button id="placeOrder" class="primary-btn checkout">WhatsApp पर ऑर्डर भेजें</button>
+<div id="message" class="small" style="margin-top:10px"></div>
 </section>
+
+<section class="recommend" id="recommend">
+<div class="section-head">
+<h2>आपके लिए कुछ और</h2>
+<span class="small">Popular Products</span>
+</div>
+<div class="recommend-grid" id="recommendProducts"></div>
+</section>
+
 </main>
 
-<footer>BALAJI MART • धन्यवाद, फिर पधारें</footer>
+<footer>
+<div class="footer-inner">
+<div>
+<h3>⌂ BALAJI MART</h3>
+<p>आपकी अपनी भरोसेमंद दुकान।<br>गुणवत्ता • भरोसा • सुविधा</p>
+</div>
+<div>
+<h3>Shop</h3>
+<p><a href="#shop">सभी प्रोडक्ट</a><br><a href="#categories">कैटेगरी</a><br><a href="#recommend">लोकप्रिय सामान</a></p>
+</div>
+<div>
+<h3>Help</h3>
+<p>होम डिलीवरी<br>Cash on Delivery<br>Order Tracking</p>
+</div>
+</div>
+<div class="copyright">© 2026 BALAJI MART. All Rights Reserved.</div>
+</footer>
 
 <script type="module">
 
@@ -450,7 +799,6 @@ serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
 const WHATSAPP_NUMBER="918000058244";
-
 const DELIVERY_RADIUS_KM=10;
 const DELIVERY_RATE_PER_KM=5;
 
@@ -459,16 +807,12 @@ let cart=new Map();
 let activeCategory="सभी";
 
 const $=id=>document.getElementById(id);
-
 const money=n=>"₹"+Number(n||0).toFixed(2);
 
 function safe(s){
 return String(s??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
 }[c]));
 }
 
@@ -480,10 +824,60 @@ function renderCategories(){
 
 let cats=["सभी",...new Set(allProducts.map(p=>p.category||"अन्य"))];
 
-$("categories").innerHTML=cats.map(c=>
-`<button class="cat ${c===activeCategory?"active":""}" data-cat="${safe(c)}">${safe(c)}</button>`
-).join("");
+const html=cats.map(c=>{
+let count=c==="सभी"?allProducts.length:
+allProducts.filter(p=>(p.category||"अन्य")===c).length;
 
+return `
+<button class="cat ${c===activeCategory?"active":""}" data-cat="${safe(c)}">
+<span>▦</span>${safe(c)}
+<span class="cat-count">${count}</span>
+</button>`;
+}).join("");
+
+$("categoriesList").innerHTML=html;
+$("mobileCategories").innerHTML=html;
+}
+
+function productCard(p,recommend=false){
+
+let id=p.id;
+let qty=cart.get(id)?.quantity||0;
+let img=p.imageUrl||p.image||p.imageURL||p.photoURL||"";
+
+return `
+<article class="${recommend?"recommend-card":"product"}">
+
+<div class="photo">
+${img?
+`<img loading="lazy" src="${safe(img)}" alt="${safe(productName(p))}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`
+:""}
+<div class="photo-fallback" style="${img?"display:none":""}">🛍️</div>
+</div>
+
+<div class="info">
+<div class="name">${safe(productName(p))}</div>
+<div class="price">${money(p.price)} <span class="unit">/ ${safe(p.unit||"पीस")}</span></div>
+<div class="stock">उपलब्ध: ${safe(p.stock)} ${safe(p.unit||"")}</div>
+
+${recommend?`
+<button class="buy-btn" style="width:100%;margin-top:10px" data-buy="${safe(id)}">अभी खरीदें</button>
+`:`
+${qty?`
+<div class="qty">
+<button data-minus="${safe(id)}">−</button>
+<b>${qty}</b>
+<button data-plus="${safe(id)}">+</button>
+</div>
+`:`
+<div class="product-actions">
+<button class="add-btn" data-add="${safe(id)}">कार्ट में जोड़ें</button>
+<button class="buy-btn" data-buy="${safe(id)}">Buy Now</button>
+</div>
+`}
+`}
+</div>
+</article>`;
 }
 
 function renderProducts(){
@@ -492,7 +886,10 @@ let q=$("search").value.trim().toLowerCase();
 
 let list=allProducts.filter(p=>
 (activeCategory==="सभी"||(p.category||"अन्य")===activeCategory)
-&&productName(p).toLowerCase().includes(q)
+&&(
+productName(p).toLowerCase().includes(q)
+||(p.category||"").toLowerCase().includes(q)
+)
 );
 
 let sort=$("sort").value;
@@ -500,49 +897,24 @@ let sort=$("sort").value;
 if(sort==="low")list.sort((a,b)=>Number(a.price)-Number(b.price));
 if(sort==="high")list.sort((a,b)=>Number(b.price)-Number(a.price));
 
-$("products").innerHTML=list.map(p=>{
+$("products").innerHTML=list.map(p=>productCard(p)).join("");
 
-let id=p.id;
-let qty=cart.get(id)?.quantity||0;
-let img=p.imageUrl||p.image||p.imageURL||p.photoURL||"";
-
-return `
-<article class="product">
-<div class="photo">
-${img?`<img loading="lazy" src="${safe(img)}" alt="${safe(productName(p))}">`:"🛍️"}
-</div>
-
-<div class="info">
-
-<div class="price">
-${money(p.price)}
-<span class="small">/ ${safe(p.unit||"पीस")}</span>
-</div>
-
-<div class="name">${safe(productName(p))}</div>
-
-<div class="small">उपलब्ध मात्रा: ${safe(p.stock)} ${safe(p.unit||"")}</div>
-
-<div style="margin-top:10px">
-${qty?
-`<div class="qty">
-<button data-minus="${safe(id)}">−</button>
-<b>${qty}</b>
-<button data-plus="${safe(id)}">+</button>
-</div>`:
-`<button data-add="${safe(id)}" style="width:100%">कार्ट में जोड़ें</button>`
-}
-</div>
-
-</div>
-</article>
-`;
-
-}).join("");
-
-$("noProducts").classList.toggle("hidden",list.length>0||allProducts.length>0);
+$("noProducts").classList.toggle("hidden",list.length>0);
 $("loading").classList.add("hidden");
 
+$("sectionTitle").textContent=
+activeCategory==="सभी"?"सभी प्रोडक्ट":activeCategory;
+}
+
+function renderRecommendations(){
+
+let items=allProducts.slice(0,4);
+
+$("recommendProducts").innerHTML=items.map(p=>
+productCard(p,true)
+).join("");
+
+$("recommend").classList.toggle("hidden",!items.length);
 }
 
 function renderCart(){
@@ -571,6 +943,7 @@ $("cartTotal").textContent=money(total);
 $("orderSubtotal").textContent=money(total);
 $("grandTotal").textContent=money(total);
 
+$("cartCount").textContent=rows.reduce((s,x)=>s+x.quantity,0);
 }
 
 function add(id,delta){
@@ -598,7 +971,6 @@ unit:p.unit||"पीस"
 
 renderProducts();
 renderCart();
-
 }
 
 async function load(){
@@ -614,27 +986,39 @@ id:d.id,
 
 renderCategories();
 renderProducts();
+renderRecommendations();
+renderCart();
 
 }catch(e){
 
-$("loading").textContent="उत्पाद लोड नहीं हो सके। इंटरनेट या Firebase सेटिंग जाँचें।";
+$("loading").textContent="प्रोडक्ट लोड नहीं हो सके। इंटरनेट या Firebase सेटिंग जाँचें।";
 console.error(e);
 
 }
+}
+
+function buyNow(id){
+
+add(id,1);
+
+$("cartSection").scrollIntoView({behavior:"smooth",block:"start"});
 
 }
 
-$("categories").addEventListener("click",e=>{
+function categoryClick(e){
 
 let b=e.target.closest("[data-cat]");
+if(!b)return;
 
-if(b){
 activeCategory=b.dataset.cat;
 renderCategories();
 renderProducts();
+
+$("shop").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-});
+$("categoriesList").addEventListener("click",categoryClick);
+$("mobileCategories").addEventListener("click",categoryClick);
 
 $("products").addEventListener("click",e=>{
 
@@ -644,6 +1028,14 @@ if(!b)return;
 if(b.dataset.add)add(b.dataset.add,1);
 if(b.dataset.plus)add(b.dataset.plus,1);
 if(b.dataset.minus)add(b.dataset.minus,-1);
+if(b.dataset.buy)buyNow(b.dataset.buy);
+
+});
+
+$("recommendProducts").addEventListener("click",e=>{
+
+let b=e.target.closest("[data-buy]");
+if(b)buyNow(b.dataset.buy);
 
 });
 
@@ -660,16 +1052,26 @@ if(b.dataset.cartminus)add(b.dataset.cartminus,-1);
 $("search").addEventListener("input",renderProducts);
 $("sort").addEventListener("change",renderProducts);
 
+$("searchBtn").addEventListener("click",()=>{
+$("search").focus();
+$("search").scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+$("cartBtn").addEventListener("click",()=>{
+if(cart.size){
+$("cartSection").scrollIntoView({behavior:"smooth"});
+}else{
+alert("आपका कार्ट अभी खाली है।");
+}
+});
+
 // ऑर्डर भेजना
 
 $("placeOrder").addEventListener("click",async()=>{
 
 let rows=[...cart.values()];
-
 let name=$("customerName").value.trim();
-
 let phone=$("phone").value.replace(/\D/g,"");
-
 let address=$("address").value.trim();
 
 if(!rows.length){
@@ -708,12 +1110,10 @@ unit:x.unit
 })),
 
 subtotal:total,
-
 deliveryCharge:0,
 deliveryChargePending:true,
 deliveryRatePerKm:DELIVERY_RATE_PER_KM,
 deliveryRadiusKm:DELIVERY_RADIUS_KM,
-
 total:total,
 
 fulfillment:"delivery",
@@ -726,14 +1126,13 @@ createdAt:serverTimestamp()
 };
 
 $("placeOrder").disabled=true;
-$("message").textContent="ऑर्डर बनाया जा रहा है…";
+$("message").textContent="ऑर्डर बनाया जा रहा है...";
 
 try{
 
 let batch=writeBatch(db);
 
 let orderRef=doc(collection(db,"orders"));
-
 let trackRef=doc(db,"tracking",token);
 
 batch.set(orderRef,order);
@@ -799,9 +1198,7 @@ $("note").value="";
 }catch(e){
 
 console.error(e);
-
 $("message").textContent="ऑर्डर नहीं बन सका। कृपया दोबारा प्रयास करें।";
-
 alert("ऑर्डर सेव नहीं हुआ: "+e.message);
 
 }finally{
